@@ -121,16 +121,20 @@ Run the same sequence locally with `make lint && make test && make e2e && make e
 
 ## Existing database that has no migration history
 
-`create_all()` (used by the demo for zero-setup) creates the tables without writing an
-`alembic_version` row, so a later `alembic upgrade head` fails with "table already exists".
-Adopt the schema once, then migrate normally:
+`create_all()` (used by the demo for zero-setup) creates the tables directly. If nothing
+records that they exist, a later `alembic upgrade head` fails with "table already exists" —
+which is what used to break `make seed && make up` on a fresh clone.
+
+`create_all()` now stamps the head revision itself, so the quickstart works in order and
+the first migration is a no-op. For a database you built by hand, adopt it the same way:
 
 ```bash
 alembic stamp head        # records the current schema as the baseline
 alembic upgrade head      # future revisions apply from here
 ```
 
-`make ci` avoids the situation entirely by pointing Alembic at a throwaway database.
+`make ci` goes further and points Alembic at a throwaway database, so the gate always
+exercises a real migration from empty.
 
 ## Data reset
 

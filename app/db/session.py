@@ -10,7 +10,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -101,11 +101,51 @@ def reset_engine() -> None:
     _session_factory = None
 
 
+def alembic_head() -> str | None:
+    """Head revision from the migration directory, or None if Alembic is unavailable."""
+    try:
+        from alembic.config import Config
+        from alembic.script import ScriptDirectory
+
+        script = ScriptDirectory.from_config(Config(str(ROOT_DIR / "alembic.ini")))
+        return script.get_current_head()
+    except Exception:  # pragma: no cover - alembic ships with the app, this is belt and braces
+        return None
+
+
+def stamp_head() -> str | None:
+    """Record the current schema as being at Alembic head, if nothing is recorded yet.
+
+    `create_all()` builds the tables directly, which leaves a database that has the schema
+    but no `alembic_version` row. Every later `alembic upgrade head` then fails with "table
+    already exists" — the quickstart (`make seed && make up`) would break on its second
+    command. Stamping the head once makes migrations a no-op until the next revision lands.
+    """
+    head = alembic_head()
+    if not head:
+        return None
+    engine = get_engine()
+    with engine.begin() as conn:
+        conn.execute(
+            text(
+                "CREATE TABLE IF NOT EXISTS alembic_version "
+                "(version_num VARCHAR(32) NOT NULL PRIMARY KEY)"
+            )
+        )
+        current = conn.execute(text("SELECT version_num FROM alembic_version")).scalar()
+        if current is None:
+            conn.execute(
+                text("INSERT INTO alembic_version (version_num) VALUES (:rev)"), {"rev": head}
+            )
+        return current or head
+
+
 def create_all() -> None:
     """Create the schema directly (tests/quickstart). Alembic is the prod path."""
     from app.db.models import Base  # local import to avoid a cycle
 
     Base.metadata.create_all(get_engine())
+    stamp_head()
 
 
 def db_file_path() -> Path | None:

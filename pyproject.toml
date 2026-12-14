@@ -79,3 +79,9 @@ extend-exclude = """(
   | docs/results
   | [.]venv
 )"""
+
+[tool.coverage.run]
+# Alembic revision files are generated DDL. They are executed by the migration tests and
+# by every `alembic upgrade head` in CI; counting their lines as untested code would drag
+# the headline number down without saying anything about the application.
+omit = ["app/db/migrations/versions/*"]

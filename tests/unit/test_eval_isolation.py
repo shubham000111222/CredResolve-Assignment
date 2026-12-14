@@ -36,7 +36,10 @@ def test_eval_runs_against_a_database_it_was_given(clean_env, monkeypatch) -> No
 
     assert exit_code == 0
     assert eval_db.exists(), "the runner ignored --database"
-    assert (results_dir / "eval_scenarios.json").exists()
+    # The CI gate writes suffixed artefacts so a local `make eval-smoke` cannot
+    # overwrite the published full-run results.
+    assert (results_dir / "eval_scenarios_ci_smoke.json").exists()
+    assert not (results_dir / "eval_scenarios.json").exists()
 
     from sqlalchemy import create_engine, text
 

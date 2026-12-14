@@ -1,4 +1,4 @@
-.PHONY: help install up down logs seed index test lint fmt cov coverage ci eval eval-smoke e2e benchmark report economics demo demo-all demo-data demo-talk api-docs migrate clean
+.PHONY: dashboard help install up down logs seed index test lint fmt cov coverage ci eval eval-smoke e2e benchmark report economics demo demo-all demo-data demo-talk api-docs migrate clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -18,7 +18,7 @@ migrate: ## Apply Alembic migrations
 up: ## Run API (and Streamlit dashboard in a second shell with `make dashboard`)
 	.venv/bin/alembic upgrade head && $(UVICORN) app.main:app --host 0.0.0.0 --port 8000 --reload
 
-dashboard: ## Run the Streamlit dashboard
+dashboard: ## Run the Streamlit dashboard (open http://localhost:8501)
 	.venv/bin/streamlit run dashboard/main.py --server.address 0.0.0.0 --server.port 8501
 
 seed: ## Seed leads, demo scenarios and the knowledge base

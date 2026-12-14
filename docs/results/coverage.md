@@ -6,10 +6,10 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 | Metric | Value |
 |---|---:|
-| Overall line coverage | **83.5%** |
-| Statements | 4845 |
-| Covered | 4047 |
-| Missing | 798 |
+| Overall line coverage | **83.6%** |
+| Statements | 4890 |
+| Covered | 4087 |
+| Missing | 803 |
 
 ## Weakest modules first
 
@@ -38,6 +38,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/analysis/taxonomies.py` | 18 | 15 | 3 | 83.3 |
 | `app/rag/embeddings.py` | 67 | 56 | 11 | 83.6 |
 | `app/admin/routes.py` | 129 | 109 | 20 | 84.5 |
+| `app/db/migrations/env.py` | 27 | 23 | 4 | 85.2 |
 | `app/channels/whatsapp_twilio.py` | 28 | 24 | 4 | 85.7 |
 | `app/reporting/deliver.py` | 72 | 62 | 10 | 86.1 |
 | `app/rag/indexer.py` | 36 | 31 | 5 | 86.1 |
@@ -55,7 +56,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/formatting.py` | 20 | 18 | 2 | 90.0 |
 | `app/reporting/render.py` | 51 | 46 | 5 | 90.2 |
 | `app/clock.py` | 57 | 52 | 5 | 91.2 |
-| `app/db/session.py` | 69 | 63 | 6 | 91.3 |
+| `app/db/session.py` | 87 | 80 | 7 | 92.0 |
 | `app/agent/prompts.py` | 40 | 37 | 3 | 92.5 |
 | `app/agent/router.py` | 40 | 37 | 3 | 92.5 |
 | `app/followups/policy_engine.py` | 96 | 89 | 7 | 92.7 |
@@ -100,4 +101,5 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 Every module is above 50%.
 
 - `app/scoring/train.py` is a training entry point: it rewrites the committed model and metrics, so it is exercised by running it (see `docs/results/scoring_metrics.json`) rather than from the unit suite.
+- `app/db/migrations/versions/` is excluded (generated DDL, executed by the migration tests and by every `alembic upgrade head`);
 - Scheduler and worker loops are covered through their one-shot entry points (`run_once`, `python -m app.worker --once`); the long-running loop is not unit tested.

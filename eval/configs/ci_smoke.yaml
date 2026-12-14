@@ -5,3 +5,5 @@ scenarios:
   - optout
 guardrails: true
 judge: off
+# Keep CI-gate output out of the published artefacts: the full run owns eval_scenarios.json.
+suffix: _ci_smoke

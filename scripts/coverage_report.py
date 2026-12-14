@@ -102,6 +102,8 @@ def main() -> int:
         "- `app/scoring/train.py` is a training entry point: it rewrites the committed "
         "model and metrics, so it is exercised by running it (see `docs/results/"
         "scoring_metrics.json`) rather than from the unit suite.",
+        "- `app/db/migrations/versions/` is excluded (generated DDL, executed by the "
+        "migration tests and by every `alembic upgrade head`);",
         "- Scheduler and worker loops are covered through their one-shot entry points "
         "(`run_once`, `python -m app.worker --once`); the long-running loop is not unit "
         "tested.",
