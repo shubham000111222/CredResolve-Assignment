@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "ai-sales-agent-ather"
 version = "0.1.0"
@@ -25,6 +29,16 @@ dependencies = [
   "streamlit>=1.36",
   "plotly>=5.22",
 ]
+
+# Only the application package is distributed. `eval/`, `scripts/`, `dashboard/` and
+# `benchmarks/` are repo tooling run from the checkout (pytest sets pythonpath = ["."]).
+# Without this, setuptools' flat-layout auto-discovery refuses to build because it finds
+# several top-level directories.
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["reporting/templates/*.j2"]
 
 [project.optional-dependencies]
 dev = [
