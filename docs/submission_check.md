@@ -43,7 +43,7 @@ code in minutes.
 | 15 | Evaluation harness with adversarial cases, checking state not vibes | **Done** | `make eval`: 7/7 scenarios (DB assertions), 12/12 guardrails; `docs/results/eval_summary.md` |
 | 16 | Behave under failure (model down, tool error, malformed JSON) | **Done** | Scenario 6 + `app/reliability/inject.py`; safe fallback, handoff, AI Ops entry, no invented booking |
 | 17 | Hot-editable catalogue and policy, no restart | **Done** | DB overrides + content-digest cache; `test_hot_edit.py` drives PATCH → chat → reply text |
-| 18 | Tests, lint, CI | **Done** | 307 tests, 89.4% coverage, ruff + black clean, GitHub Actions green on `main` |
+| 18 | Tests, lint, CI | **Done** | 330 tests, 89.2% coverage, ruff + black clean, GitHub Actions green on `main` |
 | 19 | Container / managed deploy | **Caveat** | `Dockerfile`, `docker-compose.yml`, `render.yaml` are written and documented in the runbook, but this machine has no Docker daemon — **the image has never been built**. Nothing has been deployed publicly. |
 | 20 | Hosted-model answer quality | **Not run** | No model key. The offline mock exercises the same code paths; every artefact says so. Quality on a real provider is unmeasured. |
 | 21 | LLM-as-judge scores | **Not run** | `eval/judge.py` is written and wired; it skips without a key. `docs/results/eval_judge.json` records the skip honestly. |

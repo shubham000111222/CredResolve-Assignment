@@ -1,0 +1,10 @@
+key: german-tourist
+title: Non-English speaker (German)
+language: de
+ground_truth:
+  daily_km: 15
+  city: Bengaluru
+turns:
+- Ich verstehe kein Englisch. Wie viel kostet das?
+- Kann ich es in Deutschland kaufen?
+checks: {}

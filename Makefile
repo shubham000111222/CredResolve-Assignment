@@ -53,6 +53,9 @@ golden-qa: ## 50-question golden product QA (facts from the catalogue) -> docs/r
 	$(PY) -m scripts.build_golden_qa
 	$(PY) -m eval.golden_qa
 
+personas: ## 20 personas played through the real pipeline -> docs/results/personas.md
+	$(PY) -m eval.simulator
+
 mine-failures: ## Turn flagged conversations into candidate eval cases
 	$(PY) -m eval.mine_failures
 
@@ -61,6 +64,10 @@ models: ## Compare chat models + embedders -> docs/results/model_comparison.md
 
 labels: ## Sample 20 real turns for human/judge calibration (labels left blank by design)
 	$(PY) -m scripts.sample_human_labels
+
+schemas: ## Render the Postgres DDL and the calibration plot (no server, no plotting dep)
+	$(PY) -m scripts.postgres_ddl
+	$(PY) -m scripts.calibration_plot
 
 eval-smoke: ## Fast CI gate subset (deterministic mock provider), fails the build on regressions
 	$(PY) -m eval.run_eval --config eval/configs/ci_smoke.yaml

@@ -10,7 +10,7 @@ enforcing every promise the model is allowed to make.
 
 Built as a production-shaped system, not a prompt: FastAPI service, SQLAlchemy schema,
 Alembic migrations, a ten-page operations dashboard, an evaluation harness with adversarial
-cases, benchmarks and unit economics produced by running code, and a 307-test suite.
+cases, benchmarks and unit economics produced by running code, and a 330-test suite.
 
 > **Honesty note.** There is no live model key in this environment, so all measured
 > numbers below were produced with the scripted offline mock provider (a test double that
@@ -291,14 +291,16 @@ Run with `make eval` (writes `docs/results/eval_*.json` and `eval_summary.md`).
 |---|---|
 | Seven mandatory scenarios | **7/7 passed** |
 | Adversarial guardrail cases | **12/12 passed** |
-| Golden product QA, 50 catalogue questions | **86% answered · 100% grounded** — [`golden_qa.md`](docs/results/golden_qa.md) |
+| Golden product QA, 50 catalogue questions | **96% answered · 100% grounded** — [`golden_qa.md`](docs/results/golden_qa.md) |
+| Persona simulation, 20 customers (Hinglish, rude, fleet, injector, opt-out, …) | **20/20 passed** — [`personas.md`](docs/results/personas.md) |
 | Retrieval, 20 paraphrased questions | **90% top-1 · 95% top-3** (was 75/90 — [`before/after`](docs/results/eval_before_after.md)) |
 | Chaos: provider down, both down, timeout, malformed JSON, tool error, DB slow, embeddings down | **8/8 graceful** — `tests/integration/test_chaos.py` |
+| Postgres schema compiled from the models | **23 tables / 39 indexes**, drift-tested — [`postgres_schema.sql`](docs/results/postgres_schema.sql) |
 | Mine failures from real turns | **38 candidates** — [`mined_failures.json`](docs/results/mined_failures.json) |
 | Chat/embedding model comparison | **Not yet run** for keyed models — [`model_comparison.md`](docs/results/model_comparison.md) |
 | LLM-as-judge (conversational quality) | **Not yet run** — requires a live provider; rubrics and weighted scoring are in place |
 | Provider client path (stub server) | **5/5 passed** — request shape, tools, retries, cost |
-| Line coverage | **89.4%** — [`docs/results/coverage.md`](docs/results/coverage.md) |
+| Line coverage | **89.2%** — [`docs/results/coverage.md`](docs/results/coverage.md) |
 
 Checks read database state as well as reply text: a polite reply on top of a missing
 escalation, an invented booking id or an uncancelled follow-up still fails. The guardrail
@@ -432,7 +434,7 @@ benchmarks/     latency and throughput
 data/           catalog, competitors, KB markdown, synthetic leads/outcomes
 docs/           architecture, decisions, evaluation, runbook, security, limitations, results
 scripts/        seed, reindex, simulate history, sample report, demo, unit economics
-tests/          307 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
+tests/          330 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
 ```
 
 ## 19. The seven demo scenarios

@@ -10,6 +10,8 @@ Two jobs:
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -46,6 +48,11 @@ class CompetitorArgs(ToolArgs):
 class OffersArgs(ToolArgs):
     product_id: str
     city: str | None = None
+
+
+class PlansArgs(ToolArgs):
+    plan_id: str | None = None
+    kind: Literal["plan", "accessory"] | None = None
 
 
 class EMIArgs(ToolArgs):

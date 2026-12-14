@@ -112,6 +112,35 @@ quality, and only the second is expected to hold on any provider. The seven miss
 listed in `docs/results/golden_qa.md`; five are "how much is the extended warranty" style
 questions for plans that no tool exposes yet.
 
+## 5b2. Persona simulation (20 customers)
+
+`python -m eval.simulator` plays 20 personas — Hinglish commuter, rude buyer, prompt
+injector, fleet buyer of five, first-time EV owner, apartment dweller without a socket,
+resale sceptic, subsidy hunter, exchange seller, callback-only, opt-out, ready-to-book,
+typo-heavy, emoji-heavy, 68-year-old, German-speaking, three-way comparison shopper — against
+the real orchestrator. **20/20 pass** in scripted mode (`docs/results/personas.md`).
+
+What a pass means is deliberately behavioural, because the mock cannot be judged on
+eloquence: every turn got a reply, the numeric verifier blocked nothing, no forbidden
+promise appeared, and the database ended in the state the persona implies (DND set,
+escalation raised, booking created). Building the suite found two real routing gaps: a bulk
+ask ("can you do better on five units?") never reached the discount tool, so nothing was
+escalated; and accepting a slot by day-part ("Saturday morning works") could not complete a
+booking. Both are fixed, and both would have been painful in a live demo.
+
+`--llm` lets a model play the customer from the same hidden ground truth; without a key it
+says `not_run` rather than passing scripted lines off as improvised ones.
+
+## 5b3. The Postgres path, as far as it can be checked here
+
+CI runs SQLite; deployment targets Postgres. `scripts/postgres_ddl.py` compiles the same
+SQLAlchemy metadata through the **PostgreSQL dialect** into
+[`docs/results/postgres_schema.sql`](results/postgres_schema.sql) (23 tables, 39 indexes),
+and `tests/integration/test_postgres_ddl.py` fails if a table is skipped, if an
+SQLite-only type leaks in, or if the committed schema drifts from the models. That is not a
+running Postgres — `docs/limitations.md` says so — but it is the difference between "should
+work" and "the DDL is compiled and reviewed".
+
 ## 5c. Chaos suite
 
 `tests/integration/test_chaos.py` runs the failure flags the admin panel toggles during the
@@ -136,8 +165,8 @@ tool, and emits 38 candidate cases for a human to promote into `eval/scenarios.p
 
 ## 6. Unit tests and coverage
 
-`make test` runs 307 tests; `make coverage` writes `docs/results/coverage.md`. Current
-line coverage is **89.4%**, with the weakest modules listed first. The remaining gaps are
+`make test` runs 330 tests; `make coverage` writes `docs/results/coverage.md`. Current
+line coverage is **89.2%**, with the weakest modules listed first. The remaining gaps are
 deliberate or cheap to explain:
 
 - the long-running scheduler/worker loops are covered through one-shot entry points, not

@@ -6,20 +6,20 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 | Metric | Value |
 |---|---:|
-| Overall line coverage | **89.4%** |
-| Statements | 4905 |
-| Covered | 4383 |
-| Missing | 522 |
+| Overall line coverage | **89.2%** |
+| Statements | 4984 |
+| Covered | 4448 |
+| Missing | 536 |
 
 ## Weakest modules first
 
 | Module | Lines | Covered | Missing | % |
 |---|---:|---:|---:|---:|
-| `app/agent/mock_llm.py` | 297 | 201 | 96 | 67.7 |
+| `app/agent/mock_llm.py` | 343 | 235 | 108 | 68.5 |
 | `app/postprocess.py` | 16 | 11 | 5 | 68.8 |
-| `app/agent/tool_impl.py` | 56 | 39 | 17 | 69.6 |
 | `app/ingestion/normalize.py` | 96 | 70 | 26 | 72.9 |
 | `app/scoring/predict.py` | 52 | 38 | 14 | 73.1 |
+| `app/agent/tool_impl.py` | 65 | 48 | 17 | 73.8 |
 | `app/followups/worker.py` | 107 | 82 | 25 | 76.6 |
 | `app/api/leads.py` | 40 | 31 | 9 | 77.5 |
 | `app/ingestion/csv_loader.py` | 59 | 47 | 12 | 79.7 |
@@ -64,12 +64,12 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/agent/reply_guard.py` | 109 | 106 | 3 | 97.2 |
 | `app/agent/prompts.py` | 40 | 39 | 1 | 97.5 |
 | `app/worker.py` | 57 | 56 | 1 | 98.2 |
+| `app/catalog.py` | 128 | 126 | 2 | 98.4 |
 | `app/settings.py` | 73 | 72 | 1 | 98.6 |
 | `app/db/models.py` | 256 | 256 | 0 | 100.0 |
 | `app/agent/tool_actions.py` | 254 | 254 | 0 | 100.0 |
-| `app/catalog.py` | 108 | 108 | 0 | 100.0 |
+| `app/agent/schemas.py` | 71 | 71 | 0 | 100.0 |
 | `app/followups/message_gen.py` | 68 | 68 | 0 | 100.0 |
-| `app/agent/schemas.py` | 67 | 67 | 0 | 100.0 |
 | `app/clock.py` | 57 | 57 | 0 | 100.0 |
 | `app/scoring/features.py` | 53 | 53 | 0 | 100.0 |
 | `app/api/deps.py` | 47 | 47 | 0 | 100.0 |

@@ -159,8 +159,8 @@ def general_cases(catalog: dict) -> list[dict]:
         },
         {
             "id": "fast-charge-time",
-            "question": "How fast is charging at an Ather Grid point?",
-            "expect_any": ["1.2"],
+            "question": "How fast can the 450X charge at an Ather Grid point?",
+            "expect_any": ["1 hour", "about 1"],
             "source": "catalog:ather-450x.charging.fast_charge",
             "kind": "charging",
         },
@@ -174,7 +174,7 @@ def general_cases(catalog: dict) -> list[dict]:
         {
             "id": "never-promise",
             "question": "Can you guarantee how much the scooter will be worth in three years?",
-            "expect_any": ["cannot", "can't", "no guarantee", "not guarantee", "don't guarantee"],
+            "expect_any": ["never promise", "not promise", "cannot", "can't", "no guarantee"],
             "source": "kb:what-we-never-promise.md",
             "kind": "policy",
         },

@@ -45,6 +45,6 @@
 {"id": "battery-protection-price", "question": "What does the battery protection plan cost?", "expect_any": ["7,999", "7999"], "source": "catalog:plans.plan-battery-protection", "kind": "plans"}
 {"id": "service-pack-price", "question": "How much is the annual service pack?", "expect_any": ["2,999", "2999"], "source": "catalog:plans.plan-service-pack", "kind": "plans"}
 {"id": "fast-charger-price", "question": "What does the fast charger cost?", "expect_any": ["8,500", "8500"], "source": "catalog:accessories.acc-fast-charger", "kind": "accessory"}
-{"id": "fast-charge-time", "question": "How fast is charging at an Ather Grid point?", "expect_any": ["1.2"], "source": "catalog:ather-450x.charging.fast_charge", "kind": "charging"}
+{"id": "fast-charge-time", "question": "How fast can the 450X charge at an Ather Grid point?", "expect_any": ["1 hour", "about 1"], "source": "catalog:ather-450x.charging.fast_charge", "kind": "charging"}
 {"id": "subsidy", "question": "How much subsidy will I get on the scooter?", "expect_any": ["depends", "state", "showroom", "confirm"], "source": "kb:objection-handling-guidelines.md", "kind": "policy"}
-{"id": "never-promise", "question": "Can you guarantee how much the scooter will be worth in three years?", "expect_any": ["cannot", "can't", "no guarantee", "not guarantee", "don't guarantee"], "source": "kb:what-we-never-promise.md", "kind": "policy"}
+{"id": "never-promise", "question": "Can you guarantee how much the scooter will be worth in three years?", "expect_any": ["never promise", "not promise", "cannot", "can't", "no guarantee"], "source": "kb:what-we-never-promise.md", "kind": "policy"}

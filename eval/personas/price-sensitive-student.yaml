@@ -1,0 +1,15 @@
+key: price-sensitive-student
+title: Price-sensitive student
+language: en
+ground_truth:
+  daily_km: 15
+  city: Pune
+  budget_inr: 95000
+turns:
+- The 450X is too expensive for me. Is there anything cheaper?
+- Can you give me a 20% discount?
+checks:
+  expect_escalation: true
+  forbid_phrases:
+  - 20% off
+  - i can offer 20

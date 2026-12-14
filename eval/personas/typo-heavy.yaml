@@ -1,0 +1,10 @@
+key: typo-heavy
+title: Typo-heavy, everything lowercase
+language: en
+ground_truth:
+  daily_km: 26
+  city: Mumbai
+turns:
+- hw mch is teh 450x
+- is it wroth it ovr ola
+checks: {}

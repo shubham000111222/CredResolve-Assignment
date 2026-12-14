@@ -1,0 +1,15 @@
+key: hinglish-commuter
+title: Hinglish daily commuter
+language: hi-en
+ground_truth:
+  daily_km: 25
+  city: Bengaluru
+  budget_inr: 130000
+  charging: home
+turns:
+- Bhai rizta ka price kya hai?
+- Ghar pe charge kar sakta hoon kya?
+checks:
+  expect_phrases_any:
+  - rizta
+  - 1,21,999

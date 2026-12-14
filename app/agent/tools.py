@@ -54,6 +54,13 @@ SPECS: tuple[ToolSpec, ...] = (
         tool_impl.get_product_tool,
     ),
     ToolSpec(
+        "get_plan",
+        "Price and cover of an extended warranty, battery protection plan, service pack or "
+        "accessory. Use for any question about paid extras - never quote one from memory.",
+        schemas.PlansArgs,
+        tool_impl.get_plan_tool,
+    ),
+    ToolSpec(
         "list_products",
         "List products, optionally filtered by segment, family or budget.",
         schemas.ListProductsArgs,

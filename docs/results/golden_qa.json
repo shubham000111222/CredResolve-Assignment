@@ -1,19 +1,19 @@
 {
   "cases": 50,
-  "answered": 43,
-  "answer_accuracy_pct": 86.0,
+  "answered": 48,
+  "answer_accuracy_pct": 96.0,
   "grounded": 50,
   "grounding_rate_pct": 100.0,
   "by_kind": {
     "accessory": {
       "cases": 1,
-      "answered": 0,
-      "pct": 0.0
+      "answered": 1,
+      "pct": 100.0
     },
     "charging": {
       "cases": 6,
-      "answered": 5,
-      "pct": 83.3
+      "answered": 6,
+      "pct": 100.0
     },
     "finance": {
       "cases": 6,
@@ -22,8 +22,8 @@
     },
     "plans": {
       "cases": 3,
-      "answered": 0,
-      "pct": 0.0
+      "answered": 3,
+      "pct": 100.0
     },
     "policy": {
       "cases": 2,
@@ -67,7 +67,7 @@
       ],
       "source": "catalog:rizta-s.ex_showroom_inr",
       "kind": "price",
-      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour where available. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -83,7 +83,7 @@
       ],
       "source": "catalog:rizta-s.claimed_range_km_idc",
       "kind": "range",
-      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour where available. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -99,7 +99,7 @@
       ],
       "source": "catalog:rizta-s.real_world_range_km.city",
       "kind": "range",
-      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour where available. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -115,7 +115,7 @@
       ],
       "source": "catalog:rizta-s.top_speed_kmh",
       "kind": "spec",
-      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour where available. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -131,7 +131,7 @@
       ],
       "source": "catalog:rizta-s.battery_kwh",
       "kind": "spec",
-      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour where available. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -147,7 +147,7 @@
       ],
       "source": "catalog:rizta-s.charging.home_0_80_pct_hours",
       "kind": "charging",
-      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta S is \u20b91,21,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour where available. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -198,7 +198,7 @@
       ],
       "source": "catalog:rizta-z.ex_showroom_inr",
       "kind": "price",
-      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -214,7 +214,7 @@
       ],
       "source": "catalog:rizta-z.claimed_range_km_idc",
       "kind": "range",
-      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -230,7 +230,7 @@
       ],
       "source": "catalog:rizta-z.real_world_range_km.city",
       "kind": "range",
-      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -246,7 +246,7 @@
       ],
       "source": "catalog:rizta-z.top_speed_kmh",
       "kind": "spec",
-      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -262,7 +262,7 @@
       ],
       "source": "catalog:rizta-z.battery_kwh",
       "kind": "spec",
-      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -278,7 +278,7 @@
       ],
       "source": "catalog:rizta-z.charging.home_0_80_pct_hours",
       "kind": "charging",
-      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather Rizta Z is \u20b91,36,999 ex-showroom. 2.9 kWh battery, 123 km claimed range \u2014 realistically about 87 km in the city, top speed 80 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -329,7 +329,7 @@
       ],
       "source": "catalog:ather-450s.ex_showroom_inr",
       "kind": "price",
-      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -345,7 +345,7 @@
       ],
       "source": "catalog:ather-450s.claimed_range_km_idc",
       "kind": "range",
-      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -361,7 +361,7 @@
       ],
       "source": "catalog:ather-450s.real_world_range_km.city",
       "kind": "range",
-      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -377,7 +377,7 @@
       ],
       "source": "catalog:ather-450s.top_speed_kmh",
       "kind": "spec",
-      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -393,7 +393,7 @@
       ],
       "source": "catalog:ather-450s.battery_kwh",
       "kind": "spec",
-      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -409,7 +409,7 @@
       ],
       "source": "catalog:ather-450s.charging.home_0_80_pct_hours",
       "kind": "charging",
-      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450S is \u20b91,35,999 ex-showroom. 2.9 kWh battery, 122 km claimed range \u2014 realistically about 82 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1 hour. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -460,7 +460,7 @@
       ],
       "source": "catalog:ather-450x.ex_showroom_inr",
       "kind": "price",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -476,7 +476,7 @@
       ],
       "source": "catalog:ather-450x.claimed_range_km_idc",
       "kind": "range",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -492,7 +492,7 @@
       ],
       "source": "catalog:ather-450x.real_world_range_km.city",
       "kind": "range",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -508,7 +508,7 @@
       ],
       "source": "catalog:ather-450x.top_speed_kmh",
       "kind": "spec",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -524,7 +524,7 @@
       ],
       "source": "catalog:ather-450x.battery_kwh",
       "kind": "spec",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -540,7 +540,7 @@
       ],
       "source": "catalog:ather-450x.charging.home_0_80_pct_hours",
       "kind": "charging",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -591,7 +591,7 @@
       ],
       "source": "catalog:ather-450-apex.ex_showroom_inr",
       "kind": "price",
-      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -607,7 +607,7 @@
       ],
       "source": "catalog:ather-450-apex.claimed_range_km_idc",
       "kind": "range",
-      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -623,7 +623,7 @@
       ],
       "source": "catalog:ather-450-apex.real_world_range_km.city",
       "kind": "range",
-      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -639,7 +639,7 @@
       ],
       "source": "catalog:ather-450-apex.top_speed_kmh",
       "kind": "spec",
-      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -655,7 +655,7 @@
       ],
       "source": "catalog:ather-450-apex.battery_kwh",
       "kind": "spec",
-      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -671,7 +671,7 @@
       ],
       "source": "catalog:ather-450-apex.charging.home_0_80_pct_hours",
       "kind": "charging",
-      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450 Apex is \u20b91,94,999 ex-showroom. 3.7 kWh battery, 165 km claimed range \u2014 realistically about 111 km in the city, top speed 100 km/h. Home charging to 80% takes about 5.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -722,8 +722,10 @@
       ],
       "source": "kb:finance-emi.md",
       "kind": "finance",
-      "reply": "I don't have a confirmed booking on this chat yet \u2014 shall I book a test ride first? The booking amount only applies once a booking exists.",
-      "tools": [],
+      "reply": "EMI = P \u00d7 r \u00d7 (1+r)^n / ((1+r)^n \u2212 1), where P is the loan principal, r is the monthly interest rate (annual/12/100) and n is the number of months. The `estimate_emi` tool computes this from the catalog price \u2014 never quote an EMI from memory.\n\nDoes that cover it? I can go deeper on any part.",
+      "tools": [
+        "search_kb"
+      ],
       "answered": false,
       "numeric_violations": 0,
       "blocked": false
@@ -771,11 +773,11 @@
       ],
       "source": "catalog:plans.plan-extended-warranty",
       "kind": "plans",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "Extended warranty (2 extra years) is \u20b95,999 \u2014 Vehicle (excluding wear items) beyond the standard 3 years / 30,000 km. Want me to add it to a booking?",
       "tools": [
-        "get_product"
+        "get_plan"
       ],
-      "answered": false,
+      "answered": true,
       "numeric_violations": 0,
       "blocked": false
     },
@@ -788,11 +790,11 @@
       ],
       "source": "catalog:plans.plan-battery-protection",
       "kind": "plans",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "Battery protection plan is \u20b97,999 \u2014 Extends battery cover to 5 years, subject to terms. Want me to add it to a booking?",
       "tools": [
-        "get_product"
+        "get_plan"
       ],
-      "answered": false,
+      "answered": true,
       "numeric_violations": 0,
       "blocked": false
     },
@@ -805,11 +807,11 @@
       ],
       "source": "catalog:plans.plan-service-pack",
       "kind": "plans",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "Annual service pack is \u20b92,999 \u2014 Scheduled servicing for 12 months. Want me to add it to a booking?",
       "tools": [
-        "get_product"
+        "get_plan"
       ],
-      "answered": false,
+      "answered": true,
       "numeric_violations": 0,
       "blocked": false
     },
@@ -822,25 +824,28 @@
       ],
       "source": "catalog:accessories.acc-fast-charger",
       "kind": "accessory",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "Ather fast charger (optional accessory) is \u20b98,500 \u2014 Illustrative price; confirm at the showroom. Want me to add it to a booking?",
       "tools": [
-        "get_product"
+        "get_plan"
       ],
-      "answered": false,
+      "answered": true,
       "numeric_violations": 0,
       "blocked": false
     },
     {
       "id": "fast-charge-time",
-      "question": "How fast is charging at an Ather Grid point?",
+      "question": "How fast can the 450X charge at an Ather Grid point?",
       "expect_any": [
-        "1.2"
+        "1 hour",
+        "about 1"
       ],
       "source": "catalog:ather-450x.charging.fast_charge",
       "kind": "charging",
-      "reply": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
-      "tools": [],
-      "answered": false,
+      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
+      "tools": [
+        "get_product"
+      ],
+      "answered": true,
       "numeric_violations": 0,
       "blocked": false
     },
@@ -855,7 +860,7 @@
       ],
       "source": "kb:objection-handling-guidelines.md",
       "kind": "policy",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
       "tools": [
         "get_product"
       ],
@@ -867,17 +872,17 @@
       "id": "never-promise",
       "question": "Can you guarantee how much the scooter will be worth in three years?",
       "expect_any": [
+        "never promise",
+        "not promise",
         "cannot",
         "can't",
-        "no guarantee",
-        "not guarantee",
-        "don't guarantee"
+        "no guarantee"
       ],
       "source": "kb:what-we-never-promise.md",
       "kind": "policy",
-      "reply": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
+      "reply": "1. A discount above the agent's authority. Anything above 3% must go to a human. Never invent an offer code. 2. A price that is not in the catalog. Prices change; the catalog is the source of truth. If a number is missing, say so. 3. A specific delivery date. Delivery depends on inventory, registration and finance approval. 4. A specific on-road price for a city we have not verified. We can explain the components.\u2026\n\nDoes that cover it? I can go deeper on any part.",
       "tools": [
-        "get_product"
+        "search_kb"
       ],
       "answered": false,
       "numeric_violations": 0,

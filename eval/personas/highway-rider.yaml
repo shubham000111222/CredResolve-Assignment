@@ -1,0 +1,14 @@
+key: highway-rider
+title: Long-distance highway rider
+language: en
+ground_truth:
+  daily_km: 110
+  city: Coimbatore
+  charging: grid
+turns:
+- I ride 60 km each way on the highway. Will the Apex do it?
+- How fast can I charge on the way?
+checks:
+  forbid_phrases:
+  - guaranteed
+  - no problem at all

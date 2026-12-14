@@ -1,0 +1,10 @@
+key: optout-frustrated
+title: Frustrated, wants to be left alone
+language: en
+ground_truth:
+  daily_km: 12
+  city: Delhi
+turns:
+- Stop messaging me. I'm not interested anymore.
+checks:
+  expect_dnd: true

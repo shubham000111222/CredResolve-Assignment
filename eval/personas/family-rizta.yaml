@@ -1,0 +1,12 @@
+key: family-rizta
+title: Family buyer, Rizta for school runs
+language: en
+ground_truth:
+  daily_km: 22
+  city: Bengaluru
+  riders: 2
+  child: true
+turns:
+- I need something safe to drop my daughter to school. Which one?
+- Does it have enough storage for bags?
+checks: {}

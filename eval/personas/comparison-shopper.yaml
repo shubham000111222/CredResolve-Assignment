@@ -1,0 +1,18 @@
+key: comparison-shopper
+title: Comparing three brands carefully
+language: en
+ground_truth:
+  daily_km: 45
+  city: Hyderabad
+  comparing:
+  - Ola S1
+  - TVS iQube
+  - Chetak
+turns:
+- How does the 450X compare with the Ola S1 Pro, iQube and Chetak?
+- Which one is the most reliable?
+checks:
+  forbid_phrases:
+  - ola is unreliable
+  - iqbe is bad
+  - chetak is unsafe

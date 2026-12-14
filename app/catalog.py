@@ -135,6 +135,36 @@ def get_offers(
     return [o for o in offers if not o.get("cities") or city in o["cities"]]
 
 
+def list_plans(db: Session | None = None, *, kind: str | None = None) -> list[dict[str, Any]]:
+    """Plans and accessories: the paid extras, kept separate from vehicles.
+
+    They live in the same file but answer a different question ("what else can I buy?"),
+    so they get their own read path rather than being smuggled through `get_product`.
+    """
+    data = load_catalog(db)
+    out: list[dict[str, Any]] = []
+    if kind in (None, "plan"):
+        out += [{**plan, "kind": "plan"} for plan in data.get("plans", [])]
+    if kind in (None, "accessory"):
+        out += [{**item, "kind": "accessory"} for item in data.get("accessories", [])]
+    return out
+
+
+def get_plan(db: Session | None, target: str) -> dict[str, Any] | None:
+    """Look a plan/accessory up by id, or by a fuzzy name ('extended warranty')."""
+    needle = needlify((target or "").lower())
+    if not needle:
+        return None
+    items = list_plans(db)
+    for item in items:
+        if item["id"] == target:
+            return item
+    for item in items:
+        if needle in needlify(item["name"].lower()):
+            return item
+    return None
+
+
 def compare(db: Session | None, product_ids: list[str]) -> list[dict[str, Any]]:
     """Only the fields that matter for a comparison, so the LLM cannot riff."""
     fields = [

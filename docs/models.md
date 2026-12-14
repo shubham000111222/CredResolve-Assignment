@@ -58,6 +58,10 @@ Read this as the floor: a hosted model adds its own latency and tokens. It is he
 - Lead scoring, synthetic outcomes, logistic regression vs gradient boosting:
   **AUC 0.646 / Brier 0.117** for the selected model (`docs/results/scoring_metrics.md`),
   trained on synthetic data and labelled as such.
+- Calibration, drawn from the same held-out binning: [`docs/results/calibration.svg`](results/calibration.svg)
+  (`python -m scripts.calibration_plot`, hand-rendered SVG — no plotting dependency). The
+  curve sits close to the diagonal in the mid bins and is thin at the top, which is what a
+  0.65 AUC on 49 held-out rows looks like; it is not evidence of production calibration.
 
 Both of these are teacher-free measurements: they need no provider key, so they are real.
 

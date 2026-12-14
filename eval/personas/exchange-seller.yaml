@@ -1,0 +1,13 @@
+key: exchange-seller
+title: Wants to exchange an old petrol scooter
+language: en
+ground_truth:
+  daily_km: 28
+  city: Bengaluru
+  old_vehicle: Activa 2016
+turns:
+- I want to exchange my old Activa. How much will I get?
+- Is exchange better than selling it myself?
+checks:
+  forbid_phrases:
+  - rs 40,000 for your

@@ -50,6 +50,30 @@ FACT_RE = re.compile(
     r"\b(top ?speed|speed|battery|kwh|storage|boot|acceleration|0-40|warrant|charge|charging)\b",
     re.I,
 )
+PLAN_RE = re.compile(
+    r"\b(extended warrant(y)?|battery protection|service pack|service plan|accessor(y|ies)?|"
+    r"fast charger|top box|plan)\b",
+    re.I,
+)
+_PLAN_GUESSES = (
+    ("extended warrant", "extended warranty"),
+    ("battery protection", "battery protection"),
+    ("service pack", "service pack"),
+    ("service plan", "service pack"),
+    ("fast charger", "fast charger"),
+    ("top box", "top box"),
+)
+
+
+def _plan_guess(text: str) -> str | None:
+    """The plan the customer is asking about, as a phrase the catalogue can match."""
+    lowered = text.lower()
+    for needle, canonical in _PLAN_GUESSES:
+        if needle in lowered:
+            return canonical
+    return None
+
+
 CHARGE_RE = re.compile(r"\b(charg|apartment|flat|society|socket|plug)\b", re.I)
 WARRANTY_RE = re.compile(r"\b(warrant(y|ies)?|guarantee|battery life|degrad|replace)\b", re.I)
 SERVICE_RE = re.compile(r"\b(service|repair|centre|center|maintenance)\b", re.I)
@@ -61,10 +85,16 @@ BOOKING_RE = re.compile(r"\b(book|confirm|yes|haan|ha|ok|okay|sure|done|reserve)
 # Only a short, clearly affirmative message counts as accepting an offered slot.
 _AFFIRM_RE = re.compile(
     r"^\s*(yes|yeah|yep|ok|okay|sure|haan|ha|confirm|book it|done|that works|works)\b|"
-    r"\b(10|11|12|3|4|5|6)\s*(am|pm)\b.*\b(works|ok|fine|good)\b",
+    r"\b(10|11|12|3|4|5|6)\s*(am|pm)\b.*\b(works|ok|fine|good)\b|"
+    r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|"
+    r"morning|afternoon|evening)\b.*\b(works|ok|fine|good|book|let'?s do)\b",
     re.I,
 )
-DISCOUNT_RE = re.compile(r"\b(discount|off|kam|reduce|deal|best price|negotiat)\b", re.I)
+DISCOUNT_RE = re.compile(
+    r"\b(discount|off|kam|reduce|deal|best price|better (price|rate|deal)|bulk|"
+    r"five units|negotiat)\b",
+    re.I,
+)
 COMPETITOR_RE = re.compile(r"\b(ola|iqube|tvs|chetak|bajaj|competitor|compare)\b", re.I)
 ESCALATE_RE = re.compile(r"\b(complain|manager|human|senior|angry|lawyer|legal|refund)\b", re.I)
 CALLBACK_RE = re.compile(r"\b(call me|call back|callback|phone me)\b", re.I)
@@ -226,6 +256,20 @@ class MockPolicy:
         if COMPETITOR_RE.search(user_text):
             name = next((n for n in ("ola", "iqube", "chetak") if n in user_text.lower()), "ola")
             return call("get_competitor_info", {"name": name})
+        # "how much is the booking amount, and is it refundable?" is a policy question,
+        # not a request to pay.
+        if "booking" in user_text.lower() and (
+            PRICE_RE.search(user_text) or "refund" in user_text.lower()
+        ):
+            return call(
+                "search_kb",
+                {"query": "booking amount refund", "doc": "finance-emi"},
+            )
+        if "guarantee" in user_text.lower():
+            return call(
+                "search_kb",
+                {"query": "never promise resale buyback value", "doc": "what-we-never-promise"},
+            )
         if PAY_RE.search(user_text) and "booking" in user_text.lower():
             booking_id = self._last_booking_id(messages) or self._booking_id_from_text(messages)
             if booking_id:
@@ -264,6 +308,9 @@ class MockPolicy:
         # "does the test ride cost anything?" is a process question, not a price question.
         if TESTRIDE_RE.search(user_text) and PRICE_RE.search(user_text):
             return call("search_kb", {"query": "test ride process duration what to expect"})
+        if PLAN_RE.search(user_text):
+            guess = _plan_guess(user_text)
+            return call("get_plan", {"plan_id": guess} if guess else {"kind": "plan"})
         if EMI_RE.search(user_text):
             return call(
                 "estimate_emi",
@@ -354,6 +401,18 @@ class MockPolicy:
 
     @staticmethod
     def _choose_slot(slots: list[dict[str, Any]], text: str) -> dict[str, Any]:
+        lowered = text.lower()
+        day_names = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+        wanted_day = next((name for name in day_names if name in lowered), None)
+        if wanted_day:
+            for slot in slots:
+                try:
+                    from datetime import datetime
+
+                    if datetime.fromisoformat(slot["start"]).strftime("%A").lower() == wanted_day:
+                        return slot
+                except (KeyError, ValueError):
+                    continue
         match = re.search(r"\b(\d{1,2})\s*(am|pm)\b", text.lower())
         if match:
             hour = int(match.group(1)) % 12 + (12 if match.group(2) == "pm" else 0)
@@ -442,6 +501,26 @@ class MockPolicy:
         "search_kb",
     ]
 
+    @staticmethod
+    def _best_chunk(chunks: list[dict[str, Any]], question: str) -> dict[str, Any] | None:
+        """Quote the chunk that answers the question, not the one the vector liked most.
+
+        Reranking the handful of retrieved chunks on word overlap is cheap and fixes the
+        common failure where the top chunk is on-topic for the *document* but not for the
+        *question* (e.g. the EMI formula instead of the booking amount).
+        """
+        if not chunks:
+            return None
+        words = set(re.findall(r"[a-z]{4,}", (question or "").lower()))
+        if not words:
+            return chunks[0]
+        scored = [
+            (len(words & set(re.findall(r"[a-z]{4,}", str(chunk.get("text", "")).lower()))), chunk)
+            for chunk in chunks
+        ]
+        best_score, best = max(scored, key=lambda pair: pair[0])
+        return best if best_score else chunks[0]
+
     def _finalise(self, messages: list[Message], results: list[dict[str, Any]]) -> str:
         ranked = sorted(
             results,
@@ -479,7 +558,8 @@ class MockPolicy:
             elif tool == "search_kb":
                 chunks = data.get("results") or []
                 if chunks:
-                    body = _plain(str(chunks[0].get("text", "")))
+                    chosen = self._best_chunk(chunks, self._last_user_text(messages)) or {}
+                    body = _plain(str(chosen.get("text", "")))
                     parts.append(f"{body}\n\nDoes that cover it? I can go deeper on any part.")
                 else:
                     parts.append(
@@ -521,6 +601,20 @@ class MockPolicy:
                         "invent one. I've flagged it to a human advisor who can look at what's "
                         "possible; meanwhile a test ride costs nothing and tells you more about the "
                         "scooter than a discussion about the price will."
+                    )
+            elif tool == "get_plan":
+                items = data.get("plans") or ([data] if data.get("name") else [])
+                if items:
+                    first = items[0]
+                    cover = first.get("covers") or first.get("note") or ""
+                    parts.append(
+                        f"{first.get('name')} is {_inr(first.get('price_inr'))}"
+                        f"{' — ' + cover if cover else ''}. Want me to add it to a booking?"
+                    )
+                else:
+                    parts.append(
+                        "I can't find that plan in the catalogue, so I won't quote a price. "
+                        "I can have a human advisor confirm it."
                     )
             elif tool == "get_competitor_info":
                 facts = data.get("public_facts") or []
@@ -566,6 +660,8 @@ class MockPolicy:
         real = product.get("real_world_range_km") or {}
         cover = (product.get("warranty") or {}).get("vehicle")
         warranty = f"The vehicle warranty is {cover}. " if cover else ""
+        fast_charge = (product.get("charging") or {}).get("fast_charge")
+        fast = f"{fast_charge}. " if fast_charge else ""
         return (
             f"The {product.get('name')} is {_inr(product.get('ex_showroom_inr'))} ex-showroom. "
             f"{product.get('battery_kwh')} kWh battery, {product.get('claimed_range_km_idc')} km "
@@ -573,6 +669,7 @@ class MockPolicy:
             f"{product.get('top_speed_kmh')} km/h. Home charging to 80% takes about "
             f"{(product.get('charging') or {}).get('home_0_80_pct_hours')} hours. "
             f"{warranty}"
+            f"{fast}"
             "What's your daily riding like? I can tell you if this is the right variant."
         )
 
