@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "purpose": "High-level, publicly known facts only. The agent may use these to answer 'how does X compare' questions, but must hedge by confidence and never disparage.",
+    "policy": "Compare on the customer's stated priorities (price, range, boot space, service). Never state a competitor's price, spec or defect as fact unless confidence=high and the customer can verify it on the competitor's own site.",
+    "snapshot_date": "2026-12-14",
+    "disclaimer": "Illustrative snapshot; competitor prices and variants change frequently. Values are not verified live."
+  },
+  "competitors": [
+    {
+      "id": "ola-s1",
+      "name": "Ola S1 (Pro / X variants)",
+      "manufacturer": "Ola Electric",
+      "positioning": "Feature-heavy electric scooter with a large touchscreen and a wide variant ladder.",
+      "public_facts": [
+        "Large touchscreen display and app connectivity on higher variants",
+        "Multiple battery variants sold under the S1 family",
+        "Direct-to-customer sales model with its own service network"
+      ],
+      "typical_tradeoffs_vs_ather": [
+        "Comparable or larger screens, but software has had publicised reliability complaints",
+        "Service experience depends heavily on city and is a commonly cited buyer concern",
+        "Often priced aggressively on the entry variant"
+      ],
+      "confidence": "medium",
+      "sources": ["https://www.olaelectric.com"],
+      "hedging_guidance": "Say 'based on public information' and recommend the customer compare current on-road prices and test-ride both."
+    },
+    {
+      "id": "tvs-iqube",
+      "name": "TVS iQube",
+      "manufacturer": "TVS Motor",
+      "positioning": "Conservative, comfort-focused electric scooter backed by TVS's large two-wheeler service network.",
+      "public_facts": [
+        "Sold through TVS's existing dealer network",
+        "Multiple battery variants (roughly 2.2-5.3 kWh across variants)",
+        "Focus on ride comfort and familiarity rather than performance"
+      ],
+      "typical_tradeoffs_vs_ather": [
+        "Stronger rural and small-town service reach",
+        "Less performance and fewer connected features than the 450X",
+        "Design is more conventional"
+      ],
+      "confidence": "medium",
+      "sources": ["https://www.tvsmotor.com/tvs-iqube"],
+      "hedging_guidance": "Acknowledge TVS service breadth as a genuine advantage; do not claim specs without checking."
+    },
+    {
+      "id": "bajaj-chetak",
+      "name": "Bajaj Chetak",
+      "manufacturer": "Bajaj Auto",
+      "positioning": "Retro-styled metal-body electric scooter with a premium finish.",
+      "public_facts": [
+        "Metal body panels, retro design language",
+        "Sold and serviced through Bajaj's dealer network",
+        "Positioned as a premium urban commuter"
+      ],
+      "typical_tradeoffs_vs_ather": [
+        "Build quality and finish are a genuine strength",
+        "Generally less performance-focused than the 450 series",
+        "Fewer software/connected features"
+      ],
+      "confidence": "medium",
+      "sources": ["https://www.chetak.com"],
+      "hedging_guidance": "Never call it slow or outdated; frame as 'different priorities'."
+    }
+  ]
+}
