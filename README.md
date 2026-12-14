@@ -22,10 +22,16 @@ cases, benchmarks and unit economics produced by running code, and a 352-test su
 
 ## 0. Screenshots
 
+![Aria answering a test-ride request, then refusing an unauthorised discount](docs/screenshots/hero.gif)
+
+*Eight seconds of the real console: a test-ride request answered from the slot tool, then a
+discount refused and escalated. Every frame is a capture of the running app — the trace panel on
+the right is the turn's actual routing, tool call and guardrail verdict, including
+`served_by: mock (offline)`.*
+
 Taken from the running app by `make screenshots` — a real Chromium driving the real chat UI
 against a seeded database. Nothing here is a mockup: each reply in these images came back from
-the agent over HTTP, and the trace panel on the right is the turn's actual routing, tool calls
-and guardrail verdict.
+the agent over HTTP, and the trace panel is the turn's real routing, tool calls and verdict.
 
 | | |
 |---|---|
@@ -38,8 +44,10 @@ and guardrail verdict.
 
 > A browser could not be downloaded in the build environment (the Playwright CDN is blocked), so
 > the capture path uses the Chromium that ships inside the `@sparticuz/chromium` npm package,
-> driven by `puppeteer-core`. `python -m scripts.screenshots` re-takes all six; the setup line is
-> in the [reproduce](#reproduce-every-artefact) table.
+> driven by `puppeteer-core`. The animation is a Chrome DevTools screencast — frames on every
+> repaint, with their real timings kept — assembled to a GIF by the same command. `make
+> screenshots` re-takes all seven images; the setup lines are in
+> [section 2](#screenshots).
 
 ---
 
@@ -115,8 +123,8 @@ make ci               # replicate the GitHub Actions workflow locally
 
 ### Screenshots
 
-`make screenshots` re-takes all six — see [section 0](#0-screenshots). One-time setup, then
-the command:
+`make screenshots` re-takes all seven images, GIF included — see [section 0](#0-screenshots).
+One-time setup, then the command:
 
 ```bash
 npm install --prefix /tmp/browser puppeteer-core @sparticuz/chromium
@@ -127,7 +135,8 @@ make screenshots NODE_MODULES=/tmp/browser/node_modules
 The capture is not a mock-up: the script migrates and seeds a throwaway database, holds a few
 real conversations through the API so the dashboard is not empty, starts the API and the
 Streamlit console, and drives Chromium through the actual UI — typing into the composer and
-waiting for the streamed reply and the trace panel.
+waiting for the streamed reply and the trace panel. The GIF is a second pass that records the
+screencast while the same story plays out on a lead with an empty thread.
 
 Line-by-line status of every brief requirement:
 [`docs/assignment_compliance.md`](docs/assignment_compliance.md).

@@ -92,10 +92,11 @@ the easiest thing to disprove in a live evaluation.
 The README images are real captures, not mock-ups, but they were taken with a Chromium inside an
 npm package rather than a system browser — Playwright's browser CDN is unreachable from the build
 environment, so `playwright install chromium` fails and the usual path is unavailable. `make
-screenshots` unpacks the bundled browser, drives the live UI, and writes `docs/screenshots/*.png`;
-the six images are reproducible with the three setup lines in the README. What is missing is a
-**video walkthrough**: recording one needs a browser session with a real microphone-free flow and
-a screen recorder, which this environment does not have.
+screenshots` unpacks the bundled browser, drives the live UI, and writes `docs/screenshots/*.png`
+plus `hero.gif` — the animation is a DevTools screencast, not a screen recording, so it is silent
+and has no cursor commentary. All seven images are reproducible with the three setup lines in the
+README. What is still missing is a **narrated walkthrough**: a video with a voice track needs a
+recorder and a microphone, which this environment does not have.
 
 ## What I would do next, in order
 

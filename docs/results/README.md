@@ -21,7 +21,8 @@ hand, and nothing is included that was not actually run. The provider was the of
 | `postgres_verify.md` | 8/8 DDL checks, migrations and 13/13 HTTP steps on a real PostgreSQL | `make pg-verify` |
 | `judge_agreement.md` | `not_run` — 0 of 20 human labels filled in | `python -m eval.judge_agreement` |
 | `personas.md` | 20/20 scripted personas | `make personas` |
-| `../screenshots/*.png` | six captures of the running app | `make screenshots` |
+| `../screenshots/hero.gif` | eight seconds of the console, frame by frame | `make screenshots` |
+| `../screenshots/*.png` | six stills of the running app | `make screenshots` |
 
 ## Reading the numbers honestly
 

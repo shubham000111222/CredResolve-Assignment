@@ -35,6 +35,10 @@ from pathlib import Path
 
 OUT = Path("docs/screenshots")
 DRIVER = Path(__file__).with_suffix(".mjs")
+GIF_DRIVER = Path(__file__).with_name("hero_gif.mjs")
+GIF = "hero.gif"
+GIF_WIDTH = 1000
+GIF_MAX_COLOURS = 96
 MAX_WIDTH = 1400
 
 
@@ -144,6 +148,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--node-modules", type=Path, default=Path("node_modules"))
     parser.add_argument("--port", type=int, default=8011)
     parser.add_argument("--dashboard-port", type=int, default=8511)
+    parser.add_argument("--no-gif", action="store_true", help="skip the hero animation")
     args = parser.parse_args(argv)
 
     if shutil.which("node") is None:
@@ -232,6 +237,14 @@ def main(argv: list[str] | None = None) -> int:
         lead_ids = [row["id"] for row in leads]
         warmup = _warmup(f"http://127.0.0.1:{args.port}", lead_ids)
         demo_lead = next((row["id"] for row in leads if not row.get("do_not_contact")), lead_ids[0])
+        gif_lead = next(
+            (
+                row["id"]
+                for row in leads
+                if not row.get("do_not_contact") and row["id"] != demo_lead
+            ),
+            demo_lead,
+        )
         dnd_lead = next((row["id"] for row in leads if row.get("do_not_contact")), demo_lead)
         print(f"warm-up: {len(warmup)} turns across {len(lead_ids[1:5])} leads")
         (args.out).mkdir(parents=True, exist_ok=True)
@@ -267,6 +280,34 @@ def main(argv: list[str] | None = None) -> int:
         if proc.returncode != 0:
             print(proc.stderr[-2000:])
             raise SystemExit("browser driver failed")
+
+        if not args.no_gif:
+            staged_gif = driver_packages.parent / "_aria_hero_gif.mjs"
+            shutil.copyfile(GIF_DRIVER, staged_gif)
+            frames_dir = workdir / "frames"
+            timings = workdir / "frames.json"
+            gif_config = dict(config)
+            gif_config.update(
+                {
+                    # A lead with an empty thread, so the recording starts from a clean screen.
+                    "url": f"http://127.0.0.1:{args.port}/?lead={gif_lead}",
+                    "outDir": str(frames_dir),
+                    "framesJson": str(timings),
+                }
+            )
+            proc = subprocess.run(  # noqa: S603
+                ["node", str(staged_gif), json.dumps(gif_config)],
+                env=node_env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            print(proc.stdout.strip())
+            if proc.returncode == 0:
+                _assemble_gif(frames_dir, timings, args.out / GIF)
+            else:
+                print(proc.stderr[-1200:])
+            staged_gif.unlink(missing_ok=True)
     finally:
         for process in (api, dashboard):
             process.terminate()
@@ -280,6 +321,70 @@ def main(argv: list[str] | None = None) -> int:
     _optimise(args.out)
     print(f"wrote {args.out}")
     return 0
+
+
+def _assemble_gif(frames_dir: Path, timings: Path, out: Path) -> None:
+    """Turn the screencast frames into one GIF, keeping the real pacing.
+
+    Screencast frames arrive when the page changes, not on a clock, so each frame carries its own
+    duration from the gap to the next one. PIL takes a duration list, which is why the animation
+    is assembled here rather than with a single `-delay` for every frame.
+    """
+    from PIL import Image
+
+    records = json.loads(timings.read_text())["frames"]
+    if len(records) < 4:
+        print("gif: too few frames captured, skipping")
+        return
+
+    images: list[Image.Image] = []
+    durations: list[int] = []
+    seen: set[int] = set()
+    for current, following in zip(records, records[1:] + [records[-1]], strict=False):
+        source = frames_dir / current["name"]
+        if not source.exists():
+            continue
+        gap = (following["at"] - current["at"]) if following is not current else 400
+        raw = source.read_bytes()
+        # The screencast fires on every paint, including repaints that look identical. Drop the
+        # duplicates and hand their time to the frame still on screen.
+        fingerprint = hash(raw)
+        if fingerprint in seen:
+            if durations:
+                durations[-1] = min(durations[-1] + max(0, int(gap or 0)), 1400)
+            continue
+        seen.add(fingerprint)
+        frame = Image.open(source).convert("RGB")
+        scale = GIF_WIDTH / frame.width
+        frame = frame.resize((GIF_WIDTH, int(frame.height * scale)), Image.LANCZOS)
+        frame = frame.convert("P", palette=Image.ADAPTIVE, colors=GIF_MAX_COLOURS)
+        images.append(frame)
+        durations.append(max(40, min(int(gap or 60), 700)))
+
+    if not images:
+        print("gif: no usable frames")
+        return
+    images[0].save(
+        out,
+        save_all=True,
+        append_images=images[1:],
+        duration=durations,
+        loop=0,
+        optimize=True,
+        disposal=2,
+    )
+    # ImageMagick's frame differencing shaves a third off again where it is available.
+    if shutil.which("convert") is not None:
+        squeezed = out.with_suffix(".opt.gif")
+        subprocess.run(  # noqa: S603
+            ["convert", str(out), "-layers", "Optimize", str(squeezed)],
+            check=False,
+            capture_output=True,
+        )
+        if squeezed.exists() and squeezed.stat().st_size < out.stat().st_size:
+            squeezed.replace(out)
+        squeezed.unlink(missing_ok=True)
+    print(f"gif: {len(images)} frames · {out.stat().st_size / 1_000_000:.1f} MB · {out}")
 
 
 def _optimise(out: Path) -> None:

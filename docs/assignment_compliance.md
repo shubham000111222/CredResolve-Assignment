@@ -114,7 +114,7 @@ hosted-model surface is not.** Of the 65 rows below, **54 are done, 7 partial, 3
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
 | H1 | Title, value prop, badges, live links, 60-second TL;DR | **Partial** | all present except a real live URL |
-| H2 | Hero GIF / screenshot | **Partial** | six real screenshots now lead the README (section 0). The **animated GIF/video walkthrough** is still not made — that needs a screen recorder |
+| H2 | Hero GIF / screenshot | **Done** | `docs/screenshots/hero.gif` — eight seconds of the console captured as a DevTools screencast (real frame timings, ~2 MB) — plus six stills, all leading the README (section 0), all reproducible with `make screenshots`. A *narrated* video is still not made |
 | H3 | Feature list mapped to the brief's checklist | **Done** | `README.md` §1 and this document |
 | H4 | Architecture diagram + "LLM decides, code enforces" | **Done** | README §3, `docs/architecture.md` |
 | H5 | Model selection and benchmark tables | **Done** | `docs/models.md`, `docs/results/model_comparison.md` |
@@ -164,8 +164,8 @@ Still genuinely open:
   suite cannot be passed off as an improvised one.
 - **Judge, cross-model benchmark, billed cost** (F3, F10) — code paths exist, results are
   `not_run`.
-- **A recorded walkthrough** (H2) — six real screenshots exist (`make screenshots`); the
-  GIF/video does not.
+- **A narrated video** (H2) — the hero GIF and six stills exist (`make screenshots`); there is
+  no voice-over recording.
 - **Live URLs** (G6) — nothing deployed; no hosting account exists here.
 - **Human labels** (F4) — 20 turns sampled, labels blank; that is a human's job, not mine.
 - **pgvector** (G8) — plain Postgres now runs end-to-end via `scripts/pg_verify.py` (DDL,

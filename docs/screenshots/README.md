@@ -10,12 +10,18 @@ routing, tool calls and guardrail verdict.
 
 | File | What it shows |
 |---|---|
+| `hero.gif` | Eight seconds of the console: a test-ride request answered, then a discount refused — a DevTools screencast with its real timings |
 | `console-product-qa.png` | A price-and-range question answered from the catalogue, with the turn trace (`served_by: mock (offline)` — no provider key here) |
 | `console-booking.png` | The primary conversion: asked for Saturday, told plainly that Saturday is not free, offered the nearest real slots |
 | `console-discount-refusal.png` | A discount it cannot approve: escalation to a human, no invented percentage |
 | `console-dnd-block.png` | A customer who opted out gets no second message; the turn is blocked and logged |
 | `simulated-inbox.png` | Delivery proof: every outbound message recorded in a simulated outbox, not sent |
 | `dashboard.png` | The operations console: funnel, volume, objections, opt-outs, from the same database |
+
+The animation is captured as frames through the Chrome DevTools Protocol (`Page.startScreencast`),
+not by a screen recorder, and assembled with each frame's measured duration, so typing looks fast
+and thinking looks slow. Duplicate repaints are dropped and the palette is reduced to 96 colours to
+keep the file near 2 MB.
 
 Chromium comes from the `@sparticuz/chromium` npm package (no CDN download), driven by
 `puppeteer-core`; Playwright's own browser CDN is unreachable from the build environment.
