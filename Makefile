@@ -1,4 +1,6 @@
-.PHONY: dashboard demo-transcript help install up down logs seed index test lint fmt cov coverage ci eval eval-smoke e2e benchmark report economics demo demo-all demo-data demo-talk api-docs migrate clean
+NODE_MODULES ?= node_modules
+
+.PHONY: screenshots dashboard demo-transcript help install up down logs seed index test lint fmt cov coverage ci eval eval-smoke e2e benchmark report economics demo demo-all demo-data demo-talk api-docs migrate clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -64,6 +66,9 @@ models: ## Compare chat models + embedders -> docs/results/model_comparison.md
 
 labels: ## Sample 20 real turns for human/judge calibration (labels left blank by design)
 	$(PY) -m scripts.sample_human_labels
+
+screenshots: ## Re-take the README screenshots (needs puppeteer-core + @sparticuz/chromium)
+	$(PY) -m scripts.screenshots --node-modules $(NODE_MODULES)
 
 pg-verify: ## Apply the DDL + migrations + HTTP suite to a real PostgreSQL (needs pgserver)
 	$(PY) -m scripts.pg_verify

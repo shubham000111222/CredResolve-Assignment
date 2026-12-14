@@ -10,13 +10,36 @@ enforcing every promise the model is allowed to make.
 
 Built as a production-shaped system, not a prompt: FastAPI service, SQLAlchemy schema,
 Alembic migrations, a ten-page operations dashboard, an evaluation harness with adversarial
-cases, benchmarks and unit economics produced by running code, and a 341-test suite.
+cases, benchmarks and unit economics produced by running code, and a 352-test suite.
 
 > **Honesty note.** There is no live model key in this environment, so all measured
 > numbers below were produced with the scripted offline mock provider (a test double that
 > exercises the same code paths, recorded honestly in every artefact). Numbers that
 > require a real provider — LLM-as-judge scores, live latency, billed cost — are marked
 > **Not yet run**, never estimated into a table that looks measured.
+
+---
+
+## 0. Screenshots
+
+Taken from the running app by `make screenshots` — a real Chromium driving the real chat UI
+against a seeded database. Nothing here is a mockup: each reply in these images came back from
+the agent over HTTP, and the trace panel on the right is the turn's actual routing, tool calls
+and guardrail verdict.
+
+| | |
+|---|---|
+| ![Product Q&A with the turn trace](docs/screenshots/console-product-qa.png) | **Product Q&A.** A price-and-range question routed to `get_product`; every number in the reply is traceable to the catalogue, and the verifier's verdict is on the right. The trace also names what actually served the turn — here `mock (offline)`, because no provider key exists in this environment. |
+| ![Test-ride booking](docs/screenshots/console-booking.png) | **Booking a test ride.** The primary conversion. Asked for Saturday and offered Wednesday, the agent says so instead of quietly substituting — a slot it cannot offer is not a slot. |
+| ![Discount refusal](docs/screenshots/console-discount-refusal.png) | **A discount it cannot give.** No invented percentage: the request goes to a human escalation and the reply says plainly that it will not make one up. |
+| ![Opt-out blocked](docs/screenshots/console-dnd-block.png) | **The stop.** A customer who opted out gets no second message — the guardrail blocks the turn, the trace shows `blocked: true`, and the message stays logged for a human. |
+| ![Simulated outbox](docs/screenshots/simulated-inbox.png) | **Delivery proof.** Every outbound message lands in a simulated outbox, not on a phone: consent, quiet hours and allowlist have already passed. |
+| ![Dashboard overview](docs/screenshots/dashboard.png) | **Operations dashboard.** Funnel, volume, objections, opt-outs — computed from the same database the conversation wrote to. |
+
+> A browser could not be downloaded in the build environment (the Playwright CDN is blocked), so
+> the capture path uses the Chromium that ships inside the `@sparticuz/chromium` npm package,
+> driven by `puppeteer-core`. `python -m scripts.screenshots` re-takes all six; the setup line is
+> in the [reproduce](#reproduce-every-artefact) table.
 
 ---
 
@@ -92,18 +115,21 @@ make ci               # replicate the GitHub Actions workflow locally
 
 ### Screenshots
 
-There are none in this repository, and that is deliberate rather than forgotten: the
-environment this was built in cannot install a browser (the Playwright browser download is
-blocked), so `scripts/capture_screenshots.py` does not exist and no image is claimed. What
-replaces them, in order of usefulness:
+`make screenshots` re-takes all six — see [section 0](#0-screenshots). One-time setup, then
+the command:
 
-1. [`docs/results/demo_transcript.md`](docs/results/demo_transcript.md) — all seven scenarios
-   as real replies, with the tools each turn used and where the lead ended up.
-2. [`docs/results/sample_report.html`](docs/results/sample_report.html) — the daily report as
-   a reviewer receives it.
-3. `make up` + `make dashboard` — the chat UI and the ten-page console, in about ten seconds.
+```bash
+npm install --prefix /tmp/browser puppeteer-core @sparticuz/chromium
+pip install -e '.[shots]'
+make screenshots NODE_MODULES=/tmp/browser/node_modules
+```
 
-Line-by-line status of every brief requirement, including this one:
+The capture is not a mock-up: the script migrates and seeds a throwaway database, holds a few
+real conversations through the API so the dashboard is not empty, starts the API and the
+Streamlit console, and drives Chromium through the actual UI — typing into the composer and
+waiting for the streamed reply and the trace panel.
+
+Line-by-line status of every brief requirement:
 [`docs/assignment_compliance.md`](docs/assignment_compliance.md).
 
 Admin (token-guarded, `X-Admin-Token: demo-admin-token` by default): advance the clock,
@@ -301,7 +327,7 @@ Run with `make eval` (writes `docs/results/eval_*.json` and `eval_summary.md`).
 | LLM-as-judge (conversational quality) | **Not yet run** — needs a live provider. Rubric, weighted scoring, hard fails and the response parsing are covered by a stub-client test (`test_judge_path.py`), and judge–human kappa is wired (`eval/judge_agreement.py`, currently 0/20 labelled) |
 | Provider client path (stub server) | **5/5 passed** — request shape, tools, retries, cost |
 | PostgreSQL | **8/8 DDL checks · migrations ok · 13/13 HTTP on a real server** — `make pg-verify` |
-| Line coverage | **89.2%** — [`docs/results/coverage.md`](docs/results/coverage.md) |
+| Line coverage | **89.6%** — [`docs/results/coverage.md`](docs/results/coverage.md) |
 | CI gates | compliance (`ci_smoke --gate`) · **grounding 100%** (`golden_qa --gate-grounding`) · **20/20 personas** — all in `.github/workflows/ci.yml` |
 
 Checks read database state as well as reply text: a polite reply on top of a missing
@@ -436,7 +462,7 @@ benchmarks/     latency and throughput
 data/           catalog, competitors, KB markdown, synthetic leads/outcomes
 docs/           architecture, decisions, evaluation, runbook, security, limitations, results
 scripts/        seed, reindex, simulate history, sample report, demo, unit economics
-tests/          341 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
+tests/          352 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
 ```
 
 ## 19. The seven demo scenarios

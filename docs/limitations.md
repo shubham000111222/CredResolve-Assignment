@@ -87,6 +87,16 @@ the easiest thing to disprove in a live evaluation.
     is still unruns is the *vector* variant: embeddings are JSON (ADR-002), so the pgvector
     column and its ANN index exist only as a documented plan, not as code.
 
+## Screenshots
+
+The README images are real captures, not mock-ups, but they were taken with a Chromium inside an
+npm package rather than a system browser — Playwright's browser CDN is unreachable from the build
+environment, so `playwright install chromium` fails and the usual path is unavailable. `make
+screenshots` unpacks the bundled browser, drives the live UI, and writes `docs/screenshots/*.png`;
+the six images are reproducible with the three setup lines in the README. What is missing is a
+**video walkthrough**: recording one needs a browser session with a real microphone-free flow and
+a screen recorder, which this environment does not have.
+
 ## What I would do next, in order
 
 1. Run the same suite and benchmark against a live model; publish judge scores and billed

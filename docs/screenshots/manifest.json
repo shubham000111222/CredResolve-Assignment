@@ -1,0 +1,12 @@
+{
+  "token": true,
+  "shots": [
+    "console-booking.png",
+    "console-discount-refusal.png",
+    "console-dnd-block.png",
+    "console-product-qa.png",
+    "dashboard.png",
+    "manifest.json",
+    "simulated-inbox.png"
+  ]
+}

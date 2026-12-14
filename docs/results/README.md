@@ -17,7 +17,11 @@ hand, and nothing is included that was not actually run. The provider was the of
 | `e2e_smoke.json` | 13 HTTP steps from ingestion to report, all passing | `make e2e` |
 | `sample_report.md` / `.html` | the daily management report, generated from the demo DB | `make report` |
 | `demo_transcript.md` | The seven mandatory scenarios, as real replies | `make demo-transcript` |
-| `coverage.md` | 89.3% line coverage, weakest modules first | `make coverage` |
+| `coverage.md` | 89.6% line coverage, weakest modules first | `make coverage` |
+| `postgres_verify.md` | 8/8 DDL checks, migrations and 13/13 HTTP steps on a real PostgreSQL | `make pg-verify` |
+| `judge_agreement.md` | `not_run` — 0 of 20 human labels filled in | `python -m eval.judge_agreement` |
+| `personas.md` | 20/20 scripted personas | `make personas` |
+| `../screenshots/*.png` | six captures of the running app | `make screenshots` |
 
 ## Reading the numbers honestly
 

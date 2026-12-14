@@ -105,7 +105,7 @@ hosted-model surface is not.** Of the 65 rows below, **54 are done, 7 partial, 3
 | G4 | Unit economics from real `llm_calls` + sensitivity | **Done** | `docs/unit_economics.md` (₹0.33/conversation, sensitivity table) |
 | G5 | Docker + compose + render.yaml + health checks | **Partial** | files written and now **statically tested** (`tests/unit/test_deployment_files.py`: services, migrate-seed-index command, `/healthz` wiring, blueprint env vars against `Settings`, image contents). The API container had **no healthcheck** until that test was written; it does now. Still **never built** — no Docker daemon here |
 | G6 | Live URLs in README | **Not run** | `<<PASTE_RENDER_URL>>` placeholder; nothing deployed |
-| G7 | Screenshots via Playwright | **Missing** | `pip install playwright` works; the **browser download is blocked** (verified again: `Failed to download Chrome for Testing`). No image is claimed; `docs/limitations.md` #14 |
+| G7 | Screenshots via Playwright | **Done, by a different browser** | Playwright's own CDN is blocked here (`Failed to download Chrome for Testing`), so `make screenshots` drives the Chromium bundled in `@sparticuz/chromium` via `puppeteer-core`: real UI, real turns, six PNGs in `docs/screenshots/` (`scripts/screenshots.py`). Drop-in replacement when a browser is available |
 | G8 | Postgres + pgvector path | **Partial** | compose uses `pgvector/pgvector:pg16`; embeddings are stored as JSON (ADR-002). The schema compiles (`docs/results/postgres_schema.sql`, 23 tables, drift-tested) **and now runs**: `scripts/pg_verify.py` applies that DDL to a real PostgreSQL server, runs `alembic upgrade head` on a clean database, and passes the 13-step HTTP suite on it — 8/8 DDL checks (`docs/results/postgres_verify.md`). Still missing: the actual `vector` column + ANN index |
 | G9 | Voice (Whisper/TTS) stretch | **Missing** | deliberately out of scope; recorded as stretch |
 
@@ -114,7 +114,7 @@ hosted-model surface is not.** Of the 65 rows below, **54 are done, 7 partial, 3
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
 | H1 | Title, value prop, badges, live links, 60-second TL;DR | **Partial** | all present except a real live URL |
-| H2 | Hero GIF / screenshot | **Missing** | no browser automation (G7); README says so in place of a fake image |
+| H2 | Hero GIF / screenshot | **Partial** | six real screenshots now lead the README (section 0). The **animated GIF/video walkthrough** is still not made — that needs a screen recorder |
 | H3 | Feature list mapped to the brief's checklist | **Done** | `README.md` §1 and this document |
 | H4 | Architecture diagram + "LLM decides, code enforces" | **Done** | README §3, `docs/architecture.md` |
 | H5 | Model selection and benchmark tables | **Done** | `docs/models.md`, `docs/results/model_comparison.md` |
@@ -131,7 +131,7 @@ real retrieval improvement (75% → 90% top-1, no regressions), `compare_models.
 Postgres DDL compile + drift test, `docs/OWNERSHIP.md`, `docs/models.md`,
 `docs/unit_economics.md`, `human_labels.csv` (sample only), and Make targets for all of it.
 
-Six product defects were found by building those, and fixed:
+Ten product defects were found by building those, and fixed:
 
 1. A named product plus a fact keyword (*top speed, battery, warranty, charging*) went to the
    generic discovery question instead of the catalogue — golden QA measured **34% → 96%**
@@ -146,6 +146,17 @@ Six product defects were found by building those, and fixed:
    found by the ready-to-book persona.
 6. The retrieval ranker returned the top-scoring chunk of the right document rather than the
    chunk that answers the question; the mock now reranks the retrieved chunks on overlap.
+7. A question naming two scooters ("comparing the 450X and the Rizta — what does the 450X
+   cost?") was answered about whichever came first in the alias table. Found in a screenshot;
+   the product mentioned most often now wins, ties broken by first mention.
+8. The trace reported `gpt-4o-mini` as the model while the offline double answered. It now
+   carries `served_by`, so a recorded run cannot claim a call that never happened.
+9. A named day was silently swapped: "a test ride this Saturday" was answered with Wednesday
+   slots and no remark, and the requested *city* was ignored in favour of the brand default.
+   Both are now honoured, and an unavailable day is stated out loud.
+10. "The first one works, book it please" never booked — the acceptance fell through to
+    qualification. Fixed, along with the reverse miss it exposed: `BOOKING_RE` contains
+    *confirm*, so "confirm the 0% loan, no paperwork" was read as a booking request.
 
 Still genuinely open:
 
@@ -153,11 +164,13 @@ Still genuinely open:
   suite cannot be passed off as an improvised one.
 - **Judge, cross-model benchmark, billed cost** (F3, F10) — code paths exist, results are
   `not_run`.
-- **Screenshots, hero GIF, live URLs** (G6, G7, H2) — `pip install playwright` succeeds but
-  the browser download is blocked; no deploy account exists.
+- **A recorded walkthrough** (H2) — six real screenshots exist (`make screenshots`); the
+  GIF/video does not.
+- **Live URLs** (G6) — nothing deployed; no hosting account exists here.
 - **Human labels** (F4) — 20 turns sampled, labels blank; that is a human's job, not mine.
-- **pgvector** (G8) — plain Postgres now runs end-to-end via `scripts/pg_verify.py`; the DDL compiles and is drift-tested, but no server
-  was available, and the embedding column is still JSON rather than `vector`.
+- **pgvector** (G8) — plain Postgres now runs end-to-end via `scripts/pg_verify.py` (DDL,
+  migrations, 13-step HTTP suite, rows verified); the embedding column is still JSON rather
+  than `vector`.
 - **Files over 300 lines** (A7) — `orchestrator.py`, `tool_actions.py`, `mock_llm.py`.
 - **Repo name** — the brief names `ai-sales-agent-ather`; this repo is
   `CredResolve-Assignment`. Renaming is a GitHub setting, not a code change.
