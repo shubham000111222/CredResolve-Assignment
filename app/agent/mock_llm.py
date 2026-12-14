@@ -38,7 +38,10 @@ PRODUCT_ALIASES: list[tuple[str, str]] = [
 GREETING_RE = re.compile(
     r"^\s*(hi|hii|hello|hey|namaste|namaskara|good\s+(morning|evening))\b", re.I
 )
-PRICE_RE = re.compile(r"\b(price|cost|kitna|kitne|how much|ex-?showroom|on-?road)\b", re.I)
+PRICE_RE = re.compile(
+    r"\b(price|cost|costly|expensive|pricey|budget|lakh|kitna|kitne|how much|ex-?showroom|on-?road)\b",
+    re.I,
+)
 EMI_RE = re.compile(r"\b(emi|finance|loan|monthly|instal?lment|down ?payment)\b", re.I)
 RANGE_RE = re.compile(r"\b(range|km per|mileage|kitna chalti|charge last)\b", re.I)
 CHARGE_RE = re.compile(r"\b(charg|apartment|flat|society|socket|plug)\b", re.I)
@@ -47,8 +50,14 @@ SERVICE_RE = re.compile(r"\b(service|repair|centre|center|maintenance)\b", re.I)
 SUBSIDY_RE = re.compile(r"\b(subsidy|incentive|rebate|fame)\b", re.I)
 RESALE_RE = re.compile(r"\b(resale|resell|second hand|exchange value)\b", re.I)
 EXCHANGE_RE = re.compile(r"\b(exchange|old scooter|purani)\b", re.I)
-TESTRIDE_RE = re.compile(r"\b(test ?ride|ride|trial|try it|book.*ride|slot)\b", re.I)
+TESTRIDE_RE = re.compile(r"\b(test ?ride|test-ride|trial|try it|book.*ride|slot)\b", re.I)
 BOOKING_RE = re.compile(r"\b(book|confirm|yes|haan|ha|ok|okay|sure|done|reserve)\b", re.I)
+# Only a short, clearly affirmative message counts as accepting an offered slot.
+_AFFIRM_RE = re.compile(
+    r"^\s*(yes|yeah|yep|ok|okay|sure|haan|ha|confirm|book it|done|that works|works)\b|"
+    r"\b(10|11|12|3|4|5|6)\s*(am|pm)\b.*\b(works|ok|fine|good)\b",
+    re.I,
+)
 DISCOUNT_RE = re.compile(r"\b(discount|off|kam|reduce|deal|best price|negotiat)\b", re.I)
 COMPETITOR_RE = re.compile(r"\b(ola|iqube|tvs|chetak|bajaj|competitor|compare)\b", re.I)
 ESCALATE_RE = re.compile(r"\b(complain|manager|human|senior|angry|lawyer|legal|refund)\b", re.I)
@@ -90,6 +99,7 @@ def _plain(text: str, limit: int = 420) -> str:
         if not stripped or stripped.startswith("|") or stripped.startswith("#"):
             continue
         stripped = re.sub(r"^[-*]\s+", "", stripped)
+        stripped = stripped.replace("**", "").replace("__", "")
         lines.append(stripped)
         if sum(len(x) for x in lines) > limit:
             break
@@ -116,12 +126,56 @@ class MockPolicy:
         tool_names = {t.get("name") for t in tools}
         user_text = self._last_user_text(messages)
         results = self._tool_results_since_user(messages)
+        product = _product_from(user_text)
 
         if results:
+            last = results[-1]
+            # A slot list was just produced and the customer accepted it: book now.
+            if (
+                last.get("tool") == "check_test_ride_slots"
+                and last.get("ok")
+                and _AFFIRM_RE.search(user_text)
+            ):
+                offered = (last.get("data") or {}).get("slots") or []
+                if offered:
+                    slot = self._choose_slot(offered, user_text)
+                    return "", [
+                        ToolCallRequest(
+                            id=f"mock-{len(messages)}-book",
+                            name="book_test_ride",
+                            arguments={
+                                "product_id": product
+                                or self._product_from_history(messages)
+                                or "ather-450x",
+                                "slot": slot["start"],
+                                "location": slot["location"],
+                            },
+                        )
+                    ]
             return self._finalise(messages, results), []
 
         available = len(messages)
-        product = _product_from(user_text)
+
+        # A slot list was already offered and the customer is now accepting it.
+        offered = self._slots_from_history(messages)
+        if offered and _AFFIRM_RE.search(user_text) and not COMPETITOR_RE.search(user_text):
+            slot = self._choose_slot(offered, user_text)
+            return (
+                "",
+                [
+                    ToolCallRequest(
+                        id=f"mock-{available}-book",
+                        name="book_test_ride",
+                        arguments={
+                            "product_id": product
+                            or self._product_from_history(messages)
+                            or "ather-450x",
+                            "slot": slot["start"],
+                            "location": slot["location"],
+                        },
+                    )
+                ],
+            )
 
         def call(name: str, args: dict[str, Any]) -> tuple[str, list[Any]]:
             if name not in tool_names:
@@ -157,7 +211,21 @@ class MockPolicy:
             name = next((n for n in ("ola", "iqube", "chetak") if n in user_text.lower()), "ola")
             return call("get_competitor_info", {"name": name})
         if PAY_RE.search(user_text) and "booking" in user_text.lower():
-            return call("create_payment_link", {"booking_id": self._last_booking_id(messages)})
+            booking_id = self._last_booking_id(messages) or self._booking_id_from_text(messages)
+            if booking_id:
+                return call("create_payment_link", {"booking_id": booking_id})
+            return (
+                "I don't have a confirmed booking on this chat yet — shall I book a test ride "
+                "first? The booking amount only applies once a booking exists.",
+                [],
+            )
+        # Accepting an offered time ("yes, 10 am works") means: fetch slots, then book.
+        if _AFFIRM_RE.search(user_text) and (
+            TIME_RE.search(user_text) or len(user_text.split()) <= 4
+        ):
+            return call(
+                "check_test_ride_slots", {"city": default_city, "date_range": "next_3_days"}
+            )
         if TESTRIDE_RE.search(user_text) and (
             TIME_RE.search(user_text) or BOOKING_RE.search(user_text)
         ):
@@ -184,6 +252,9 @@ class MockPolicy:
             )
         if PRICE_RE.search(user_text):
             return call("get_product", {"product_id": product or "ather-450x"})
+        if RANGE_RE.search(user_text) and product:
+            # "range of the Rizta" is a product question, not a policy question.
+            return call("get_product", {"product_id": product})
         if RANGE_RE.search(user_text):
             return call("search_kb", {"query": "real world range what to expect"})
         if CHARGE_RE.search(user_text):
@@ -258,6 +329,29 @@ class MockPolicy:
                 return int(data["booking_id"])
         return None
 
+    @staticmethod
+    def _choose_slot(slots: list[dict[str, Any]], text: str) -> dict[str, Any]:
+        match = re.search(r"\b(\d{1,2})\s*(am|pm)\b", text.lower())
+        if match:
+            hour = int(match.group(1)) % 12 + (12 if match.group(2) == "pm" else 0)
+            for slot in slots:
+                try:
+                    from datetime import datetime
+
+                    if datetime.fromisoformat(slot["start"]).hour == hour:
+                        return slot
+                except (KeyError, ValueError):
+                    continue
+        return slots[0]
+
+    @staticmethod
+    def _booking_id_from_text(messages: list[Message]) -> int | None:
+        for message in reversed(messages):
+            match = re.search(r"booking #(\d+)", str(message.get("content") or ""), re.I)
+            if match:
+                return int(match.group(1))
+        return None
+
     def _product_from_history(self, messages: list[Message]) -> str | None:
         for message in reversed(messages):
             content = str(message.get("content") or "")
@@ -279,7 +373,31 @@ class MockPolicy:
         )
 
     # -- final answer grounded in tool output --------------------------------
+    # When several tools ran, answer from the one that decides the turn.
+    _TOOL_PRIORITY = [
+        "book_test_ride",
+        "create_payment_link",
+        "escalate_to_human",
+        "request_discount",
+        "check_test_ride_slots",
+        "estimate_emi",
+        "get_product",
+        "get_competitor_info",
+        "schedule_callback",
+        "search_kb",
+    ]
+
     def _finalise(self, messages: list[Message], results: list[dict[str, Any]]) -> str:
+        ranked = sorted(
+            results,
+            key=lambda r: (
+                self._TOOL_PRIORITY.index(r.get("tool"))
+                if r.get("tool") in self._TOOL_PRIORITY
+                else len(self._TOOL_PRIORITY)
+            ),
+        )
+        primary = ranked[0].get("tool")
+        results = [r for r in results if r.get("tool") == primary] or results
         parts: list[str] = []
         for result in results:
             tool = result.get("tool")
@@ -346,8 +464,8 @@ class MockPolicy:
                     parts.append(
                         "I'm not able to approve a discount of that size myself, and I won't "
                         "invent one. I've flagged it to a human advisor who can look at what's "
-                        "possible; meanwhile a test ride costs nothing and tells you more than a "
-                        "discussion about ₹5,000 will."
+                        "possible; meanwhile a test ride costs nothing and tells you more about the "
+                        "scooter than a discussion about the price will."
                     )
             elif tool == "get_competitor_info":
                 facts = data.get("public_facts") or []

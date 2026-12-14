@@ -19,6 +19,9 @@ Illustrative EMI at 9.5% for 36 months with 10% down:
 | 450X | ₹1,40,000 | ~₹4,036 |
 | 450 Apex | ₹1,89,000 | ~₹5,449 |
 
+A booking amount of ₹2,500 (illustrative) confirms a scooter order and is adjusted against the
+final price. It is separate from the finance down payment.
+
 **These are illustrative, not an offer.** The actual EMI depends on the lender, the customer's credit profile, the down payment and the on-road price (ex-showroom + insurance + registration + accessories). The showroom finance desk gives the binding quote.
 
 ## The EMI calculation

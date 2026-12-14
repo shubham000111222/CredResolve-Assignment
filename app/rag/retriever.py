@@ -9,7 +9,6 @@ paraphrases ("can I charge it in my flat?"). We combine both and always expose t
 from __future__ import annotations
 
 import math
-import re
 from collections import Counter
 from dataclasses import asdict, dataclass
 
@@ -22,6 +21,13 @@ from app.rag.embeddings import EmbeddingUnavailable, cosine_scores, get_embedder
 
 VECTOR_WEIGHT = 0.65
 KEYWORD_WEIGHT = 0.35
+# Curated priors: the objection-handling doc explains *how to think*, so for a factual
+# question the underlying fact document should outrank it. This is a deliberate,
+# documented ranking knob (docs/evaluation.md explains how it is tuned).
+DOC_PRIORS = {
+    "objection-handling-guidelines.md": 0.72,
+    "what-we-never-promise.md": 0.88,
+}
 _STOP = {
     "the", "a", "an", "is", "are", "do", "does", "can", "i", "my", "to", "of", "in",
     "for", "and", "or", "it", "on", "at", "be", "will", "what", "how", "much", "many",
@@ -138,24 +144,32 @@ def retrieve(
         if vector_ok
         else kw  # keyword-only mode; reported in the tool result metadata
     )
+    prior = np.array([DOC_PRIORS.get(r.doc, 1.0) for r in rows], dtype=np.float32)
+    combined = _normalise(combined * prior)
 
-    order = np.argsort(-combined)[: max(k * 3, k)]
+    order = np.argsort(-combined)[: max(k * 4, k)]
     results: list[RetrievedChunk] = []
-    seen: set[str] = set()
+    seen_sections: set[str] = set()
+    per_doc: dict[str, int] = {}
     for idx in order:
         row = rows[int(idx)]
         if combined[int(idx)] < min_score:
             continue
-        key = re.sub(r"#.*$", "", str((row.metadata_json or {}).get("source_id", row.section)))
-        if key in seen:
+        source_id = str((row.metadata_json or {}).get("source_id", row.section))
+        if source_id in seen_sections:
             continue
-        seen.add(key)
+        # Allow at most two sections from one document so a single verbose doc
+        # cannot crowd out the rest of the answer.
+        per_doc[row.doc] = per_doc.get(row.doc, 0) + 1
+        if per_doc[row.doc] > 2:
+            continue
+        seen_sections.add(source_id)
         results.append(
             RetrievedChunk(
                 doc=row.doc,
                 section=row.section,
                 text=row.text,
-                source_id=str((row.metadata_json or {}).get("source_id", row.section)),
+                source_id=source_id,
                 score=round(float(combined[int(idx)]), 4),
                 vector_score=round(float(vec[int(idx)]), 4),
                 keyword_score=round(float(kw[int(idx)]), 4),
