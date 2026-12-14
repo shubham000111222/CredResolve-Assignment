@@ -44,6 +44,16 @@ def _consent(lead: Lead, channel: str) -> bool:
     }.get(channel, False)
 
 
+def reply_channel(lead: Lead, requested: str) -> str:
+    """Where an *inbound* reply should go.
+
+    If the customer wrote from a channel they have not consented to (a stale
+    preferred_channel, say), replying there would be blocked at the gate anyway. Fall back
+    to the web/console thread instead of silently failing.
+    """
+    return requested if _consent(lead, requested) else "web_chat"
+
+
 def send_via_channel(db: Session, row: Outbox) -> dict:
     lead = db.get(Lead, row.lead_id)
     if lead is None:

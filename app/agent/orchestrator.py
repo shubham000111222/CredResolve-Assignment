@@ -30,6 +30,7 @@ from app.agent.llm import LLMClient, LLMUnavailable, ToolCallRequest
 from app.agent.tool_context import ToolContext
 from app.audit import write as audit
 from app.channels import outbox
+from app.channels.router import reply_channel
 from app.db.models import Conversation, Escalation, HallucinationFlag, Lead, Message
 from app.observability import log_event, new_trace_id
 from app.policy_store import get_policy
@@ -88,6 +89,8 @@ class SalesAgent:
         started = time.perf_counter()
         trace = trace_id or new_trace_id()
         policy = get_policy(db)
+        # A reply can only go out on a consented channel; never fail at the gate silently.
+        channel = reply_channel(lead, channel)
         conversation = self._conversation(db, lead, channel)
         inbound = Message(
             conversation_id=conversation.id,
