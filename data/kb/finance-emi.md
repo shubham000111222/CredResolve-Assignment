@@ -9,15 +9,15 @@ Most Ather buyers finance part of the ex-showroom price. Typical structures:
 - Interest rates vary by lender and credit profile; our illustrative model uses 9.5% per annum.
 - A processing fee of around ₹1,500 (illustrative) may apply.
 
-Illustrative EMI at 9.5% for 36 months with 10% down:
+Illustrative EMI at 9.5% for 36 months with 10% down, on the starting ex-showroom prices checked against the official Ather pages on 2026-12-14:
 
 | Model | Ex-showroom | Illustrative EMI/month |
 |---|---|---|
-| Rizta S | ₹1,09,000 | ~₹3,142 |
-| Rizta Z | ₹1,25,000 | ~₹3,603 |
-| 450S | ₹1,24,000 | ~₹3,574 |
-| 450X | ₹1,40,000 | ~₹4,036 |
-| 450 Apex | ₹1,89,000 | ~₹5,449 |
+| Rizta S | ₹1,21,999 | ~₹3,517 |
+| Rizta Z | ₹1,36,999 | ~₹3,950 |
+| 450S | ₹1,35,999 | ~₹3,921 |
+| 450X | ₹1,48,998 | ~₹4,296 |
+| 450 Apex | ₹1,94,999 | ~₹5,622 |
 
 A booking amount of ₹2,500 (illustrative) confirms a scooter order and is adjusted against the
 final price. It is separate from the finance down payment.

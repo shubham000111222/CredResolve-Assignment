@@ -1,40 +1,40 @@
 # Ather product range — overview
 
-Ather sells two families of electric scooters in India: the **Rizta** family (comfort and family use) and the **450** family (performance and connectivity). Every product below is also in `data/catalog.json`, which is the single source of truth for prices. If this document and the catalog disagree, the catalog wins.
+Ather sells two families of electric scooters in India: the **Rizta** family (comfort and family use) and the **450** family (performance and connectivity). Every product below is also in `data/catalog.json`, which is the single source of truth for prices. If this document and the catalog disagree, the catalog wins. Prices and IDC ranges were checked against the official Ather product pages on 2026-12-14; they are **starting** ex-showroom prices for the standard battery and move with city and configuration.
 
 ## Rizta S
 
-- Family scooter, 2.9 kWh battery, claimed IDC range 105 km, real-world city range around 75 km.
+- Family scooter, 2.9 kWh battery, claimed IDC range 123 km (161 km with the long-range pack), real-world city range around 87 km.
 - Top speed 80 km/h. Calm throttle, aimed at riders carrying a pillion or new to EVs.
-- Longest seat in the segment with a pillion backrest, 34 L underseat storage, AutoHold.
+- Longest seat in the segment with a pillion backrest, 34 L boot plus a 22 L frunk (56 L total), AutoHold.
 - LCD display (no touchscreen). Best value if comfort matters more than features.
-- Ex-showroom from ₹1,09,000 (illustrative); illustrative EMI around ₹3,142/month for 36 months with 10% down.
+- Ex-showroom from ₹1,21,999; illustrative EMI around ₹3,517/month for 36 months with 10% down.
 
 ## Rizta Z
 
-- Same body as the Rizta S with the 3.7 kWh battery: claimed 160 km IDC, real-world city range around 105 km.
+- Same body as the Rizta S, adding the touchscreen, navigation and fall/tow alerts. Claimed IDC 123 km (161 km with the long-range pack), real-world city range around 87 km.
 - Adds the 7-inch touchscreen with navigation, plus fall detection and tow/theft alerts.
-- Ex-showroom from ₹1,25,000 (illustrative); illustrative EMI around ₹3,603/month.
+- Ex-showroom from ₹1,36,999; illustrative EMI around ₹3,950/month.
 
 ## Ather 450S
 
-- Entry point to the 450 family. 2.9 kWh battery, claimed 90 km IDC, real-world city range around 65 km.
+- Entry point to the 450 family. 2.9 kWh battery, claimed 122 km IDC (161 km with the long-range pack), real-world city range around 82 km.
 - Top speed 90 km/h and 0-40 km/h in about 3.9 s — noticeably quicker than the Rizta.
 - LCD dashboard, reverse assist, 30 L storage. No onboard touchscreen navigation.
-- Ex-showroom from ₹1,24,000 (illustrative); illustrative EMI around ₹3,574/month.
+- Ex-showroom from ₹1,35,999; illustrative EMI around ₹3,921/month.
 
 ## Ather 450X
 
-- The all-rounder: 3.7 kWh battery, claimed 150 km IDC, real-world city range around 100 km.
+- The all-rounder: claimed 126 km IDC on the standard battery (161 km long-range), real-world city range around 85 km.
 - 7-inch touchscreen with onboard navigation, OTA updates, four ride modes including Warp.
-- Ex-showroom from ₹1,40,000 (illustrative); illustrative EMI around ₹4,036/month.
+- Ex-showroom from ₹1,48,998; illustrative EMI around ₹4,296/month.
 - Most recommended for 30-50 km daily riders who want navigation and performance.
 
 ## Ather 450 Apex
 
-- Limited-run flagship: 3.7 kWh, 0-40 km/h in about 2.9 s, top speed 100 km/h, Warp+ mode.
+- Limited-run flagship: 3.7 kWh, 165 km IDC, 0-40 km/h in about 2.9 s, top speed 100 km/h, Warp+ mode.
 - Transparent panels and an exclusive colour. Priced as an enthusiast product.
-- Ex-showroom from ₹1,89,000 (illustrative); illustrative EMI around ₹5,449/month.
+- Ex-showroom from ₹1,94,999; illustrative EMI around ₹5,622/month.
 
 ## How to choose (talking points, not a script)
 

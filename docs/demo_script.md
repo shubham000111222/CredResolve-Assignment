@@ -110,8 +110,9 @@ Say these out loud; they are in `docs/limitations.md`:
 - hosted-model answer quality and LLM-as-judge scoring are **not yet run** — no keys in
   this build, so everything shown is the deterministic offline mock plus stubbed provider
   tests;
-- prices and specs come from an illustrative snapshot; `docs/TODO_VERIFY.md` lists every
-  field that must be checked before a real customer sees it;
+- prices and IDC ranges were checked against the official Ather pages on 2026-12-14, but
+  real-world ranges, accessory prices, finance assumptions and the demo offer codes are
+  still unverified — `docs/TODO_VERIFY.md` lists every field;
 - outbound runs in simulated mode against an allowlist — no real customer was messaged;
 - WhatsApp is written and unit-tested against a fake provider, never sent for real.
 

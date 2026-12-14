@@ -3,7 +3,7 @@
 ## Standard warranty
 
 - **Vehicle**: 3 years or 30,000 km, whichever comes first. Covers manufacturing defects, not wear items (tyres, brake pads, bulbs).
-- **Battery pack**: 3 years standard. The battery protection plan extends cover to 5 years, subject to its terms.
+- **Battery pack**: 3 years / 30,000 km standard. Ather also sells a 10-year battery warranty as an AtherStack Pro add-on for the Rizta and Apex; the terms come from Ather's warranty policy, not from us.
 
 These are the standard published terms. Always caveat with "subject to Ather's official warranty policy" — the customer will be given the written terms at delivery.
 
