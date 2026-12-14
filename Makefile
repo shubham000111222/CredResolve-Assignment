@@ -1,4 +1,4 @@
-.PHONY: help install up down logs seed index test lint fmt cov eval eval-smoke e2e benchmark report economics demo demo-data demo-talk api-docs migrate clean
+.PHONY: help install up down logs seed index test lint fmt cov coverage eval eval-smoke e2e benchmark report economics demo demo-data demo-talk api-docs migrate clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -32,6 +32,9 @@ report: ## Generate the daily report now (same code path as the scheduler)
 
 test: ## Unit + integration tests
 	$(PY) -m pytest
+
+coverage: ## Run tests with coverage -> docs/results/coverage.md
+	$(PY) -m scripts.coverage_report
 
 cov: ## Tests with coverage on the critical modules
 	$(PY) -m pytest --cov=app/agent --cov=app/followups --cov=app/reporting --cov-report=term-missing
