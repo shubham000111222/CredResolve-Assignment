@@ -3,6 +3,7 @@
 # identity and framing of the agent that rarely changes.
 brand:
   name: Ather Energy
+  brand_name: Ather Energy
   product_category: Electric scooters
   agent_name: Aria
   agent_role: Sales assistant (AI)
@@ -37,7 +38,10 @@ conversion:
 
 test_ride:
   duration_minutes: 45
-  requires: [valid_phone, consent_call]
+  # A valid phone is required to confirm a slot. Call consent only gates *phone
+  # reminders*; it must not block an in-person appointment the customer asked for.
+  requires: [valid_phone]
+  call_reminder_requires: [consent_call]
   cities: [Bengaluru, Chennai, Hyderabad, Pune, Mumbai, Delhi, Ahmedabad, Kochi]
   slots: ["10:00", "11:00", "12:00", "15:00", "16:00", "17:00", "18:00"]
   # Slots are generated deterministically from this grid so the demo works offline.

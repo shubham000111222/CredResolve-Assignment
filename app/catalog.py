@@ -142,3 +142,36 @@ def invalidate_cache() -> None:
 
 def source_path() -> Path:
     return CATALOG_PATH
+
+
+# --------------------------------------------------------------------------- #
+# Competitors (public, high-level, hedged)
+# --------------------------------------------------------------------------- #
+COMPETITORS_PATH = DATA_DIR / "competitors.json"
+
+
+@lru_cache(maxsize=1)
+def _load_competitors(_mtime: float = 0.0) -> dict[str, Any]:
+    with COMPETITORS_PATH.open("r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def competitors_meta() -> dict[str, Any]:
+    return _load_competitors(COMPETITORS_PATH.stat().st_mtime).get("meta", {})
+
+
+def get_competitor(name: str) -> dict[str, Any] | None:
+    """Fuzzy match: 'ola', 'S1 Pro', 'iqube', 'chetak' all resolve."""
+    needle = needlify((name or "").lower())
+    if not needle:
+        return None
+    entries = _load_competitors(COMPETITORS_PATH.stat().st_mtime).get("competitors", [])
+    for entry in entries:
+        candidates = [
+            needlify(entry["id"]),
+            needlify(entry["name"]),
+            needlify(entry["manufacturer"]),
+        ]
+        if any(needle in c or c in needle for c in candidates):
+            return entry
+    return None
