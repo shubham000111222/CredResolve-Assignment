@@ -20,7 +20,13 @@ _engine: Engine | None = None
 _session_factory: sessionmaker[Session] | None = None
 
 
-def _prepare_sqlite(url: str) -> None:
+def ensure_database_directory(url: str) -> None:
+    """Create the parent directory for a relative SQLite path.
+
+    SQLite will not create missing directories, so a fresh checkout (where
+    `data/runtime/` is git-ignored and absent) fails with "unable to open database
+    file". Alembic builds its own engine, so it calls this too.
+    """
     if url.startswith("sqlite:///./"):
         db_path = ROOT_DIR / url.replace("sqlite:///./", "")
         db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -30,7 +36,7 @@ def get_engine() -> Engine:
     global _engine, _session_factory
     if _engine is None:
         url = settings().database_url
-        _prepare_sqlite(url)
+        ensure_database_directory(url)
         kwargs: dict = {"pool_pre_ping": True, "future": True}
         if url.startswith("sqlite"):
             kwargs["connect_args"] = {"check_same_thread": False}

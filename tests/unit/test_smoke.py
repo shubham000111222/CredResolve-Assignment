@@ -54,3 +54,16 @@ def test_simulated_clock_advances():
     assert clock.now() - start >= timedelta(days=2)
     clock.reset()
     assert clock.now() - start < timedelta(seconds=5)
+
+
+def test_sqlite_directory_is_created_for_a_fresh_checkout():
+    """CI has no data/runtime/ directory; SQLite will not create it for us."""
+    import shutil
+
+    from app.db.session import ensure_database_directory
+    from app.settings import ROOT_DIR
+
+    target = ROOT_DIR / "data" / "runtime" / "pytest_nested" / "deeper"
+    ensure_database_directory("sqlite:///./data/runtime/pytest_nested/deeper/fresh.db")
+    assert target.is_dir()
+    shutil.rmtree(ROOT_DIR / "data" / "runtime" / "pytest_nested")
