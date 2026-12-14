@@ -131,6 +131,20 @@ booking. Both are fixed, and both would have been painful in a live demo.
 `--llm` lets a model play the customer from the same hidden ground truth; without a key it
 says `not_run` rather than passing scripted lines off as improvised ones.
 
+## 5b4 PostgreSQL verification
+
+```bash
+pip install pgserver 'psycopg[binary]'
+make pg-verify        # -> docs/results/postgres_verify.md
+```
+
+Starts a throwaway PostgreSQL server, applies the generated DDL verbatim, checks the types and
+constraints it claims (numeric money, varchar enums, JSON round-trip, a unique constraint that
+actually rejects), runs `alembic upgrade head` on a clean database, and then runs the 13-step
+HTTP smoke suite against it — confirming the rows the suite wrote are in Postgres afterwards.
+Current result: **8/8 DDL checks, migrations ok, 13/13 steps**. The pgvector column is still a
+documented plan, not code (ADR-002).
+
 ## 5b3. The Postgres path, as far as it can be checked here
 
 CI runs SQLite; deployment targets Postgres. `scripts/postgres_ddl.py` compiles the same

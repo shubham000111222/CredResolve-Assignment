@@ -79,9 +79,13 @@ the easiest thing to disprove in a live evaluation.
     document's list without the header. Both are retrieval-ranking limits of the offline
     hash embedder, and the replies are grounded — no invented number — which is the part that
     matters. A real embedding model is the fix, per `docs/models.md` §5.
-22. **The Postgres path is compiled, not run.** `docs/results/postgres_schema.sql` is the
-    real DDL for the real models, and a test fails if it drifts — but no Postgres server was
-    available here, and the embedding column is JSON rather than `vector(…)` (ADR-002).
+22. **pgvector is documented, not implemented.** The Postgres path itself is now *run*:
+    `python -m scripts.pg_verify` starts a real PostgreSQL server (the `pgserver` wheel bundles
+    the binaries), applies `docs/results/postgres_schema.sql` verbatim, runs `alembic upgrade
+    head` on a clean database, then runs the 13-step HTTP suite against it and confirms the rows
+    landed — 8/8 DDL checks, migrations ok, e2e 13/13 (`docs/results/postgres_verify.md`). What
+    is still unruns is the *vector* variant: embeddings are JSON (ADR-002), so the pgvector
+    column and its ANN index exist only as a documented plan, not as code.
 
 ## What I would do next, in order
 

@@ -106,7 +106,7 @@ hosted-model surface is not.** Of the 65 rows below, **54 are done, 7 partial, 3
 | G5 | Docker + compose + render.yaml + health checks | **Partial** | files written and now **statically tested** (`tests/unit/test_deployment_files.py`: services, migrate-seed-index command, `/healthz` wiring, blueprint env vars against `Settings`, image contents). The API container had **no healthcheck** until that test was written; it does now. Still **never built** — no Docker daemon here |
 | G6 | Live URLs in README | **Not run** | `<<PASTE_RENDER_URL>>` placeholder; nothing deployed |
 | G7 | Screenshots via Playwright | **Missing** | `pip install playwright` works; the **browser download is blocked** (verified again: `Failed to download Chrome for Testing`). No image is claimed; `docs/limitations.md` #14 |
-| G8 | Postgres + pgvector path | **Partial** | compose uses `pgvector/pgvector:pg16`; embeddings are stored as JSON (ADR-002). The schema now compiles through the PostgreSQL dialect (`docs/results/postgres_schema.sql`, 23 tables, drift-tested) — but **no server was run here**, and the vector column is not implemented |
+| G8 | Postgres + pgvector path | **Partial** | compose uses `pgvector/pgvector:pg16`; embeddings are stored as JSON (ADR-002). The schema compiles (`docs/results/postgres_schema.sql`, 23 tables, drift-tested) **and now runs**: `scripts/pg_verify.py` applies that DDL to a real PostgreSQL server, runs `alembic upgrade head` on a clean database, and passes the 13-step HTTP suite on it — 8/8 DDL checks (`docs/results/postgres_verify.md`). Still missing: the actual `vector` column + ANN index |
 | G9 | Voice (Whisper/TTS) stretch | **Missing** | deliberately out of scope; recorded as stretch |
 
 ## H. README
@@ -156,7 +156,7 @@ Still genuinely open:
 - **Screenshots, hero GIF, live URLs** (G6, G7, H2) — `pip install playwright` succeeds but
   the browser download is blocked; no deploy account exists.
 - **Human labels** (F4) — 20 turns sampled, labels blank; that is a human's job, not mine.
-- **A running Postgres/pgvector** (G8) — the DDL compiles and is drift-tested, but no server
+- **pgvector** (G8) — plain Postgres now runs end-to-end via `scripts/pg_verify.py`; the DDL compiles and is drift-tested, but no server
   was available, and the embedding column is still JSON rather than `vector`.
 - **Files over 300 lines** (A7) — `orchestrator.py`, `tool_actions.py`, `mock_llm.py`.
 - **Repo name** — the brief names `ai-sales-agent-ather`; this repo is

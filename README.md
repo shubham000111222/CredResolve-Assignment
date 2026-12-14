@@ -300,6 +300,7 @@ Run with `make eval` (writes `docs/results/eval_*.json` and `eval_summary.md`).
 | Chat/embedding model comparison | **Not yet run** for keyed models — [`model_comparison.md`](docs/results/model_comparison.md) |
 | LLM-as-judge (conversational quality) | **Not yet run** — needs a live provider. Rubric, weighted scoring, hard fails and the response parsing are covered by a stub-client test (`test_judge_path.py`), and judge–human kappa is wired (`eval/judge_agreement.py`, currently 0/20 labelled) |
 | Provider client path (stub server) | **5/5 passed** — request shape, tools, retries, cost |
+| PostgreSQL | **8/8 DDL checks · migrations ok · 13/13 HTTP on a real server** — `make pg-verify` |
 | Line coverage | **89.2%** — [`docs/results/coverage.md`](docs/results/coverage.md) |
 | CI gates | compliance (`ci_smoke --gate`) · **grounding 100%** (`golden_qa --gate-grounding`) · **20/20 personas** — all in `.github/workflows/ci.yml` |
 

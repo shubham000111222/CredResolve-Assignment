@@ -65,6 +65,9 @@ models: ## Compare chat models + embedders -> docs/results/model_comparison.md
 labels: ## Sample 20 real turns for human/judge calibration (labels left blank by design)
 	$(PY) -m scripts.sample_human_labels
 
+pg-verify: ## Apply the DDL + migrations + HTTP suite to a real PostgreSQL (needs pgserver)
+	$(PY) -m scripts.pg_verify
+
 schemas: ## Render the Postgres DDL and the calibration plot (no server, no plotting dep)
 	$(PY) -m scripts.postgres_ddl
 	$(PY) -m scripts.calibration_plot
