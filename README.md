@@ -78,13 +78,15 @@ make dashboard        # ops console at http://localhost:8501 (second shell)
 `make demo` prints the seven scenarios with the exact line to type. The chat UI at `/`
 has a lead switcher, a "simulate clock" badge, and shows the tools each reply used.
 
-To populate the dashboard and report with a week of activity:
+To populate the dashboard and report with a week of activity in one command, run
+`make demo-all` (seed → replay → demo conversations → report). The individual steps:
 
 ```bash
 make demo-data        # replays ~45 synthetic conversations through the real pipeline
 make report           # generates docs/results/sample_report.{md,html}
 make eval             # scenario + guardrail suite -> docs/results/eval_*.json
 make e2e              # 13-step HTTP smoke test -> docs/results/e2e_smoke.json
+make ci               # replicate the GitHub Actions workflow locally
 ```
 
 Admin (token-guarded, `X-Admin-Token: demo-admin-token` by default): advance the clock,

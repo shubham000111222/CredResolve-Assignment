@@ -47,8 +47,6 @@ dev = [
   "ruff>=0.5",
   "black>=24.4",
 ]
-# Only needed for the screenshot automation (scripts/capture_screenshots.py)
-screenshots = ["playwright>=1.44"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

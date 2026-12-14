@@ -119,6 +119,19 @@ Run the same sequence locally with `make lint && make test && make e2e && make e
 - Health checks hit `/healthz`; readiness checks the database.
 - Roll back a bad deploy by redeploying the previous image; migrations are additive.
 
+## Existing database that has no migration history
+
+`create_all()` (used by the demo for zero-setup) creates the tables without writing an
+`alembic_version` row, so a later `alembic upgrade head` fails with "table already exists".
+Adopt the schema once, then migrate normally:
+
+```bash
+alembic stamp head        # records the current schema as the baseline
+alembic upgrade head      # future revisions apply from here
+```
+
+`make ci` avoids the situation entirely by pointing Alembic at a throwaway database.
+
 ## Data reset
 
 ```bash

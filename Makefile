@@ -1,4 +1,4 @@
-.PHONY: help install up down logs seed index test lint fmt cov coverage eval eval-smoke e2e benchmark report economics demo demo-data demo-talk api-docs migrate clean
+.PHONY: help install up down logs seed index test lint fmt cov coverage ci eval eval-smoke e2e benchmark report economics demo demo-all demo-data demo-talk api-docs migrate clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -66,6 +66,21 @@ demo: ## Create the 7 demo scenarios and print links
 
 api-docs: ## Export the OpenAPI contract -> docs/openapi.json + docs/api.md
 	$(PY) -m scripts.export_openapi
+
+demo-all: ## Seed, replay a week, play the demo scenarios and generate the report
+	$(PY) -m scripts.seed --reset
+	$(PY) -m scripts.simulate_history --leads 45 --days 6
+	$(PY) -m scripts.demo_conversations
+	$(PY) -m scripts.generate_sample_report
+
+ci: ## Replicate .github/workflows/ci.yml locally (throwaway database)
+	.venv/bin/ruff check . && .venv/bin/black --check .
+	$(PY) -m pytest
+	rm -f data/runtime/ci_local.db*
+	DATABASE_URL=sqlite:///./data/runtime/ci_local.db .venv/bin/alembic upgrade head
+	DATABASE_URL=sqlite:///./data/runtime/ci_local.db $(PY) -m scripts.reindex_kb
+	$(PY) -m scripts.e2e_smoke
+	$(PY) -m eval.run_eval --config eval/configs/ci_smoke.yaml --gate
 
 demo-talk: ## Play demo conversations into the DB so the console has real state
 	$(PY) -m scripts.demo_conversations

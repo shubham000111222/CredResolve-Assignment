@@ -1,6 +1,6 @@
 # Daily report — 2026-12-14
 
-_Ather Energy · generated 2026-12-14 17:24 · Moderate sample (197 leads). Percentages are indicative._
+_Ather Energy · generated 2026-12-14 17:59 · Moderate sample (197 leads). Percentages are indicative._
 
 > AI narrative unavailable (model returned no usable narrative) — numbers and deterministic summary only.
 
