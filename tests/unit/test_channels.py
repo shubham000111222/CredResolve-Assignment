@@ -226,3 +226,102 @@ def test_whatsapp_channel_is_simulated_when_disabled(db, outbox, monkeypatch):
     assert result["ok"] is True
     assert result["simulated"] is True
     get_settings.cache_clear()
+
+
+def _live_email(monkeypatch, *, host: str = "smtp.example.com") -> None:
+    from app.settings import get_settings
+
+    monkeypatch.setenv("OUTBOUND_MODE", "live")
+    monkeypatch.setenv("RESEND_API_KEY", "")
+    monkeypatch.setenv("SMTP_HOST", host)
+    monkeypatch.setenv("SMTP_PORT", "587")
+    monkeypatch.setenv("SMTP_USER", "mailer")
+    monkeypatch.setenv("SMTP_PASSWORD", "secret")
+    monkeypatch.setenv("EMAIL_FROM", "aria@example.com")
+    get_settings.cache_clear()
+
+
+class _FakeSMTP:
+    instances: list[_FakeSMTP] = []
+    fail_on_starttls = False
+
+    def __init__(self, host, port, timeout=None):  # noqa: ANN001
+        self.host, self.port, self.timeout = host, port, timeout
+        self.started_tls = False
+        self.logged_in = None
+        self.sent = []
+        _FakeSMTP.instances.append(self)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def starttls(self):
+        if _FakeSMTP.fail_on_starttls:
+            raise OSError("tls handshake failed")
+        self.started_tls = True
+
+    def login(self, user, password):  # noqa: ANN001
+        self.logged_in = (user, password)
+
+    def send_message(self, msg):  # noqa: ANN001
+        self.sent.append(msg)
+
+
+def test_smtp_fallback_sends_a_real_message(monkeypatch):
+    import smtplib
+
+    from app.channels.email import send_email
+    from app.settings import get_settings
+
+    _live_email(monkeypatch)
+    _FakeSMTP.instances.clear()
+    _FakeSMTP.fail_on_starttls = False
+    monkeypatch.setattr(smtplib, "SMTP", _FakeSMTP)
+
+    result = send_email("ravi@example.com", "Your test ride", "See you at 11.")
+
+    server = _FakeSMTP.instances[0]
+    assert result.ok is True
+    assert result.provider_message_id == "smtp"
+    assert server.host == "smtp.example.com" and server.port == 587
+    assert server.started_tls is True
+    assert server.logged_in == ("mailer", "secret")
+    assert server.sent[0]["To"] == "ravi@example.com"
+    get_settings.cache_clear()
+
+
+def test_smtp_failure_is_reported_not_raised(monkeypatch):
+    import smtplib
+
+    from app.channels.email import send_email
+    from app.settings import get_settings
+
+    _live_email(monkeypatch)
+    _FakeSMTP.instances.clear()
+    _FakeSMTP.fail_on_starttls = True
+    monkeypatch.setattr(smtplib, "SMTP", _FakeSMTP)
+
+    result = send_email("ravi@example.com", "Subject", "Body")
+
+    assert result.ok is False
+    assert "tls handshake failed" in (result.error or "")
+    _FakeSMTP.fail_on_starttls = False
+    get_settings.cache_clear()
+
+
+def test_live_mode_with_no_provider_configured_says_so(monkeypatch):
+    from app.channels.email import send_email
+    from app.settings import get_settings
+
+    _live_email(monkeypatch, host="")
+    monkeypatch.setenv("SMTP_HOST", "")
+    get_settings.cache_clear()
+
+    result = send_email("ravi@example.com", "Subject", "Body")
+
+    assert result.ok is False
+    assert "no email provider" in (result.error or "")
+    get_settings.cache_clear()

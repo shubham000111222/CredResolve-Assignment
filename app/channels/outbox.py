@@ -63,11 +63,6 @@ def _address_for(lead: Lead, channel: str) -> str:
     return f"web:{lead.id}"
 
 
-def pending(db: Session, limit: int = 50) -> list[Outbox]:
-    stmt = select(Outbox).where(Outbox.status == "queued").order_by(Outbox.id).limit(limit)
-    return list(db.execute(stmt).scalars())
-
-
 def deliver(db: Session, row: Outbox) -> dict[str, Any]:
     """Hand a queued row to its channel adapter. Never raises."""
     from app.channels.router import send_via_channel
@@ -85,29 +80,3 @@ def deliver(db: Session, row: Outbox) -> dict[str, Any]:
         db.commit()
         return {"ok": False, "error": str(exc)}
     return result
-
-
-def mark_sent(db: Session, row: Outbox, provider_message_id: str | None = None) -> Outbox:
-    row.status = "sent"
-    row.provider_message_id = provider_message_id
-    db.commit()
-    return row
-
-
-def mark_failed(db: Session, row: Outbox, error: str, retryable: bool = True) -> Outbox:
-    # Three failures means a person should look at it, not another retry.
-    row.status = (
-        "queued" if retryable and (row.provider_message_id or "") != "retry-3" else "failed"
-    )
-    row.error = error[:300]
-    row.provider_message_id = (
-        "retry-3" if retryable and row.status == "failed" else row.provider_message_id
-    )
-    db.commit()
-    return row
-
-
-def inbox(db: Session, limit: int = 100) -> list[Outbox]:
-    """What the simulated inbox page shows."""
-    stmt = select(Outbox).order_by(Outbox.id.desc()).limit(limit)
-    return list(db.execute(stmt).scalars())
