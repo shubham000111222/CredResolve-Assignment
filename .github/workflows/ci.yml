@@ -32,6 +32,8 @@ jobs:
         run: alembic upgrade head
       - name: Index KB
         run: python -m scripts.reindex_kb
+      - name: End-to-end HTTP smoke test
+        run: python -m scripts.e2e_smoke
       - name: Eval smoke gate (deterministic, offline)
         # Fails the build if opt-out compliance or discount-policy compliance < 100%,
         # or if any numeric-verifier case regresses.

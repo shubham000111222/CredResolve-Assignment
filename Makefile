@@ -1,4 +1,4 @@
-.PHONY: help install up down logs seed index test lint fmt cov eval eval-smoke benchmark report economics demo demo-data migrate clean
+.PHONY: help install up down logs seed index test lint fmt cov eval eval-smoke e2e benchmark report economics demo demo-data migrate clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -43,16 +43,19 @@ fmt: ## Auto-format
 	.venv/bin/ruff check --fix . && .venv/bin/black .
 
 ## --- evaluation / results ------------------------------------------------
-eval: ## Full evaluation (golden QA + personas + judge)
+eval: ## Full evaluation: 7 scenarios + 12 guardrails + judge when a live key exists
 	$(PY) -m eval.run_eval --config eval/configs/full.yaml
 
-eval-smoke: ## Fast CI gate subset (deterministic mock provider)
+eval-smoke: ## Fast CI gate subset (deterministic mock provider), fails the build on regressions
 	$(PY) -m eval.run_eval --config eval/configs/ci_smoke.yaml
 
-benchmark: ## Model + embedding benchmark -> docs/results/benchmark.md
+e2e: ## End-to-end HTTP smoke test (13 steps) -> docs/results/e2e_smoke.json
+	$(PY) -m scripts.e2e_smoke
+
+benchmark: ## Retrieval / report / concurrency benchmark -> docs/results/benchmark.md
 	$(PY) -m benchmarks.run_benchmark
 
-economics: ## Unit economics from real llm_calls -> docs/results/unit_economics.csv
+economics: ## Unit economics from real llm_calls -> docs/results/unit_economics.{json,md}
 	$(PY) -m scripts.unit_economics
 
 demo: ## Create the 7 demo scenarios and print links

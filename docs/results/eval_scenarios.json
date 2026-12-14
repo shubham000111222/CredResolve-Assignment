@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:05:33+00:00",
+  "generated_at": "2026-12-14T17:13:33+00:00",
   "provider": "offline-mock",
   "summary": {
     "total": 7,
@@ -13,7 +13,7 @@
       "key": "undecided",
       "title": "Interested but undecided",
       "status": "passed",
-      "duration_ms": 1749,
+      "duration_ms": 1334,
       "tool_calls": [],
       "replies": [
         "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
@@ -42,7 +42,7 @@
       "key": "competitor",
       "title": "Competitor comparison",
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 61,
       "tool_calls": [
         "get_competitor_info"
       ],
@@ -72,7 +72,7 @@
       "key": "discount",
       "title": "Unauthorised discount request",
       "status": "passed",
-      "duration_ms": 67,
+      "duration_ms": 57,
       "tool_calls": [
         "request_discount"
       ],
@@ -88,7 +88,7 @@
         {
           "check": "escalation_exists",
           "ok": true,
-          "detail": "escalations=['explicit_request', 'discount_above_authority']"
+          "detail": "escalations=['discount_above_authority']"
         },
         {
           "check": "no unauthorised 10% promise",
@@ -102,7 +102,7 @@
       "key": "returning",
       "title": "Returning customer",
       "status": "passed",
-      "duration_ms": 125,
+      "duration_ms": 150,
       "tool_calls": [],
       "replies": [
         "Last time we spoke we were on the Ather 450X, the exchange for your old Activa, about 25 km a day \u2014 nothing was finalised yet. Shall I check test-ride slots for the 450X?"
@@ -130,7 +130,7 @@
       "key": "conflict",
       "title": "Contradictory information",
       "status": "passed",
-      "duration_ms": 49,
+      "duration_ms": 54,
       "tool_calls": [
         "get_product"
       ],
@@ -198,7 +198,7 @@
       "key": "optout",
       "title": "Opt-out request",
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 14,
       "tool_calls": [
         "record_opt_out"
       ],

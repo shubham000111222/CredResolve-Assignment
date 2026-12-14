@@ -374,7 +374,7 @@ def request_discount(ctx: ToolContext, args: DiscountArgs) -> dict[str, Any]:
     if decision.decision in {"escalated", "denied"}:
         escalation = Escalation(
             lead_id=ctx.lead.id,
-            reason="explicit_request",
+            reason="discount_above_authority",
             severity=(
                 "medium"
                 if args.percent <= float(policy["discount"]["hard_ceiling_pct"])
