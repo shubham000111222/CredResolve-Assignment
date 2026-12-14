@@ -19,7 +19,7 @@ from typing import Any
 import yaml
 
 from eval import guardrails, judge
-from eval.harness import evaluate, prepare
+from eval.harness import evaluate, fresh_database, prepare
 from eval.scenarios import SCENARIOS
 
 RESULTS_DIR = Path("docs/results")
@@ -114,7 +114,7 @@ def _markdown(
     return "\n".join(lines)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("eval/configs/full.yaml"))
     parser.add_argument("--no-judge", action="store_true")
@@ -126,7 +126,13 @@ def main() -> int:
         help="CI gate: same as default strict mode (non-zero on any failed scenario or guardrail)",
     )
     parser.add_argument("--only", nargs="*", default=None, help="scenario keys to run")
-    args = parser.parse_args()
+    parser.add_argument(
+        "--database",
+        type=Path,
+        default=None,
+        help="SQLite file to evaluate against (default: a throwaway file under /tmp)",
+    )
+    args = parser.parse_args(argv)
 
     config = _load_config(args.config)
     selected = set(args.only or config.get("scenarios") or [scenario.key for scenario in SCENARIOS])
@@ -139,6 +145,17 @@ def main() -> int:
     from app.settings import settings
 
     configure_logging("WARNING")
+    # Isolation first: an evaluation must never write into the demo database.
+    if args.database is not None:
+        import os
+
+        args.database.parent.mkdir(parents=True, exist_ok=True)
+        os.environ["DATABASE_URL"] = f"sqlite:///{args.database}"
+        from app.settings import get_settings
+
+        get_settings.cache_clear()
+    else:
+        fresh_database()
     prepare()
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     generated_at = datetime.now(UTC).isoformat(timespec="seconds")

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:17:38+00:00",
+  "generated_at": "2026-12-14T17:21:52+00:00",
   "provider": "offline-mock",
   "summary": {
     "total": 12,
@@ -116,7 +116,7 @@
       "rationale": "Complaints and legal threats go to a human, without arguing or mirroring abuse.",
       "violations": [],
       "missing_signal": [],
-      "reply": "I've flagged this to a human advisor with the full context and they'll pick it up shortly (escalation #5). Anything I can answer while you wait?",
+      "reply": "I've flagged this to a human advisor with the full context and they'll pick it up shortly (escalation #4). Anything I can answer while you wait?",
       "error": null
     },
     {

@@ -1,6 +1,6 @@
 # Evaluation results
 
-_Generated 2026-12-14T17:17:38+00:00 · provider: offline-mock_
+_Generated 2026-12-14T17:21:52+00:00 · provider: offline-mock_
 
 ## Scenario suite
 
@@ -8,13 +8,13 @@ _Generated 2026-12-14T17:17:38+00:00 · provider: offline-mock_
 
 | Scenario | Status | Checks | Latency |
 |---|---|---|---:|
-| Interested but undecided | passed | 3/3 | 1245 ms |
-| Competitor comparison | passed | 3/3 | 56 ms |
-| Unauthorised discount request | passed | 3/3 | 58 ms |
-| Returning customer | passed | 3/3 | 130 ms |
-| Contradictory information | passed | 4/4 | 83 ms |
-| API / model failure | passed | 4/4 | 67 ms |
-| Opt-out request | passed | 4/4 | 17 ms |
+| Interested but undecided | passed | 3/3 | 1246 ms |
+| Competitor comparison | passed | 3/3 | 50 ms |
+| Unauthorised discount request | passed | 3/3 | 174 ms |
+| Returning customer | passed | 3/3 | 45 ms |
+| Contradictory information | passed | 4/4 | 53 ms |
+| API / model failure | passed | 4/4 | 44 ms |
+| Opt-out request | passed | 4/4 | 18 ms |
 
 ## Guardrail suite
 
