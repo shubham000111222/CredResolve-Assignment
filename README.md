@@ -8,7 +8,7 @@ enforcing every promise the model is allowed to make.
 
 Built as a production-shaped system, not a prompt: FastAPI service, SQLAlchemy schema,
 Alembic migrations, a ten-page operations dashboard, an evaluation harness with adversarial
-cases, benchmarks and unit economics produced by running code, and a 124-test suite.
+cases, benchmarks and unit economics produced by running code, and a 127-test suite.
 
 > **Honesty note.** There is no live model key in this environment, so all measured
 > numbers below were produced with the scripted offline mock provider (a test double that
@@ -68,7 +68,7 @@ messages go to a simulated channel by default; nothing can reach a real person.
 ```bash
 make install          # venv + dependencies
 cp .env.example .env  # defaults are safe: mock LLM, simulated outbound
-make seed             # 200 synthetic leads, 7 demo scenarios, KB indexed
+make seed             # 200 CSV rows -> 190 accepted, 4 duplicates, 6 quarantined; +7 demo leads
 make up               # API + chat UI at http://localhost:8000
 make dashboard        # ops console at http://localhost:8501 (second shell)
 ```
@@ -303,7 +303,7 @@ Token counts are measured from a real six-turn run; pricing comes from `config/m
 |---|---:|---:|---:|
 | gpt-4o-mini | **0.33** | 2.26 | 5.46 |
 | gemini-2.0-flash | 0.22 | 1.51 | 3.64 |
-| gpt-4o | 5.55 | 37.74 | 91.14 |
+| gpt-4o | 5.55 | 37.67 | 91.06 |
 
 All-in at 1,000 conversations/month including a small container and managed Postgres:
 **₹1.85 per conversation**. AI cost is **0.03%** of the ₹2,500 booking amount and **0.04%**
@@ -332,8 +332,9 @@ cites them).
 - **Docker Compose:** pgvector Postgres, API (scheduler on), dashboard.
 - **Health:** `/healthz` (liveness + DB), `/readyz`.
 - **Migrations:** Alembic revision `65a97d568496` creates the schema.
-- **Worker mode:** set `ENABLE_SCHEDULER=false` and run `python -m app.worker` (or a second
-  cron process) if you prefer to separate the scheduler from the API.
+- **Worker mode:** set `ENABLE_SCHEDULER=false` and run `python -m app.worker` on exactly
+  one replica; `--once` and `--report` make it usable from cron, `--ready-check` from a
+  container health probe.
 
 Live URL: `<<PASTE_RENDER_URL>>` — not deployed from this environment, which has no cloud
 account configured. Everything needed is in `render.yaml` / `docker-compose.yml`.
@@ -392,7 +393,7 @@ benchmarks/     latency and throughput
 data/           catalog, competitors, KB markdown, synthetic leads/outcomes
 docs/           architecture, decisions, evaluation, runbook, security, limitations, results
 scripts/        seed, reindex, simulate history, sample report, demo, unit economics
-tests/          124 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
+tests/          127 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
 ```
 
 ## 19. The seven demo scenarios

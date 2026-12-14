@@ -5,7 +5,7 @@
 ```bash
 python3 --version        # 3.11+
 make install             # .venv + dependencies + .env from .env.example
-make migrate             # Alembic; skipped automatically for SQLite create_all
+make migrate             # Alembic upgrade head (SQLite also auto-creates on startup)
 make seed                # synthetic leads, demo leads, KB index
 make up                  # API on :8000 (chat at /, inbox at /inbox)
 make dashboard           # Streamlit on :8501 (second shell)
@@ -61,7 +61,7 @@ Admin requires `X-Admin-Token`. Default for local demo: `demo-admin-token` — c
 | `LLM_PROVIDER` / keys | mock | `OPENAI_API_KEY`, `GEMINI_API_KEY` |
 | `OUTBOUND_MODE` | `simulated` | `live` requires allowlist |
 | `OUTBOUND_ALLOWLIST` | empty | comma-separated phones/emails |
-| `ENABLE_SCHEDULER` | `false` | true on one instance only |
+| `ENABLE_SCHEDULER` | `false` | true on one instance only; otherwise `python -m app.worker` |
 | `SCHEDULER_INTERVAL_MINUTES` | `5` | follow-up tick |
 | `ADMIN_TOKEN` | `demo-admin-token` | rotate in production |
 | `EMBEDDING_PROVIDER` | `hash` | `openai` for real embeddings |
