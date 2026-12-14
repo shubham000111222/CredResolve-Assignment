@@ -83,7 +83,16 @@ def generate(
         ).scalars()
         if get_summary(db, lead.id)
     ]
-    narrative = generate_insights(aggregates, summaries=summaries, use_llm=use_llm)
+    # No model key means the model can only return nothing usable, and the report would then
+    # carry an "AI narrative unavailable" note that reads like a failure rather than a
+    # configuration. Say what is actually true and ship the deterministic narrative instead.
+    use_model = use_llm and settings().has_real_llm
+    narrative = generate_insights(aggregates, summaries=summaries, use_llm=use_model)
+    if use_llm and not use_model:
+        narrative["narrative_note"] = (
+            "Narrative generated deterministically from the aggregates above — this "
+            "environment has no model key (offline provider), so no model-written prose is shown."
+        )
     # Belt-and-braces: even the template narrative must pass the verifier.
     violations = verify_narrative(narrative, aggregates)
     if violations:

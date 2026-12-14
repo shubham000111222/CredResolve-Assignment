@@ -7,9 +7,9 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | Metric | Value |
 |---|---:|
 | Overall line coverage | **89.3%** |
-| Statements | 4885 |
+| Statements | 4888 |
 | Covered | 4363 |
-| Missing | 522 |
+| Missing | 525 |
 
 ## Weakest modules first
 
@@ -32,10 +32,10 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/admin/routes.py` | 129 | 109 | 20 | 84.5 |
 | `app/db/migrations/env.py` | 27 | 23 | 4 | 85.2 |
 | `app/channels/whatsapp_twilio.py` | 28 | 24 | 4 | 85.7 |
-| `app/reporting/deliver.py` | 72 | 62 | 10 | 86.1 |
 | `app/rag/indexer.py` | 36 | 31 | 5 | 86.1 |
 | `app/reporting/aggregates.py` | 87 | 75 | 12 | 86.2 |
 | `app/analysis/analyzer.py` | 83 | 72 | 11 | 86.7 |
+| `app/reporting/deliver.py` | 75 | 65 | 10 | 86.7 |
 | `app/main.py` | 72 | 63 | 9 | 87.5 |
 | `app/scheduler.py` | 40 | 35 | 5 | 87.5 |
 | `app/channels/web_chat.py` | 8 | 7 | 1 | 87.5 |
@@ -47,6 +47,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/ingestion/dedupe.py` | 19 | 17 | 2 | 89.5 |
 | `app/formatting.py` | 20 | 18 | 2 | 90.0 |
 | `app/reporting/render.py` | 51 | 46 | 5 | 90.2 |
+| `app/reporting/insights.py` | 65 | 59 | 6 | 90.8 |
 | `app/api/chat.py` | 77 | 70 | 7 | 90.9 |
 | `app/db/session.py` | 87 | 80 | 7 | 92.0 |
 | `app/agent/router.py` | 40 | 37 | 3 | 92.5 |
@@ -58,7 +59,6 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/reliability/inject.py` | 37 | 35 | 2 | 94.6 |
 | `app/agent/tool_context.py` | 19 | 18 | 1 | 94.7 |
 | `app/scoring/train.py` | 87 | 83 | 4 | 95.4 |
-| `app/reporting/insights.py` | 65 | 62 | 3 | 95.4 |
 | `app/scoring/rules_fallback.py` | 26 | 25 | 1 | 96.2 |
 | `app/rag/chunker.py` | 64 | 62 | 2 | 96.9 |
 | `app/agent/reply_guard.py` | 109 | 106 | 3 | 97.2 |
