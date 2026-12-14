@@ -35,8 +35,9 @@ the easiest thing to disprove in a live evaluation.
 
 ## Channels
 
-9. **WhatsApp and email adapters are written, not exercised.** Twilio/Resend paths compile
-   and are structured like the web-chat path, but only simulated mode has been run here.
+9. **WhatsApp is written, not exercised.** The email path is now covered end to end with a
+   faked Resend transport (payload, auth header, failure handling and the allowlist gate);
+   the Twilio WhatsApp adapter compiles but has never sent a real message.
 10. **No inbound webhook signature verification for WhatsApp** (Twilio's `X-Twilio-Signature`);
     the CRM-style webhook has HMAC validation.
 
