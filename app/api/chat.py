@@ -90,9 +90,10 @@ async def chat_stream(payload: ChatRequest, request: Request, db: Session = Depe
         yield send("status", {"phase": "verified", "trace_id": turn["trace_id"]})
         for tool in turn["tool_calls"]:
             yield send("tool", tool)
-        for word in turn["reply"].split(" "):
-            yield send("token", {"text": word + " "})
-            await asyncio.sleep(0.012)
+        if turn["reply"]:
+            for word in turn["reply"].split(" "):
+                yield send("token", {"text": word + " "})
+                await asyncio.sleep(0.012)
         yield send("done", turn)
 
     return StreamingResponse(
