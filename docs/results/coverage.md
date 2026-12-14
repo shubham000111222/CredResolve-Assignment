@@ -6,16 +6,15 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 | Metric | Value |
 |---|---:|
-| Overall line coverage | **84.8%** |
+| Overall line coverage | **85.5%** |
 | Statements | 4902 |
-| Covered | 4158 |
-| Missing | 744 |
+| Covered | 4192 |
+| Missing | 710 |
 
 ## Weakest modules first
 
 | Module | Lines | Covered | Missing | % |
 |---|---:|---:|---:|---:|
-| `app/followups/message_gen.py` | 68 | 36 | 32 | 52.9 |
 | `app/agent/tool_actions.py` | 254 | 138 | 116 | 54.3 |
 | `app/channels/email.py` | 42 | 24 | 18 | 57.1 |
 | `app/api/outbox_api.py` | 15 | 9 | 6 | 60.0 |
@@ -56,7 +55,6 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/api/chat.py` | 77 | 70 | 7 | 90.9 |
 | `app/clock.py` | 57 | 52 | 5 | 91.2 |
 | `app/db/session.py` | 87 | 80 | 7 | 92.0 |
-| `app/agent/prompts.py` | 40 | 37 | 3 | 92.5 |
 | `app/agent/router.py` | 40 | 37 | 3 | 92.5 |
 | `app/followups/policy_engine.py` | 96 | 89 | 7 | 92.7 |
 | `app/rag/retriever.py` | 101 | 94 | 7 | 93.1 |
@@ -70,9 +68,11 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/scoring/rules_fallback.py` | 26 | 25 | 1 | 96.2 |
 | `app/rag/chunker.py` | 64 | 62 | 2 | 96.9 |
 | `app/agent/reply_guard.py` | 109 | 106 | 3 | 97.2 |
+| `app/agent/prompts.py` | 40 | 39 | 1 | 97.5 |
 | `app/settings.py` | 73 | 72 | 1 | 98.6 |
 | `app/db/models.py` | 256 | 256 | 0 | 100.0 |
 | `app/catalog.py` | 108 | 108 | 0 | 100.0 |
+| `app/followups/message_gen.py` | 68 | 68 | 0 | 100.0 |
 | `app/agent/schemas.py` | 67 | 67 | 0 | 100.0 |
 | `app/scoring/features.py` | 53 | 53 | 0 | 100.0 |
 | `app/api/deps.py` | 47 | 47 | 0 | 100.0 |
