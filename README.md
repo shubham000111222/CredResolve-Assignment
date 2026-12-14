@@ -10,7 +10,7 @@ enforcing every promise the model is allowed to make.
 
 Built as a production-shaped system, not a prompt: FastAPI service, SQLAlchemy schema,
 Alembic migrations, a ten-page operations dashboard, an evaluation harness with adversarial
-cases, benchmarks and unit economics produced by running code, and a 137-test suite.
+cases, benchmarks and unit economics produced by running code, and a 141-test suite.
 
 > **Honesty note.** There is no live model key in this environment, so all measured
 > numbers below were produced with the scripted offline mock provider (a test double that
@@ -227,7 +227,8 @@ operations (calls, p50/p95 latency, error and fallback rates, cost, guardrail fl
 Every figure travels with its sample size and a data-confidence note.
 
 The narrative layer only sees those aggregates. Every number it writes is checked against
-them; a second attempt is made, then unsupported sentences are removed. If the provider is
+them; a second attempt is made, and if it still fails the model's prose is discarded in
+favour of the deterministic narrative. If the provider is
 down the report still ships with a deterministic summary and an explicit note — a report
 never silently degrades into fiction. One function generates, renders, stores and delivers
 the report; the 20:00 IST scheduler, the admin endpoint and the CLI all call it, and it is
@@ -396,7 +397,7 @@ benchmarks/     latency and throughput
 data/           catalog, competitors, KB markdown, synthetic leads/outcomes
 docs/           architecture, decisions, evaluation, runbook, security, limitations, results
 scripts/        seed, reindex, simulate history, sample report, demo, unit economics
-tests/          137 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
+tests/          141 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
 ```
 
 ## 19. The seven demo scenarios

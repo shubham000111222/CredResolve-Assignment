@@ -122,7 +122,7 @@ documented in `docs/results/scoring_metrics.json` rather than quietly dropped.
 
 **Decision.** The narrative receives a JSON of SQL aggregates (plus sampled summaries for
 colour). Every number it writes must exist in those aggregates; a failed attempt is retried
-once, then offending sentences are removed. Provider failure falls back to a deterministic
+once, then the model's prose is discarded entirely in favour of the deterministic summary.
 summary with an explicit note.
 
 **Consequence.** Reports are occasionally blunter than a free-form model would be. They are

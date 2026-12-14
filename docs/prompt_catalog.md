@@ -46,7 +46,7 @@ not a writer). Either way the text passes the numeric verifier before sending.
 ## Report narrative prompt
 
 Sees only SQL aggregates plus a few sampled summaries. It must cite numbers from that JSON;
-verification removes unsupported sentences. Provider failure yields a deterministic
+verification discards the whole model narrative if it still fails. Provider failure yields a deterministic
 narrative with a visible note.
 
 ## Judge prompt (evaluation only)

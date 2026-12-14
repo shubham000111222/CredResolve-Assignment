@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import json
 import logging
-import re
 from typing import Any
 
 from app.agent.guardrails import verify_numbers
@@ -117,20 +116,6 @@ def _template_narrative(aggregates: dict[str, Any], note: str | None = None) -> 
     }
 
 
-def _strip_unverified(text: str, aggregates: dict[str, Any]) -> tuple[str, list[str]]:
-    """Remove sentences whose numbers cannot be traced to the aggregates."""
-    removed: list[str] = []
-    sentences = re.split(r"(?<=[.!?])\s+", text)
-    kept = []
-    for sentence in sentences:
-        violations = verify_numbers(sentence, [aggregates])
-        if violations:
-            removed.append(sentence)
-        else:
-            kept.append(sentence)
-    return " ".join(kept).strip(), removed
-
-
 def generate(
     aggregates: dict[str, Any], *, summaries: list[str] | None = None, use_llm: bool = True
 ) -> dict[str, Any]:
@@ -201,17 +186,20 @@ def generate(
                 }
             ]
 
-    # Still bad: keep the structure, strip unverifiable sentences.
+    # Still bad after one rewrite: discard the model's prose entirely and ship the
+    # deterministic narrative. A numeric verifier cannot judge semantics ("revenue rose
+    # 42%") — it can only check that 42 exists somewhere in the aggregates — so the safe
+    # move is to keep nothing the model wrote.
     cleaned = _template_narrative(aggregates)
-    for field in ("key_patterns", "problems"):
-        cleaned[field], removed = _strip_unverified(
-            " ".join(narrative.get(field) or []), aggregates
-        )
-        cleaned[field] = [cleaned[field]] if cleaned[field] else []
     cleaned["narrative_note"] = (
-        "Some narrative sentences were removed because they cited unsupported numbers."
+        "Model narrative discarded: it cited numbers that cannot be traced to the aggregates."
     )
-    cleaned["source"] = "llm_stripped"
+    cleaned["source"] = "template_after_rejection"
+    cleaned["rejected_claims"] = [violation.claim for violation in violations][:5]
+    log.warning(
+        "report_narrative_rejected",
+        extra={"extra_fields": {"claims": cleaned["rejected_claims"]}},
+    )
     return cleaned
 
 

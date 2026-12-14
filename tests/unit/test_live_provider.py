@@ -25,6 +25,7 @@ class StubProvider:
         self.requests: list[dict] = []
         self.auth_headers: list[str | None] = []
         self.payload_builder = None  # optional: (request_body) -> response payload
+        self.scripted: list[str] = []  # optional queue of assistant contents
         outer = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -57,6 +58,37 @@ class StubProvider:
                     }
                 else:
                     message = {"role": "assistant", "content": RESPONSE_TEXT}
+
+                if outer.scripted and outer.mode == "text":
+                    content = (
+                        outer.scripted.pop(0) if len(outer.scripted) > 1 else outer.scripted[0]
+                    )
+                    raw = json.dumps(
+                        {
+                            "id": "chatcmpl-stub",
+                            "object": "chat.completion",
+                            "created": 0,
+                            "model": body.get("model", "stub"),
+                            "choices": [
+                                {
+                                    "index": 0,
+                                    "message": {"role": "assistant", "content": content},
+                                    "finish_reason": "stop",
+                                }
+                            ],
+                            "usage": {
+                                "prompt_tokens": 400,
+                                "completion_tokens": 80,
+                                "total_tokens": 480,
+                            },
+                        }
+                    ).encode()
+                    self.send_response(200)
+                    self.send_header("content-type", "application/json")
+                    self.send_header("content-length", str(len(raw)))
+                    self.end_headers()
+                    self.wfile.write(raw)
+                    return
 
                 builder = getattr(outer, "payload_builder", None)
                 payload = (
