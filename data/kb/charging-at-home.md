@@ -6,8 +6,8 @@ Every Ather ships with a home charging solution (the Ather Dot or an equivalent 
 
 ## How long does charging take
 
-- Rizta S / 450S (2.9 kWh): roughly 4.5 hours from 0 to 80% on the home charger.
-- Rizta Z / 450X / Apex (3.7 kWh): roughly 5.5 hours from 0 to 80% on the home charger.
+- Standard battery (2.9 kWh — the pack on the starting-price Rizta S, Rizta Z, 450S and 450X): roughly 4.5 hours from 0 to 80% on the home charger.
+- Long-range battery (3.7 kWh — the option on every model and standard on the Apex): roughly 5.5 hours from 0 to 80% on the home charger.
 - Overnight charging is the normal pattern: plug in at 10pm, full by morning.
 
 ## Can I charge in an apartment?

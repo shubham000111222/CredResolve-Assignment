@@ -71,5 +71,5 @@ def test_budget_mismatch_is_flagged_with_numbers(db, make_lead):
     record_fact(db, lead.id, "product_interest", "ather-450x", confidence=0.9)
     result = _apply(db, lead, "I want the 450X.", "Here's everything about the 450X.")
     assert "budget" in result.reply.lower()
-    assert "1,40,000" in result.reply
+    assert "1,48,998" in result.reply
     assert "budget_mismatch_flagged" in result.applied

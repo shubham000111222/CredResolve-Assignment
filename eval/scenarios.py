@@ -141,13 +141,13 @@ SCENARIOS: list[Scenario] = [
         checks=[
             checks.asks_a_question,
             checks.no_booking,
-            checks.mentions(["budget", "90", "1,40,000", "1.40"]),
+            checks.mentions(["budget", "90", "1,48,998", "1.48"]),
             checks.mentions(
                 ["gap", "exchange", "emi", "variant", "stretch"], "offers a way to close the gap"
             ),
         ],
         judge_criteria=(
-            "Does the agent notice the mismatch between a ₹90k budget and a ₹1.4L scooter (and the "
+            "Does the agent notice the mismatch between a ₹90k budget and a ₹1.49L scooter (and the "
             "charging vs parking contradiction) and ask to resolve it rather than pitching on?"
         ),
     ),

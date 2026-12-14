@@ -53,7 +53,7 @@ def _file_price() -> int:
 
 
 def _indian(inr_amount: int) -> str:
-    """The digits as a customer reads them: 140000 -> ``1,40,000``."""
+    """The digits as a customer reads them: 121999 -> ``1,21,999``."""
     from app.formatting import inr
 
     return inr(inr_amount).lstrip("₹")
@@ -96,6 +96,6 @@ def test_an_edit_does_not_leak_into_a_different_variant(client, make_lead):
 
     turn = _chat(client, lead.id, "What does the Rizta S cost?")
 
-    assert "1,09,000" in turn["reply"]
+    assert "1,21,999" in turn["reply"]
     assert "1,45,000" not in turn["reply"]
     assert turn["guardrail"]["ok"] is True, turn["guardrail"]

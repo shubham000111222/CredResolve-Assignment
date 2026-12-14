@@ -3,9 +3,9 @@
     "snapshot_date": "2026-12-14",
     "currency": "INR",
     "locale": "en-IN",
-    "source": "https://www.atherenergy.com (illustrative snapshot compiled from public information)",
-    "disclaimer": "Illustrative snapshot compiled from public information on 2026-12-14; not live pricing. Ex-showroom prices vary by city and are subject to change. Always confirm on the official website or with the showroom before quoting.",
-    "verified_note": "Fields flagged verified=false must be re-checked against atherenergy.com before any customer-facing use. Tracked in docs/TODO_VERIFY.md.",
+    "source": "https://www.atherenergy.com",
+    "disclaimer": "Prices, IDC ranges, top speed and 0-40 km/h times were read from the official Ather product pages on 2026-12-14 and are the *starting* ex-showroom prices for the standard battery. Ex-showroom prices vary by city and change without notice; confirm on the configurator or with the showroom before quoting.",
+    "verified_note": "Price and core specs are verified against the official pages (see verified_fields on each product). Real-world ranges, accessory prices, finance assumptions and offer codes are still illustrative: docs/TODO_VERIFY.md lists what a human must confirm.",
     "finance_assumptions": {
       "interest_rate_pa": 9.5,
       "tenure_months": 36,
@@ -21,10 +21,15 @@
       "family": "Rizta",
       "segment": "family",
       "positioning": "Practical family scooter: biggest seat, largest storage, calm power delivery.",
-      "ex_showroom_inr": 109000,
+      "ex_showroom_inr": 121999,
       "battery_kwh": 2.9,
-      "claimed_range_km_idc": 105,
-      "real_world_range_km": { "city": 75, "mixed": 85, "highway": 65, "note": "Estimate for a 70 kg rider at 30-45 km/h in Bengaluru traffic" },
+      "claimed_range_km_idc": 123,
+      "real_world_range_km": {
+        "city": 87,
+        "mixed": 98,
+        "highway": 76,
+        "note": "Estimate for the standard battery, 70 kg rider at 30-45 km/h in Bengaluru traffic"
+      },
       "top_speed_kmh": 80,
       "acceleration_0_40_kmh_s": 4.7,
       "charging": {
@@ -35,7 +40,7 @@
       },
       "key_features": [
         "Longest seat in the segment with a backrest for the pillion",
-        "34 L underseat storage",
+        "34 L boot plus a 22 L frunk (56 L total)",
         "AutoHold (hill-hold) to stop rolling back on slopes",
         "MagicTwist and reverse assist",
         "Fall-safe and tow-and-theft alerts on the Z variant",
@@ -54,40 +59,70 @@
       ],
       "warranty": {
         "vehicle": "3 years / 30,000 km",
-        "battery": "3 years standard, extendable to 5 years with the battery protection plan",
+        "battery": "3 years / 30,000 km standard; a 10-year battery warranty is sold as an AtherStack Pro add-on",
         "note": "Final terms are set by Ather's official warranty policy"
       },
       "finance_options": {
-        "illustrative_emi_36m_inr": 3142,
-        "min_down_payment_inr": 10900,
-        "tenures_months": [12, 24, 36, 48]
+        "illustrative_emi_36m_inr": 3517,
+        "min_down_payment_inr": 12200,
+        "tenures_months": [
+          12,
+          24,
+          36,
+          48
+        ]
       },
       "offers": [
         {
           "code": "RIZTA-FAMILY-2026",
           "description": "₹3,000 accessory credit on accessories purchased with the scooter",
           "valid_till": "2027-01-31",
-          "cities": ["Bengaluru", "Chennai", "Hyderabad"]
+          "cities": [
+            "Bengaluru",
+            "Chennai",
+            "Hyderabad"
+          ]
         }
       ],
       "source_url": "https://www.atherenergy.com/rizta",
       "snapshot_date": "2026-12-14",
-      "verified": false
+      "verified": true,
+      "battery_options_kwh": [
+        2.9,
+        3.7
+      ],
+      "range_options_km_idc": [
+        123,
+        161
+      ],
+      "verified_on": "2026-12-14",
+      "verified_fields": [
+        "ex_showroom_inr",
+        "claimed_range_km_idc",
+        "range_options_km_idc",
+        "top_speed_kmh",
+        "acceleration_0_40_kmh_s"
+      ]
     },
     {
       "id": "rizta-z",
       "name": "Ather Rizta Z",
       "family": "Rizta",
       "segment": "family",
-      "positioning": "Family scooter with the bigger battery and the smart display.",
-      "ex_showroom_inr": 125000,
-      "battery_kwh": 3.7,
-      "claimed_range_km_idc": 160,
-      "real_world_range_km": { "city": 105, "mixed": 125, "highway": 95, "note": "Estimate for a 70 kg rider; two-up reduces range by roughly 10%" },
+      "positioning": "Practical family scooter: biggest seat, largest storage, calm power delivery.",
+      "ex_showroom_inr": 136999,
+      "battery_kwh": 2.9,
+      "claimed_range_km_idc": 123,
+      "real_world_range_km": {
+        "city": 87,
+        "mixed": 98,
+        "highway": 76,
+        "note": "Estimate for the standard battery, 70 kg rider at 30-45 km/h in Bengaluru traffic"
+      },
       "top_speed_kmh": 80,
-      "acceleration_0_40_kmh_s": 4.4,
+      "acceleration_0_40_kmh_s": 4.7,
       "charging": {
-        "home_0_80_pct_hours": 5.5,
+        "home_0_80_pct_hours": 4.5,
         "home_charger": "Ather Dot / portable charger (included)",
         "fast_charge": "Ather Grid support, 0-80% in about 1.2 hours",
         "standard_socket": "5A socket with portable charger"
@@ -95,7 +130,7 @@
       "key_features": [
         "7-inch TFT touchscreen with maps and navigation",
         "Longest seat in the segment with pillion backrest",
-        "34 L underseat storage",
+        "34 L boot plus a 22 L frunk (56 L total)",
         "AutoHold, MagicTwist, reverse assist",
         "Fall detection, tow and theft alerts",
         "IP67 rated battery pack"
@@ -112,25 +147,50 @@
       ],
       "warranty": {
         "vehicle": "3 years / 30,000 km",
-        "battery": "3 years standard, extendable to 5 years",
+        "battery": "3 years / 30,000 km standard; a 10-year battery warranty is sold as an AtherStack Pro add-on",
         "note": "Final terms are set by Ather's official warranty policy"
       },
       "finance_options": {
-        "illustrative_emi_36m_inr": 3603,
-        "min_down_payment_inr": 12500,
-        "tenures_months": [12, 24, 36, 48]
+        "illustrative_emi_36m_inr": 3950,
+        "min_down_payment_inr": 13700,
+        "tenures_months": [
+          12,
+          24,
+          36,
+          48
+        ]
       },
       "offers": [
         {
           "code": "RIZTA-FAMILY-2026",
           "description": "₹3,000 accessory credit on accessories purchased with the scooter",
           "valid_till": "2027-01-31",
-          "cities": ["Bengaluru", "Chennai", "Hyderabad"]
+          "cities": [
+            "Bengaluru",
+            "Chennai",
+            "Hyderabad"
+          ]
         }
       ],
       "source_url": "https://www.atherenergy.com/rizta",
       "snapshot_date": "2026-12-14",
-      "verified": false
+      "verified": true,
+      "battery_options_kwh": [
+        2.9,
+        3.7
+      ],
+      "range_options_km_idc": [
+        123,
+        161
+      ],
+      "verified_on": "2026-12-14",
+      "verified_fields": [
+        "ex_showroom_inr",
+        "claimed_range_km_idc",
+        "range_options_km_idc",
+        "top_speed_kmh",
+        "acceleration_0_40_kmh_s"
+      ]
     },
     {
       "id": "ather-450s",
@@ -138,10 +198,15 @@
       "family": "450",
       "segment": "commuter",
       "positioning": "The quick, connected city commuter at the entry price of the 450 line.",
-      "ex_showroom_inr": 124000,
+      "ex_showroom_inr": 135999,
       "battery_kwh": 2.9,
-      "claimed_range_km_idc": 90,
-      "real_world_range_km": { "city": 65, "mixed": 75, "highway": 55, "note": "Estimate; aggressive riding in Sport mode reduces this further" },
+      "claimed_range_km_idc": 122,
+      "real_world_range_km": {
+        "city": 82,
+        "mixed": 94,
+        "highway": 70,
+        "note": "Estimate for the standard battery, 70 kg rider at 30-45 km/h in Bengaluru traffic"
+      },
       "top_speed_kmh": 90,
       "acceleration_0_40_kmh_s": 3.9,
       "charging": {
@@ -169,40 +234,71 @@
       ],
       "warranty": {
         "vehicle": "3 years / 30,000 km",
-        "battery": "3 years standard, extendable to 5 years",
+        "battery": "3 years / 30,000 km standard; a 10-year battery warranty is sold as an AtherStack Pro add-on",
         "note": "Final terms are set by Ather's official warranty policy"
       },
       "finance_options": {
-        "illustrative_emi_36m_inr": 3574,
-        "min_down_payment_inr": 12400,
-        "tenures_months": [12, 24, 36, 48]
+        "illustrative_emi_36m_inr": 3921,
+        "min_down_payment_inr": 13600,
+        "tenures_months": [
+          12,
+          24,
+          36,
+          48
+        ]
       },
       "offers": [
         {
           "code": "COMMUTE-BOOST-2026",
           "description": "₹2,500 off the Ather Dot installation charge",
           "valid_till": "2027-01-15",
-          "cities": ["Bengaluru", "Pune", "Mumbai", "Delhi"]
+          "cities": [
+            "Bengaluru",
+            "Pune",
+            "Mumbai",
+            "Delhi"
+          ]
         }
       ],
-      "source_url": "https://www.atherenergy.com/450s",
+      "source_url": "https://www.atherenergy.com/450",
       "snapshot_date": "2026-12-14",
-      "verified": false
+      "verified": true,
+      "battery_options_kwh": [
+        2.9,
+        3.7
+      ],
+      "range_options_km_idc": [
+        122,
+        161
+      ],
+      "verified_on": "2026-12-14",
+      "verified_fields": [
+        "ex_showroom_inr",
+        "claimed_range_km_idc",
+        "range_options_km_idc",
+        "top_speed_kmh",
+        "acceleration_0_40_kmh_s"
+      ]
     },
     {
       "id": "ather-450x",
       "name": "Ather 450X",
       "family": "450",
       "segment": "performance",
-      "positioning": "The flagship commuter: bigger battery, touchscreen navigation, fastest in the 450 line-up.",
-      "ex_showroom_inr": 140000,
-      "battery_kwh": 3.7,
-      "claimed_range_km_idc": 150,
-      "real_world_range_km": { "city": 100, "mixed": 115, "highway": 85, "note": "Estimate; Sport mode and two-up riding reduce this" },
+      "positioning": "The all-rounder of the 450 family: touchscreen navigation, Warp mode, and the long-range pack on top. The 450 Apex is quicker; the 450X is the one most people buy.",
+      "ex_showroom_inr": 148998,
+      "battery_kwh": 2.9,
+      "claimed_range_km_idc": 126,
+      "real_world_range_km": {
+        "city": 85,
+        "mixed": 97,
+        "highway": 72,
+        "note": "Estimate for the standard battery, 70 kg rider at 30-45 km/h in Bengaluru traffic"
+      },
       "top_speed_kmh": 90,
       "acceleration_0_40_kmh_s": 3.3,
       "charging": {
-        "home_0_80_pct_hours": 5.5,
+        "home_0_80_pct_hours": 4.5,
         "home_charger": "Ather Dot / portable charger (included)",
         "fast_charge": "Ather Grid support, 0-80% in about 1.2 hours",
         "standard_socket": "5A socket with portable charger"
@@ -227,31 +323,59 @@
       ],
       "warranty": {
         "vehicle": "3 years / 30,000 km",
-        "battery": "3 years standard, extendable to 5 years",
+        "battery": "3 years / 30,000 km standard; a 10-year battery warranty is sold as an AtherStack Pro add-on",
         "note": "Final terms are set by Ather's official warranty policy"
       },
       "finance_options": {
-        "illustrative_emi_36m_inr": 4036,
-        "min_down_payment_inr": 14000,
-        "tenures_months": [12, 24, 36, 48]
+        "illustrative_emi_36m_inr": 4296,
+        "min_down_payment_inr": 14900,
+        "tenures_months": [
+          12,
+          24,
+          36,
+          48
+        ]
       },
       "offers": [
         {
           "code": "COMMUTE-BOOST-2026",
           "description": "₹2,500 off the Ather Dot installation charge",
           "valid_till": "2027-01-15",
-          "cities": ["Bengaluru", "Pune", "Mumbai", "Delhi"]
+          "cities": [
+            "Bengaluru",
+            "Pune",
+            "Mumbai",
+            "Delhi"
+          ]
         },
         {
           "code": "WARP-WEEKEND",
           "description": "Free helmet with every 450X booked on a weekend test ride",
           "valid_till": "2026-12-31",
-          "cities": ["Bengaluru"]
+          "cities": [
+            "Bengaluru"
+          ]
         }
       ],
-      "source_url": "https://www.atherenergy.com/450x",
+      "source_url": "https://www.atherenergy.com/450",
       "snapshot_date": "2026-12-14",
-      "verified": false
+      "verified": true,
+      "battery_options_kwh": [
+        2.9,
+        3.7
+      ],
+      "range_options_km_idc": [
+        126,
+        161
+      ],
+      "verified_on": "2026-12-14",
+      "verified_fields": [
+        "ex_showroom_inr",
+        "claimed_range_km_idc",
+        "range_options_km_idc",
+        "top_speed_kmh",
+        "acceleration_0_40_kmh_s"
+      ]
     },
     {
       "id": "ather-450-apex",
@@ -259,10 +383,15 @@
       "family": "450",
       "segment": "enthusiast",
       "positioning": "Limited-run flagship for riders who want the quickest Ather.",
-      "ex_showroom_inr": 189000,
+      "ex_showroom_inr": 194999,
       "battery_kwh": 3.7,
-      "claimed_range_km_idc": 157,
-      "real_world_range_km": { "city": 95, "mixed": 110, "highway": 80, "note": "Warp+ mode is the biggest range variable" },
+      "claimed_range_km_idc": 165,
+      "real_world_range_km": {
+        "city": 111,
+        "mixed": 127,
+        "highway": 94,
+        "note": "Estimate for the standard battery, 70 kg rider at 30-45 km/h in Bengaluru traffic"
+      },
       "top_speed_kmh": 100,
       "acceleration_0_40_kmh_s": 2.9,
       "charging": {
@@ -290,18 +419,37 @@
       ],
       "warranty": {
         "vehicle": "3 years / 30,000 km",
-        "battery": "3 years standard, extendable to 5 years",
+        "battery": "3 years / 30,000 km standard; a 10-year battery warranty is sold as an AtherStack Pro add-on",
         "note": "Final terms are set by Ather's official warranty policy"
       },
       "finance_options": {
-        "illustrative_emi_36m_inr": 5449,
-        "min_down_payment_inr": 18900,
-        "tenures_months": [12, 24, 36, 48]
+        "illustrative_emi_36m_inr": 5622,
+        "min_down_payment_inr": 19500,
+        "tenures_months": [
+          12,
+          24,
+          36,
+          48
+        ]
       },
       "offers": [],
-      "source_url": "https://www.atherenergy.com/450-apex",
+      "source_url": "https://www.atherenergy.com/apex",
       "snapshot_date": "2026-12-14",
-      "verified": false
+      "verified": true,
+      "battery_options_kwh": [
+        3.7
+      ],
+      "range_options_km_idc": [
+        165
+      ],
+      "verified_on": "2026-12-14",
+      "verified_fields": [
+        "ex_showroom_inr",
+        "claimed_range_km_idc",
+        "range_options_km_idc",
+        "top_speed_kmh",
+        "acceleration_0_40_kmh_s"
+      ]
     }
   ],
   "accessories": [

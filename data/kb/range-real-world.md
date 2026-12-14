@@ -6,15 +6,15 @@ Every EV advertises an IDC (Indian Driving Cycle) range. Real-world range is usu
 
 ## Typical figures by model
 
-| Model | Claimed IDC | Real-world city | Real-world mixed |
+| Model | Claimed IDC (standard / long-range pack) | Real-world city | Real-world mixed |
 |---|---|---|---|
-| Rizta S (2.9 kWh) | 105 km | ~75 km | ~85 km |
-| Rizta Z (3.7 kWh) | 160 km | ~105 km | ~125 km |
-| 450S (2.9 kWh) | 90 km | ~65 km | ~75 km |
-| 450X (3.7 kWh) | 150 km | ~100 km | ~115 km |
-| 450 Apex (3.7 kWh) | 157 km | ~95 km | ~110 km |
+| Rizta S (2.9 / 3.7 kWh) | 123 / 161 km | ~87 km | ~98 km |
+| Rizta Z (2.9 / 3.7 kWh) | 123 / 161 km | ~87 km | ~98 km |
+| 450S (2.9 / 3.7 kWh) | 122 / 161 km | ~82 km | ~94 km |
+| 450X (2.9 / 3.7 kWh) | 126 / 161 km | ~85 km | ~97 km |
+| 450 Apex (3.7 kWh) | 165 km | ~111 km | ~127 km |
 
-These are estimates for a 70 kg rider in Bengaluru-like traffic. They are not guarantees.
+IDC figures are from the official Ather product pages (checked 2026-12-14). The real-world columns are estimates for a 70 kg rider in Bengaluru-like traffic and the standard battery; they are not guarantees.
 
 ## What changes range
 

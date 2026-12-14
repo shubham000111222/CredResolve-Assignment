@@ -189,3 +189,26 @@ plus required hedging signals.
 **Consequence.** The suite catches silent compliance failures, and the artefacts are
 honest about the offline provider. Judge-based quality scoring is deferred until a live
 key exists.
+
+---
+
+## ADR-015 — Catalogue figures are dated snapshots, not live pricing
+
+**Context.** The demo has to quote prices. Pulling them live from atherenergy.com at
+request time would break in three ways: the pages are JavaScript applications, they differ by
+city, and a scrape failure mid-conversation would take down a sales chat. Hard-coding numbers
+with no provenance is the opposite failure — nobody can tell a checked figure from an invented
+one.
+
+**Decision.** Prices, IDC ranges, top speed and 0–40 km/h times are transcribed from the
+official product pages, dated in the catalogue (`verified_on`), with the page recorded
+(`source_url`) and the checked fields listed (`verified_fields`). Everything else — real-world
+range estimates, accessory prices, finance assumptions, demo offer codes — stays flagged as
+unverified in `docs/TODO_VERIFY.md`. The admin override table is the live path: a human who
+knows today's price can change it without a deploy, and `tests/unit/test_hot_edit.py` proves
+the agent quotes the override on the next turn.
+
+**Consequence.** Every quoted number can be traced to a page and a date, or is explicitly
+marked as an estimate. The cost is that the snapshot goes stale; that is why the date is in
+the file, in the docs (`docs/TODO_VERIFY.md`) and in the agent's own knowledge base, so a
+reviewer sees the age of the data rather than assuming it is live.
