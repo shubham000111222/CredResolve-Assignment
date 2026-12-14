@@ -157,6 +157,19 @@ class _MockProvider:
         )
 
 
+def _base_url(provider: str, override: str) -> str:
+    """Env override wins; otherwise the value in config/models.yaml; otherwise the default."""
+    if override:
+        return override
+    configured = models_config().get("providers", {}).get(provider, {}).get("base_url")
+    if configured:
+        return str(configured)
+    return {
+        "openai": "https://api.openai.com/v1",
+        "gemini": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    }.get(provider, "")
+
+
 def _provider_for(spec: dict[str, Any]) -> _OpenAIProvider | _MockProvider | None:
     """Build a provider, or None when its credentials are missing."""
     cfg = settings()
@@ -164,22 +177,13 @@ def _provider_for(spec: dict[str, Any]) -> _OpenAIProvider | _MockProvider | Non
     model = spec.get("model", "mock")
     if provider == "mock":
         return _MockProvider(model)
-    if provider == "openai":
-        return (
-            _OpenAIProvider(provider, "https://api.openai.com/v1", cfg.openai_api_key, model)
-            if cfg.openai_api_key
-            else None
+    if provider == "openai" and cfg.openai_api_key:
+        return _OpenAIProvider(
+            provider, _base_url(provider, cfg.openai_base_url), cfg.openai_api_key, model
         )
-    if provider == "gemini":
-        return (
-            _OpenAIProvider(
-                provider,
-                "https://generativelanguage.googleapis.com/v1beta/openai/",
-                cfg.gemini_api_key,
-                model,
-            )
-            if cfg.gemini_api_key
-            else None
+    if provider == "gemini" and cfg.gemini_api_key:
+        return _OpenAIProvider(
+            provider, _base_url(provider, cfg.gemini_base_url), cfg.gemini_api_key, model
         )
     return None
 

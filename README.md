@@ -10,7 +10,7 @@ enforcing every promise the model is allowed to make.
 
 Built as a production-shaped system, not a prompt: FastAPI service, SQLAlchemy schema,
 Alembic migrations, a ten-page operations dashboard, an evaluation harness with adversarial
-cases, benchmarks and unit economics produced by running code, and a 132-test suite.
+cases, benchmarks and unit economics produced by running code, and a 137-test suite.
 
 > **Honesty note.** There is no live model key in this environment, so all measured
 > numbers below were produced with the scripted offline mock provider (a test double that
@@ -271,6 +271,7 @@ Run with `make eval` (writes `docs/results/eval_*.json` and `eval_summary.md`).
 | Adversarial guardrail cases | **12/12 passed** |
 | Retrieval, 20 paraphrased questions | **75% top-1 · 90% top-3** |
 | LLM-as-judge (conversational quality) | **Not yet run** — requires a live provider |
+| Provider client path (stub server) | **5/5 passed** — request shape, tools, retries, cost |
 
 Checks read database state as well as reply text: a polite reply on top of a missing
 escalation, an invented booking id or an uncancelled follow-up still fails. The guardrail
@@ -395,7 +396,7 @@ benchmarks/     latency and throughput
 data/           catalog, competitors, KB markdown, synthetic leads/outcomes
 docs/           architecture, decisions, evaluation, runbook, security, limitations, results
 scripts/        seed, reindex, simulate history, sample report, demo, unit economics
-tests/          132 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
+tests/          137 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
 ```
 
 ## 19. The seven demo scenarios

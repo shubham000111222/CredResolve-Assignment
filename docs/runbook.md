@@ -59,6 +59,7 @@ Admin requires `X-Admin-Token`. Default for local demo: `demo-admin-token` — c
 |---|---|---|
 | `DATABASE_URL` | `sqlite:///./data/runtime/dev.db` | Postgres in deployment |
 | `LLM_PROVIDER` / keys | mock | `OPENAI_API_KEY`, `GEMINI_API_KEY` |
+| `OPENAI_BASE_URL` / `GEMINI_BASE_URL` | empty | gateway or local stub; empty = `config/models.yaml` |
 | `OUTBOUND_MODE` | `simulated` | `live` requires allowlist |
 | `OUTBOUND_ALLOWLIST` | empty | comma-separated phones/emails |
 | `ENABLE_SCHEDULER` | `false` | true on one instance only; otherwise `python -m app.worker` |

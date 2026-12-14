@@ -37,6 +37,10 @@ class Settings(BaseSettings):
 
     openai_api_key: str = ""
     gemini_api_key: str = ""
+    # Overrides for gateways (Azure OpenAI, LiteLLM, a local stub in tests). Empty means
+    # "use the base_url from config/models.yaml".
+    openai_base_url: str = ""
+    gemini_base_url: str = ""
     judge_api_key: str = ""
     judge_base_url: str = ""
     judge_model: str = "gpt-4o"
