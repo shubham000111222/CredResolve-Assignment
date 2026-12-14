@@ -8,8 +8,8 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 |---|---:|
 | Overall line coverage | **83.5%** |
 | Statements | 4845 |
-| Covered | 4046 |
-| Missing | 799 |
+| Covered | 4047 |
+| Missing | 798 |
 
 ## Weakest modules first
 
@@ -18,7 +18,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/followups/message_gen.py` | 68 | 36 | 32 | 52.9 |
 | `app/agent/tool_actions.py` | 254 | 138 | 116 | 54.3 |
 | `app/channels/email.py` | 42 | 24 | 18 | 57.1 |
-| `app/catalog.py` | 102 | 60 | 42 | 58.8 |
+| `app/catalog.py` | 102 | 61 | 41 | 59.8 |
 | `app/api/outbox_api.py` | 15 | 9 | 6 | 60.0 |
 | `app/worker.py` | 57 | 35 | 22 | 61.4 |
 | `app/channels/outbox.py` | 53 | 33 | 20 | 62.3 |

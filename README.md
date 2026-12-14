@@ -10,7 +10,7 @@ enforcing every promise the model is allowed to make.
 
 Built as a production-shaped system, not a prompt: FastAPI service, SQLAlchemy schema,
 Alembic migrations, a ten-page operations dashboard, an evaluation harness with adversarial
-cases, benchmarks and unit economics produced by running code, and a 165-test suite.
+cases, benchmarks and unit economics produced by running code, and a 168-test suite.
 
 > **Honesty note.** There is no live model key in this environment, so all measured
 > numbers below were produced with the scripted offline mock provider (a test double that
@@ -332,6 +332,11 @@ cache invalidated), **policy** (validated typed overrides in `policy_overrides`)
 **knowledge base** (edit `data/kb/*.md`, click re-index; chunk ids change and the agent
 cites them).
 
+The catalog path is proven end to end, not just described: `tests/unit/test_hot_edit.py`
+patches the 450X price over HTTP, sends a real customer turn to `/api/chat`, and asserts
+the reply carries the new figure, that the old figure is gone, that deleting the override
+restores the file value, and that an edit to one variant leaves the others untouched.
+
 ## 15. Deployment
 
 - **Render:** `render.yaml` defines the API and dashboard; Postgres add-on; `alembic
@@ -400,7 +405,7 @@ benchmarks/     latency and throughput
 data/           catalog, competitors, KB markdown, synthetic leads/outcomes
 docs/           architecture, decisions, evaluation, runbook, security, limitations, results
 scripts/        seed, reindex, simulate history, sample report, demo, unit economics
-tests/          165 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
+tests/          168 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
 ```
 
 ## 19. The seven demo scenarios
