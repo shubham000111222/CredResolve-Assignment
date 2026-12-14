@@ -35,6 +35,35 @@ _STOP = {
 }  # fmt: skip
 
 
+# Query expansion. A customer says "how much will servicing cost"; the KB says "service".
+# Expanding a handful of domain synonyms is cheap, deterministic and inspectable - unlike a
+# learned rewriter, it cannot drift between runs. Measured effect: docs/results/
+# eval_before_after.md.
+SYNONYMS: dict[str, tuple[str, ...]] = {
+    "price": ("cost", "on road", "ex showroom", "kitna", "budget"),
+    "range": ("mileage", "km", "how far", "chalti"),
+    "charging": ("charge", "charger", "socket", "plug", "grid"),
+    "warranty": ("guarantee", "battery life", "degradation", "cover"),
+    "service": ("servicing", "repair", "maintenance", "centre", "center"),
+    "subsidy": ("incentive", "fame", "rebate", "state scheme"),
+    "resale": ("resell", "second hand", "used value", "depreciation"),
+    "exchange": ("buyback", "old scooter", "trade in"),
+    "booking": ("refund", "cancel", "booking amount", "token"),
+    "competitor": ("ola", "iqube", "chetak", "s1", "compare", "versus", "vs"),
+    "charging at home": ("apartment", "flat", "society", "parking"),
+}
+
+
+def expand_query(query: str) -> str:
+    """Append the domain synonyms a customer's phrasing implies, never replacing it."""
+    lowered = f" {query.lower()} "
+    extra: list[str] = []
+    for canonical, variants in SYNONYMS.items():
+        if canonical in lowered or any(f" {variant} " in lowered for variant in variants):
+            extra.append(canonical)
+    return query if not extra else f"{query} {' '.join(dict.fromkeys(extra))}"
+
+
 @dataclass
 class RetrievedChunk:
     doc: str
@@ -110,6 +139,9 @@ def retrieve(
     if not rows or not query.strip():
         return []
 
+    original = query
+    query = expand_query(query)
+
     # --- keyword path (always available)
     bm = BM25Lite([_content_tokens(f"{r.section} {r.text}") for r in rows])
     kw = _normalise(bm.scores(query))
@@ -118,7 +150,7 @@ def retrieve(
     title_hits = _normalise(
         np.array(
             [
-                float(len(set(_content_tokens(query)) & set(_content_tokens(r.section))))
+                float(len(set(_content_tokens(original)) & set(_content_tokens(r.section))))
                 for r in rows
             ],
             dtype=np.float32,

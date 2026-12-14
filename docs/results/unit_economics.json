@@ -5,12 +5,12 @@
     "by_purpose": {
       "chat": {
         "calls": 13,
-        "in_tokens": 19402,
-        "out_tokens": 422
+        "in_tokens": 19717,
+        "out_tokens": 433
       },
       "analysis": {
         "calls": 6,
-        "in_tokens": 4555,
+        "in_tokens": 4621,
         "out_tokens": 18
       },
       "planner": {
@@ -21,8 +21,8 @@
     },
     "totals": {
       "calls": 21,
-      "in_tokens": 24624,
-      "out_tokens": 446
+      "in_tokens": 25005,
+      "out_tokens": 457
     },
     "turns": 6
   },
@@ -50,24 +50,24 @@
   "packages": {
     "gpt-4o-mini": {
       "model": "gpt-4o-mini",
-      "cost_usd_per_conversation": 0.003961,
-      "cost_inr_per_conversation": 0.3327,
-      "cost_inr_per_test_ride": 2.26,
-      "cost_inr_per_paid_booking": 5.46
+      "cost_usd_per_conversation": 0.004025,
+      "cost_inr_per_conversation": 0.3381,
+      "cost_inr_per_test_ride": 2.3,
+      "cost_inr_per_paid_booking": 5.55
     },
     "gpt-4o": {
       "model": "gpt-4o",
-      "cost_usd_per_conversation": 0.06602,
-      "cost_inr_per_conversation": 5.5457,
-      "cost_inr_per_test_ride": 37.67,
-      "cost_inr_per_paid_booking": 91.06
+      "cost_usd_per_conversation": 0.067083,
+      "cost_inr_per_conversation": 5.6349,
+      "cost_inr_per_test_ride": 38.28,
+      "cost_inr_per_paid_booking": 92.53
     },
     "gemini-2.0-flash": {
       "model": "gemini-2.0-flash",
-      "cost_usd_per_conversation": 0.002641,
-      "cost_inr_per_conversation": 0.2218,
-      "cost_inr_per_test_ride": 1.51,
-      "cost_inr_per_paid_booking": 3.64
+      "cost_usd_per_conversation": 0.002683,
+      "cost_inr_per_conversation": 0.2254,
+      "cost_inr_per_test_ride": 1.53,
+      "cost_inr_per_paid_booking": 3.7
     }
   },
   "whatsapp_cost_inr_per_conversation": 0.336,

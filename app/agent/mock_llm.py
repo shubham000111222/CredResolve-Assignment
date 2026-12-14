@@ -44,8 +44,14 @@ PRICE_RE = re.compile(
 )
 EMI_RE = re.compile(r"\b(emi|finance|loan|monthly|instal?lment|down ?payment)\b", re.I)
 RANGE_RE = re.compile(r"\b(range|km per|mileage|kitna chalti|charge last)\b", re.I)
+# A named product plus any of these words is a catalogue question, not a KB question: the
+# catalogue holds the number, so ask it (get_product) instead of retrieving prose about it.
+FACT_RE = re.compile(
+    r"\b(top ?speed|speed|battery|kwh|storage|boot|acceleration|0-40|warrant|charge|charging)\b",
+    re.I,
+)
 CHARGE_RE = re.compile(r"\b(charg|apartment|flat|society|socket|plug)\b", re.I)
-WARRANTY_RE = re.compile(r"\b(warrant|guarantee|battery life|degrad|replace)\b", re.I)
+WARRANTY_RE = re.compile(r"\b(warrant(y|ies)?|guarantee|battery life|degrad|replace)\b", re.I)
 SERVICE_RE = re.compile(r"\b(service|repair|centre|center|maintenance)\b", re.I)
 SUBSIDY_RE = re.compile(r"\b(subsidy|incentive|rebate|fame)\b", re.I)
 RESALE_RE = re.compile(r"\b(resale|resell|second hand|exchange value)\b", re.I)
@@ -255,6 +261,9 @@ class MockPolicy:
                 "check_test_ride_slots",
                 {"city": default_city, "date_range": "next_3_days"},
             )
+        # "does the test ride cost anything?" is a process question, not a price question.
+        if TESTRIDE_RE.search(user_text) and PRICE_RE.search(user_text):
+            return call("search_kb", {"query": "test ride process duration what to expect"})
         if EMI_RE.search(user_text):
             return call(
                 "estimate_emi",
@@ -267,6 +276,8 @@ class MockPolicy:
             return call("get_product", {"product_id": product})
         if RANGE_RE.search(user_text):
             return call("search_kb", {"query": "real world range what to expect"})
+        if FACT_RE.search(user_text) and product:
+            return call("get_product", {"product_id": product})
         if CHARGE_RE.search(user_text):
             return call("search_kb", {"query": "charging at home and in apartments"})
         if WARRANTY_RE.search(user_text):
@@ -553,12 +564,15 @@ class MockPolicy:
     @staticmethod
     def _say_product(product: dict[str, Any]) -> str:
         real = product.get("real_world_range_km") or {}
+        cover = (product.get("warranty") or {}).get("vehicle")
+        warranty = f"The vehicle warranty is {cover}. " if cover else ""
         return (
             f"The {product.get('name')} is {_inr(product.get('ex_showroom_inr'))} ex-showroom. "
             f"{product.get('battery_kwh')} kWh battery, {product.get('claimed_range_km_idc')} km "
             f"claimed range — realistically about {real.get('city')} km in the city, top speed "
             f"{product.get('top_speed_kmh')} km/h. Home charging to 80% takes about "
             f"{(product.get('charging') or {}).get('home_0_80_pct_hours')} hours. "
+            f"{warranty}"
             "What's your daily riding like? I can tell you if this is the right variant."
         )
 

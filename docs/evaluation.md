@@ -102,10 +102,42 @@ app and the wire is verified against a **local OpenAI-compatible stub server**
 What this does **not** prove is model quality — that still needs a real provider, and is
 reported as *Not yet run*.
 
+## 5b. Golden product QA (50 questions)
+
+`make golden-qa` regenerates `eval/golden_qa.jsonl` from `data/catalog.json` (so a price
+change cannot leave the suite testing last month's numbers) and answers all 50 through the
+real pipeline: **86% answered, 100% grounded** on the offline mock. Two metrics on purpose —
+*answered* is model quality, *grounded* (nothing the verifier had to block) is pipeline
+quality, and only the second is expected to hold on any provider. The seven misses are
+listed in `docs/results/golden_qa.md`; five are "how much is the extended warranty" style
+questions for plans that no tool exposes yet.
+
+## 5c. Chaos suite
+
+`tests/integration/test_chaos.py` runs the failure flags the admin panel toggles during the
+demo: all providers down, malformed structured output, any tool failing, one named tool
+failing, embeddings down (keyword fallback), slow database. Each test asserts the customer
+gets a sane answer **and** that the failure is visible in `llm_calls` / `tool_calls` /
+`hallucination_flags` — an invisible failure is the one that reaches a customer twice.
+
+## 5d. The improvement loop, with a real before/after
+
+Retrieval was **75% top-1 / 90% top-3** on 20 paraphrased questions. The named misses were
+phrasing gaps ("servicing" vs "service", competitor names, "apartment"), so
+`app/rag/retriever.py:expand_query` now appends a small, inspectable synonym set before
+hybrid scoring (title-boost still uses the customer's own words, which is what stopped the
+change from regressing the apartment question). Result: **90% top-1 / 95% top-3, zero
+regressions**, with the delta and the per-case list in `docs/results/eval_before_after.md`
+(`eval/compare.py` diffs the committed before/after artefacts).
+
+`eval/mine_failures.py` closes the loop from the other side: it scans real turns for
+hallucination flags, escalations, blocked replies and product questions answered without a
+tool, and emits 38 candidate cases for a human to promote into `eval/scenarios.py`.
+
 ## 6. Unit tests and coverage
 
-`make test` runs 287 tests; `make coverage` writes `docs/results/coverage.md`. Current
-line coverage is **89.3%**, with the weakest modules listed first. The remaining gaps are
+`make test` runs 307 tests; `make coverage` writes `docs/results/coverage.md`. Current
+line coverage is **89.4%**, with the weakest modules listed first. The remaining gaps are
 deliberate or cheap to explain:
 
 - the long-running scheduler/worker loops are covered through one-shot entry points, not

@@ -1,0 +1,277 @@
+{
+  "cases": 20,
+  "top1_accuracy": 75.0,
+  "top3_accuracy": 90.0,
+  "results": [
+    {
+      "question": "What is the on-road price of the 450X?",
+      "expected_docs": [
+        "products-overview",
+        "finance-emi"
+      ],
+      "returned": [
+        "finance-emi.md",
+        "finance-emi.md",
+        "objection-handling-guidelines.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "How much does the Rizta S cost in Bengaluru?",
+      "expected_docs": [
+        "products-overview",
+        "finance-emi"
+      ],
+      "returned": [
+        "charging-at-home.md",
+        "range-real-world.md",
+        "charging-at-home.md"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "question": "What range does the 450X actually give in city traffic?",
+      "expected_docs": [
+        "range-real-world"
+      ],
+      "returned": [
+        "range-real-world.md",
+        "products-overview.md",
+        "range-real-world.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "How long does it take to charge at home?",
+      "expected_docs": [
+        "charging-at-home"
+      ],
+      "returned": [
+        "charging-at-home.md",
+        "warranty-battery.md",
+        "charging-at-home.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "Can I charge it in my apartment society?",
+      "expected_docs": [
+        "charging-at-home"
+      ],
+      "returned": [
+        "charging-at-home.md",
+        "charging-at-home.md",
+        "objection-handling-guidelines.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "What is the battery warranty?",
+      "expected_docs": [
+        "warranty-battery"
+      ],
+      "returned": [
+        "warranty-battery.md",
+        "resale-value.md",
+        "warranty-battery.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "How much does servicing cost per year?",
+      "expected_docs": [
+        "service-network",
+        "warranty-battery"
+      ],
+      "returned": [
+        "charging-at-home.md",
+        "finance-emi.md",
+        "service-network.md"
+      ],
+      "top1": false,
+      "top3": true
+    },
+    {
+      "question": "What is the booking amount?",
+      "expected_docs": [
+        "finance-emi",
+        "test-ride-process"
+      ],
+      "returned": [
+        "test-ride-process.md",
+        "test-ride-process.md",
+        "subsidy-faqs.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "What EMI will I pay for 36 months?",
+      "expected_docs": [
+        "finance-emi"
+      ],
+      "returned": [
+        "finance-emi.md",
+        "service-network.md",
+        "resale-value.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "Is there any subsidy or FAME benefit left?",
+      "expected_docs": [
+        "subsidy-faqs"
+      ],
+      "returned": [
+        "subsidy-faqs.md",
+        "subsidy-faqs.md",
+        "objection-handling-guidelines.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "How does it compare with the Ola S1 Pro?",
+      "expected_docs": [
+        "objection-handling-guidelines"
+      ],
+      "returned": [
+        "products-overview.md",
+        "objection-handling-guidelines.md",
+        "range-real-world.md"
+      ],
+      "top1": false,
+      "top3": true
+    },
+    {
+      "question": "Is the TVS iQube better for city riding?",
+      "expected_docs": [
+        "objection-handling-guidelines",
+        "products-overview"
+      ],
+      "returned": [
+        "test-ride-process.md",
+        "service-network.md",
+        "range-real-world.md"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "question": "What is the resale value after three years?",
+      "expected_docs": [
+        "resale-value"
+      ],
+      "returned": [
+        "resale-value.md",
+        "test-ride-process.md",
+        "exchange.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "Can I exchange my old petrol scooter?",
+      "expected_docs": [
+        "exchange"
+      ],
+      "returned": [
+        "exchange.md",
+        "service-network.md",
+        "resale-value.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "What happens if I want to cancel my booking?",
+      "expected_docs": [
+        "test-ride-process",
+        "finance-emi"
+      ],
+      "returned": [
+        "test-ride-process.md",
+        "test-ride-process.md",
+        "objection-handling-guidelines.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "What is the refund policy on the booking amount?",
+      "expected_docs": [
+        "finance-emi",
+        "test-ride-process",
+        "what-we-never-promise"
+      ],
+      "returned": [
+        "test-ride-process.md",
+        "test-ride-process.md",
+        "subsidy-faqs.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "Do I need a licence for the test ride?",
+      "expected_docs": [
+        "test-ride-process"
+      ],
+      "returned": [
+        "test-ride-process.md",
+        "test-ride-process.md",
+        "exchange.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "How long does the test ride take?",
+      "expected_docs": [
+        "test-ride-process"
+      ],
+      "returned": [
+        "test-ride-process.md",
+        "test-ride-process.md",
+        "charging-at-home.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "What top speed does the 450 Apex reach?",
+      "expected_docs": [
+        "products-overview"
+      ],
+      "returned": [
+        "products-overview.md",
+        "test-ride-process.md",
+        "products-overview.md"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "question": "Is fast charging available at Ather grid points?",
+      "expected_docs": [
+        "charging-at-home",
+        "products-overview"
+      ],
+      "returned": [
+        "warranty-battery.md",
+        "charging-at-home.md",
+        "charging-at-home.md"
+      ],
+      "top1": false,
+      "top3": true
+    }
+  ],
+  "embedder": "hash-embedder-v1 (offline). A real embedding model should improve this."
+}

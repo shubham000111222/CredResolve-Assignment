@@ -1,0 +1,63 @@
+{
+  "environment": {
+    "python": "3.11.2",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "live_provider": false
+  },
+  "turns": 12,
+  "models": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "turns": 12,
+      "status": "not_run",
+      "note": "no OPENAI_API_KEY in this environment"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-2.0-flash",
+      "turns": 12,
+      "status": "not_run",
+      "note": "no GEMINI_API_KEY in this environment"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "turns": 12,
+      "status": "not_run",
+      "note": "no OPENAI_API_KEY in this environment"
+    },
+    {
+      "provider": "mock",
+      "model": "mock",
+      "turns": 12,
+      "status": "measured",
+      "tool_calls": 10,
+      "tool_error_rate_pct": 0.0,
+      "llm_calls": 34,
+      "failed_llm_calls": 0,
+      "in_tokens": 47345,
+      "out_tokens": 882,
+      "latency_p50_ms": 50.2,
+      "latency_p95_ms": 84.9,
+      "cost_inr_total": 0.0,
+      "cost_inr_per_turn": 0.0
+    }
+  ],
+  "embeddings": {
+    "rows": [
+      {
+        "embedder": "hash-embedder-v1 (offline)",
+        "recall_at_5_pct": 100.0,
+        "note": "vector+keyword hybrid over 68 chunks",
+        "status": "measured"
+      },
+      {
+        "embedder": "text-embedding-3-small",
+        "recall_at_5_pct": null,
+        "note": "no provider key in this environment",
+        "status": "not_run"
+      }
+    ]
+  }
+}

@@ -62,6 +62,23 @@ the easiest thing to disprove in a live evaluation.
 18. **No human-agent console** beyond the escalation queue; a real team would need
     assignment, SLAs and a reply channel back into the conversation.
 
+## Evaluation surface
+
+19. **No persona simulator.** The seven mandatory scenarios are scripted, not played by a
+    model posing as a customer. A real persona suite (Hinglish, rude, fleet buyer, prompt
+    injector) needs a live model to be more than a second copy of the scenario scripts.
+20. **The judge and the cross-model benchmark are unrun.** `eval/rubrics.yaml`, the weighted
+    scoring, `eval/human_labels.csv` and `benchmarks/compare_models.py` are all wired; every
+    hosted model is recorded as `not_run`. The 20 sampled turns in `human_labels.csv` are
+    **unlabelled on purpose** — a human has to score them before judge–human kappa means
+    anything.
+21. **Plans and accessories have no tool.** Their prices are in `data/catalog.json` but no
+    tool exposes them, so "how much is the extended warranty" lands on retrieval instead of
+    a structured answer. Five of the seven golden-QA misses trace to this; the fix is one
+    `get_plan` tool.
+22. **No calibration plot.** Scoring metrics (AUC, Brier, base rate) are committed; the
+    reliability curve is not.
+
 ## What I would do next, in order
 
 1. Run the same suite and benchmark against a live model; publish judge scores and billed

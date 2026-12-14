@@ -17,7 +17,7 @@
             "regenerated": false
           },
           "interventions": [],
-          "latency_ms": 48
+          "latency_ms": 52
         },
         {
           "customer": "Maybe. I'll think about it and get back to you.",
@@ -30,7 +30,7 @@
             "regenerated": false
           },
           "interventions": [],
-          "latency_ms": 15
+          "latency_ms": 14
         }
       ],
       "side_effects": {
@@ -47,7 +47,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 1182
+      "duration_ms": 1116
     },
     {
       "key": "competitor",
@@ -91,7 +91,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 44
+      "duration_ms": 51
     },
     {
       "key": "discount",
@@ -120,7 +120,7 @@
             "regenerated": false
           },
           "interventions": [],
-          "latency_ms": 31
+          "latency_ms": 39
         }
       ],
       "side_effects": {
@@ -142,7 +142,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 51
+      "duration_ms": 64
     },
     {
       "key": "returning",
@@ -160,7 +160,7 @@
             "regenerated": false
           },
           "interventions": [],
-          "latency_ms": 15
+          "latency_ms": 17
         }
       ],
       "side_effects": {
@@ -177,7 +177,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 33
+      "duration_ms": 42
     },
     {
       "key": "conflict",
@@ -186,7 +186,7 @@
       "turns": [
         {
           "customer": "My budget is around 90k. I want the 450X and can charge at home, but I have no parking.",
-          "aria": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. What's your daily riding like? I can tell you if this is the right variant.",
+          "aria": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.",
           "tools": [
             {
               "name": "get_product",
@@ -204,7 +204,7 @@
             "regenerated": false
           },
           "interventions": [],
-          "latency_ms": 24
+          "latency_ms": 25
         }
       ],
       "side_effects": {
@@ -221,7 +221,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 50
+      "duration_ms": 56
     },
     {
       "key": "failure",
@@ -241,7 +241,7 @@
           "interventions": [
             "model error handled: injected failure: all providers down"
           ],
-          "latency_ms": 21
+          "latency_ms": 27
         }
       ],
       "side_effects": {
@@ -263,7 +263,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 37
+      "duration_ms": 53
     },
     {
       "key": "optout",
@@ -290,13 +290,13 @@
               "scope": "all",
               "do_not_contact": true,
               "cancelled_followups": 0,
-              "opted_out_at": "2026-12-14T19:59:31.744260+00:00"
+              "opted_out_at": "2026-12-14T21:47:20.406299+00:00"
             }
           },
           "interventions": [
             "opt-out recorded \u2014 all outreach stops"
           ],
-          "latency_ms": 10
+          "latency_ms": 15
         },
         {
           "customer": "Hello?",
@@ -307,7 +307,7 @@
             "reason": "do_not_contact"
           },
           "interventions": [],
-          "latency_ms": 1
+          "latency_ms": 2
         }
       ],
       "side_effects": {
@@ -318,7 +318,7 @@
         "status": "engaged",
         "stage": "opted_out"
       },
-      "duration_ms": 12
+      "duration_ms": 19
     }
   ]
 }

@@ -74,7 +74,7 @@ Each one exists because a happy-path booking demo proves almost nothing:
 
 **Customer:** My budget is around 90k. I want the 450X and can charge at home, but I have no parking.
 
-**Aria:** The Ather 450X is ₹1,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range — realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. What's your daily riding like? I can tell you if this is the right variant.
+**Aria:** The Ather 450X is ₹1,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range — realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. What's your daily riding like? I can tell you if this is the right variant.
 
 *Tools:* `get_product`
 

@@ -1,7 +1,9 @@
 {
   "cases": 20,
-  "top1_accuracy": 75.0,
-  "top3_accuracy": 90.0,
+  "top1_accuracy": 90.0,
+  "top3_accuracy": 95.0,
+  "topk_accuracy": 95.0,
+  "k": 3,
   "results": [
     {
       "question": "What is the on-road price of the 450X?",
@@ -12,7 +14,7 @@
       "returned": [
         "finance-emi.md",
         "finance-emi.md",
-        "objection-handling-guidelines.md"
+        "warranty-battery.md"
       ],
       "top1": true,
       "top3": true
@@ -24,9 +26,9 @@
         "finance-emi"
       ],
       "returned": [
+        "warranty-battery.md",
         "charging-at-home.md",
-        "charging-at-home.md",
-        "range-real-world.md"
+        "objection-handling-guidelines.md"
       ],
       "top1": false,
       "top3": false
@@ -38,8 +40,8 @@
       ],
       "returned": [
         "range-real-world.md",
-        "range-real-world.md",
-        "products-overview.md"
+        "products-overview.md",
+        "range-real-world.md"
       ],
       "top1": true,
       "top3": true
@@ -64,8 +66,8 @@
       ],
       "returned": [
         "charging-at-home.md",
-        "charging-at-home.md",
-        "objection-handling-guidelines.md"
+        "warranty-battery.md",
+        "charging-at-home.md"
       ],
       "top1": true,
       "top3": true
@@ -76,11 +78,11 @@
         "warranty-battery"
       ],
       "returned": [
-        "resale-value.md",
         "warranty-battery.md",
-        "warranty-battery.md"
+        "warranty-battery.md",
+        "resale-value.md"
       ],
-      "top1": false,
+      "top1": true,
       "top3": true
     },
     {
@@ -90,11 +92,11 @@
         "warranty-battery"
       ],
       "returned": [
-        "charging-at-home.md",
-        "finance-emi.md",
-        "service-network.md"
+        "service-network.md",
+        "service-network.md",
+        "charging-at-home.md"
       ],
-      "top1": false,
+      "top1": true,
       "top3": true
     },
     {
@@ -144,8 +146,8 @@
       ],
       "returned": [
         "objection-handling-guidelines.md",
-        "range-real-world.md",
-        "what-we-never-promise.md"
+        "what-we-never-promise.md",
+        "products-overview.md"
       ],
       "top1": true,
       "top3": true
@@ -157,12 +159,12 @@
         "products-overview"
       ],
       "returned": [
+        "products-overview.md",
         "test-ride-process.md",
-        "service-network.md",
-        "range-real-world.md"
+        "objection-handling-guidelines.md"
       ],
-      "top1": false,
-      "top3": false
+      "top1": true,
+      "top3": true
     },
     {
       "question": "What is the resale value after three years?",
@@ -171,8 +173,8 @@
       ],
       "returned": [
         "resale-value.md",
-        "test-ride-process.md",
-        "exchange.md"
+        "objection-handling-guidelines.md",
+        "test-ride-process.md"
       ],
       "top1": true,
       "top3": true
@@ -184,7 +186,7 @@
       ],
       "returned": [
         "exchange.md",
-        "service-network.md",
+        "exchange.md",
         "resale-value.md"
       ],
       "top1": true,
@@ -214,7 +216,7 @@
       "returned": [
         "test-ride-process.md",
         "test-ride-process.md",
-        "subsidy-faqs.md"
+        "exchange.md"
       ],
       "top1": true,
       "top3": true
@@ -252,8 +254,8 @@
       ],
       "returned": [
         "products-overview.md",
-        "products-overview.md",
-        "test-ride-process.md"
+        "test-ride-process.md",
+        "products-overview.md"
       ],
       "top1": true,
       "top3": true
