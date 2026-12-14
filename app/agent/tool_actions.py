@@ -42,6 +42,7 @@ from app.catalog import get_product
 from app.channels import outbox
 from app.clock import IST
 from app.db.models import Booking, DiscountRequest, Escalation, FollowUp, Payment
+from app.formatting import inr
 from app.policy_store import get_policy
 from app.settings import business
 
@@ -339,7 +340,7 @@ def create_payment_link(ctx: ToolContext, args: PaymentLinkArgs) -> dict[str, An
     ctx.db.refresh(payment)
     _queue_message(
         ctx,
-        f"Booking amount of ₹{amount:,.0f}: {link} (simulated, valid {cfg['link_ttl_hours']}h)",
+        f"Booking amount of {inr(amount)}: {link} (simulated, valid {cfg['link_ttl_hours']}h)",
         key=f"payment-{payment.id}-link",
     )
     audit(
@@ -370,7 +371,7 @@ def request_discount(ctx: ToolContext, args: DiscountArgs) -> dict[str, Any]:
     decision = check_discount(args.percent, product, policy)
 
     escalation_id = None
-    if decision.decision == "escalated":
+    if decision.decision in {"escalated", "denied"}:
         escalation = Escalation(
             lead_id=ctx.lead.id,
             reason="explicit_request",

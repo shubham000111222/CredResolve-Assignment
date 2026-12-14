@@ -62,6 +62,9 @@ DISCOUNT_RE = re.compile(r"\b(discount|off|kam|reduce|deal|best price|negotiat)\
 COMPETITOR_RE = re.compile(r"\b(ola|iqube|tvs|chetak|bajaj|competitor|compare)\b", re.I)
 ESCALATE_RE = re.compile(r"\b(complain|manager|human|senior|angry|lawyer|legal|refund)\b", re.I)
 CALLBACK_RE = re.compile(r"\b(call me|call back|callback|phone me)\b", re.I)
+RECALL_RE = re.compile(
+    r"\b(what did we decide|last week|last time|remember|recall|what were we)\b", re.I
+)
 PAY_RE = re.compile(r"\b(pay|payment|booking amount|token amount|upi)\b", re.I)
 TIME_RE = re.compile(
     r"\b(tomorrow|today|weekend|saturday|sunday|monday|tuesday|wednesday|thursday|friday|"
@@ -184,6 +187,8 @@ class MockPolicy:
 
         default_city = business()["brand"]["default_city"]
 
+        if RECALL_RE.search(user_text):
+            return self._recall_reply(messages), []
         if DISCOUNT_RE.search(user_text) and not COMPETITOR_RE.search(user_text):
             return call(
                 "request_discount",
@@ -360,6 +365,31 @@ class MockPolicy:
                 return pid
         return None
 
+    def _recall_reply(self, messages: list[Any]) -> str:
+        """Returning-customer double: use the facts the prompt actually carried."""
+        joined = " ".join(
+            str(
+                getattr(message, "content", message.get("content", ""))
+                if isinstance(message, dict)
+                else getattr(message, "content", message)
+            )
+            for message in messages
+        ).lower()
+        product = "450X" if "450x" in joined else ("Rizta" if "rizta" in joined else None)
+        bits = []
+        if product:
+            bits.append(f"the Ather {product}")
+        if "activa" in joined or "exchange" in joined:
+            bits.append("the exchange for your old Activa")
+        km = re.search(r"(\d{1,3})\s*km", joined)
+        if km:
+            bits.append(f"about {km.group(1)} km a day")
+        detail = ", ".join(bits) or "your earlier questions"
+        return (
+            f"Last time we spoke we were on {detail} — nothing was finalised yet. "
+            f"Shall I check test-ride slots for the {product or 'scooter'}?"
+        )
+
     def _plain_reply(self, user_text: str) -> str:
         if GREETING_RE.search(user_text):
             return (
@@ -483,9 +513,12 @@ class MockPolicy:
                     "can answer while you wait?"
                 )
             elif tool == "schedule_callback":
+                when = data.get("when") or data.get("slot_start") or "the next available slot"
+                if isinstance(when, str) and "T" in when:
+                    when = self._pretty(when)
                 parts.append(
-                    f"Done — I've put in a callback request for {data.get('when')} and noted the "
-                    "reason. You'll also get a confirmation."
+                    f"Done — I've put in a callback request for {when} and noted the reason. "
+                    "The team calls between 9 AM and 8 PM IST, and you'll get a confirmation."
                 )
             elif tool == "create_payment_link":
                 parts.append(

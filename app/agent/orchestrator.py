@@ -156,7 +156,12 @@ class SalesAgent:
         # --- 5. tool loop --------------------------------------------------
         max_steps = int(policy["attempts"].get("max_agent_steps", 6))
         budget = float(policy["attempts"].get("turn_timeout_seconds", 45))
-        evidence: list[dict[str, Any]] = []
+        # Evidence for the numeric verifier: tool results *and* facts the customer has
+        # already told us. Quoting "you said ~25 km a day" is traceable, not invented.
+        evidence: list[dict[str, Any]] = [
+            {"source": "memory", "key": fact.key, "value": fact.value}
+            for fact in memory.active_facts(db, lead.id)
+        ]
         used_tools: list[dict[str, Any]] = []
         final_text = ""
         steps = 0
@@ -258,6 +263,11 @@ class SalesAgent:
             verification.ok = False
 
         reply = final_text.strip() or guardrails.SAFE_FALLBACK
+        # Deterministic promise-guards run last, on whatever we are about to send.
+        from app.agent import reply_guard
+
+        guarded = reply_guard.apply(db, lead, text, reply, trace=trace)
+        reply = guarded.reply
         self._persist_outbound(
             db, lead, conversation, reply, channel, trace, transactional=lead.do_not_contact
         )

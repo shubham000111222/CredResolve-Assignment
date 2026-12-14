@@ -23,6 +23,7 @@ from sqlalchemy.orm import Session
 
 from app.clock import now_ist
 from app.db.models import Conversation, FollowUp, Lead, LeadFact, LeadSummary, Message
+from app.formatting import inr
 
 FACT_KEYS = {
     "daily_km",
@@ -183,8 +184,8 @@ def cross_key_conflicts(db: Session, lead_id: int) -> list[str]:
         product = get_product(db, interest)
         if product and budget < product["ex_showroom_inr"] * 0.9:
             out.append(
-                f"budget (₹{budget:,.0f}) is below the {product['name']} price "
-                f"(₹{product['ex_showroom_inr']:,})"
+                f"budget ({inr(budget)}) is below the {product['name']} price "
+                f"({inr(product['ex_showroom_inr'])})"
             )
     return out
 

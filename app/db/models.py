@@ -265,7 +265,7 @@ class HallucinationFlag(Base):
     lead_id: Mapped[int | None] = mapped_column(ForeignKey("leads.id"))
     claim: Mapped[str] = mapped_column(Text)
     reason: Mapped[str] = mapped_column(Text)
-    action: Mapped[str] = mapped_column(String(16))  # blocked|regenerated|escalated
+    action: Mapped[str] = mapped_column(String(16))  # blocked|regenerated|escalated|guard_applied
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
