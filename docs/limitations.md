@@ -35,9 +35,10 @@ the easiest thing to disprove in a live evaluation.
 
 ## Channels
 
-9. **WhatsApp is written, not exercised.** The email path is now covered end to end with a
-   faked Resend transport (payload, auth header, failure handling and the allowlist gate);
-   the Twilio WhatsApp adapter compiles but has never sent a real message.
+9. **WhatsApp has not sent a real message.** Both transports are now covered with faked
+   providers — email (Resend payload, bearer token, failure handling) and WhatsApp (Twilio
+   URL, basic auth, `whatsapp:` addressing, missing-credential error). The allowlist gate
+   sits in front of both. Nothing has been delivered through Twilio itself.
 10. **No inbound webhook signature verification for WhatsApp** (Twilio's `X-Twilio-Signature`);
     the CRM-style webhook has HMAC validation.
 

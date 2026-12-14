@@ -70,7 +70,7 @@ Admin requires `X-Admin-Token`. Default for local demo: `demo-admin-token` — c
 | `FAILURE_INJECTION` | empty | comma-separated flags |
 | `REPORT_EMAIL_TO` | `demo-reports@example.com` | daily report recipient |
 | `RESEND_API_KEY` / SMTP | empty | email transport in live mode |
-| `TWILIO_*` | empty | WhatsApp transport in live mode |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM` | empty | WhatsApp transport in live mode (`ENABLE_WHATSAPP=true`); the from-number may include `whatsapp:` |
 
 ## Scheduled jobs
 

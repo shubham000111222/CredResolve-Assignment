@@ -146,3 +146,83 @@ def test_live_mode_without_a_provider_fails_loudly():
     get_settings.cache_clear()
     result = send_email("someone@example.com", "subject", "body")
     assert result.ok is True and result.simulated is True  # simulated by default
+
+
+def _configure_whatsapp(monkeypatch, *, creds: bool = True) -> None:
+    from app.settings import get_settings
+
+    monkeypatch.setenv("OUTBOUND_MODE", "live")
+    monkeypatch.setenv("OUTBOUND_ALLOWLIST", "+919800000001")
+    monkeypatch.setenv("ENABLE_WHATSAPP", "true")
+    if creds:
+        monkeypatch.setenv("TWILIO_ACCOUNT_SID", "AC_test_sid")
+        monkeypatch.setenv("TWILIO_AUTH_TOKEN", "test_token")
+        monkeypatch.setenv("TWILIO_WHATSAPP_FROM", "whatsapp:+14155238886")
+    else:
+        for key in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_WHATSAPP_FROM"):
+            monkeypatch.setenv(key, "")
+    get_settings.cache_clear()
+
+
+class _FakeTwilioResponse:
+    status_code = 201
+
+    def raise_for_status(self) -> None:
+        return None
+
+    def json(self) -> dict:
+        return {"sid": "SM_test_message"}
+
+
+def test_whatsapp_live_mode_calls_twilio_with_the_right_payload(db, outbox, monkeypatch):
+    from app.channels import whatsapp_twilio
+    from app.settings import get_settings
+
+    _configure_whatsapp(monkeypatch)
+    calls: list[dict] = []
+
+    def fake_post(url, **kwargs):  # noqa: ANN001, ANN003
+        calls.append({"url": url, **kwargs})
+        return _FakeTwilioResponse()
+
+    monkeypatch.setattr(whatsapp_twilio.httpx, "post", fake_post)
+
+    row = outbox(channel="whatsapp", to="+919800000001", consent_whatsapp=True)
+    result = send_via_channel(db, row)
+
+    assert result["ok"] is True
+    assert row.provider_message_id == "SM_test_message"
+    assert calls[0]["url"].endswith("/Accounts/AC_test_sid/Messages.json")
+    assert calls[0]["auth"] == ("AC_test_sid", "test_token")
+    assert calls[0]["data"]["From"] == "whatsapp:+14155238886"
+    assert calls[0]["data"]["To"] == "whatsapp:+919800000001"
+    assert calls[0]["data"]["Body"] == row.body
+    get_settings.cache_clear()
+
+
+def test_whatsapp_without_twilio_credentials_fails_with_a_clear_error(db, outbox, monkeypatch):
+    from app.settings import get_settings
+
+    _configure_whatsapp(monkeypatch, creds=False)
+
+    row = outbox(channel="whatsapp", to="+919800000001", consent_whatsapp=True)
+    result = send_via_channel(db, row)
+
+    assert result["ok"] is False
+    assert "TWILIO_ACCOUNT_SID" in (row.error or "")
+    get_settings.cache_clear()
+
+
+def test_whatsapp_channel_is_simulated_when_disabled(db, outbox, monkeypatch):
+    from app.settings import get_settings
+
+    monkeypatch.setenv("OUTBOUND_MODE", "simulated")
+    monkeypatch.setenv("ENABLE_WHATSAPP", "false")
+    get_settings.cache_clear()
+
+    row = outbox(channel="whatsapp", to="+919800000001", consent_whatsapp=True)
+    result = send_via_channel(db, row)
+
+    assert result["ok"] is True
+    assert result["simulated"] is True
+    get_settings.cache_clear()

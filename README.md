@@ -1,6 +1,6 @@
 # Aria — an AI sales agent for Ather Energy
 
-[![CI](https://github.com/shubham000111222/CredResolve-Assignment/actions/workflows/ci.yml/badge.svg?branch=arena%2Fa0d26ee0-credresolve-assignment)](https://github.com/shubham000111222/CredResolve-Assignment/actions/workflows/ci.yml)
+[![CI](https://github.com/shubham000111222/CredResolve-Assignment/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shubham000111222/CredResolve-Assignment/actions/workflows/ci.yml)
 
 An end-to-end, deployable AI sales agent for Ather Energy's scooters. Aria qualifies
 leads, answers product questions from a knowledge base, books and confirms **test rides**
@@ -10,7 +10,7 @@ enforcing every promise the model is allowed to make.
 
 Built as a production-shaped system, not a prompt: FastAPI service, SQLAlchemy schema,
 Alembic migrations, a ten-page operations dashboard, an evaluation harness with adversarial
-cases, benchmarks and unit economics produced by running code, and a 160-test suite.
+cases, benchmarks and unit economics produced by running code, and a 165-test suite.
 
 > **Honesty note.** There is no live model key in this environment, so all measured
 > numbers below were produced with the scripted offline mock provider (a test double that
@@ -400,7 +400,7 @@ benchmarks/     latency and throughput
 data/           catalog, competitors, KB markdown, synthetic leads/outcomes
 docs/           architecture, decisions, evaluation, runbook, security, limitations, results
 scripts/        seed, reindex, simulate history, sample report, demo, unit economics
-tests/          160 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
+tests/          165 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
 ```
 
 ## 19. The seven demo scenarios

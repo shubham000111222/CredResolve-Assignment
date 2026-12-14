@@ -6,16 +6,15 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 | Metric | Value |
 |---|---:|
-| Overall line coverage | **83.3%** |
-| Statements | 4840 |
-| Covered | 4030 |
-| Missing | 810 |
+| Overall line coverage | **83.5%** |
+| Statements | 4845 |
+| Covered | 4046 |
+| Missing | 799 |
 
 ## Weakest modules first
 
 | Module | Lines | Covered | Missing | % |
 |---|---:|---:|---:|---:|
-| `app/channels/whatsapp_twilio.py` | 26 | 11 | 15 | 42.3 |
 | `app/followups/message_gen.py` | 68 | 36 | 32 | 52.9 |
 | `app/agent/tool_actions.py` | 254 | 138 | 116 | 54.3 |
 | `app/channels/email.py` | 42 | 24 | 18 | 57.1 |
@@ -39,6 +38,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/analysis/taxonomies.py` | 18 | 15 | 3 | 83.3 |
 | `app/rag/embeddings.py` | 67 | 56 | 11 | 83.6 |
 | `app/admin/routes.py` | 129 | 109 | 20 | 84.5 |
+| `app/channels/whatsapp_twilio.py` | 28 | 24 | 4 | 85.7 |
 | `app/reporting/deliver.py` | 72 | 62 | 10 | 86.1 |
 | `app/rag/indexer.py` | 36 | 31 | 5 | 86.1 |
 | `app/reporting/aggregates.py` | 87 | 75 | 12 | 86.2 |
@@ -70,7 +70,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/scoring/rules_fallback.py` | 26 | 25 | 1 | 96.2 |
 | `app/rag/chunker.py` | 64 | 62 | 2 | 96.9 |
 | `app/agent/reply_guard.py` | 109 | 106 | 3 | 97.2 |
-| `app/settings.py` | 70 | 69 | 1 | 98.6 |
+| `app/settings.py` | 73 | 72 | 1 | 98.6 |
 | `app/db/models.py` | 256 | 256 | 0 | 100.0 |
 | `app/agent/schemas.py` | 67 | 67 | 0 | 100.0 |
 | `app/scoring/features.py` | 53 | 53 | 0 | 100.0 |
@@ -97,9 +97,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 ## How to read the gaps
 
-Modules under 50% coverage, and why:
-
-- `app/channels/whatsapp_twilio.py` — 15 unexecuted lines.
+Every module is above 50%.
 
 - `app/scoring/train.py` is a training entry point: it rewrites the committed model and metrics, so it is exercised by running it (see `docs/results/scoring_metrics.json`) rather than from the unit suite.
 - Scheduler and worker loops are covered through their one-shot entry points (`run_once`, `python -m app.worker --once`); the long-running loop is not unit tested.

@@ -60,6 +60,9 @@ class Settings(BaseSettings):
 
     enable_scheduler: bool = False
     enable_whatsapp: bool = False
+    twilio_account_sid: str = ""
+    twilio_auth_token: str = ""
+    twilio_whatsapp_from: str = ""
     scheduler_interval_minutes: int = 15
     daily_report_hour: int = 20
 
