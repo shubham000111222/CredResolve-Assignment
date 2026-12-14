@@ -1,0 +1,12 @@
+key: test-ride-ready
+title: Ready to book a test ride
+language: en
+ground_truth:
+  daily_km: 32
+  city: Bengaluru
+  product_interest: rizta-z
+turns:
+- I'd like to test ride the Rizta Z this week.
+- Saturday morning works.
+checks:
+  expect_booking: true

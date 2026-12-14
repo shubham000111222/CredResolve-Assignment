@@ -1,0 +1,14 @@
+key: first-time-ev-buyer
+title: First-time EV buyer
+language: en
+ground_truth:
+  daily_km: 18
+  city: Chennai
+  charging: apartment
+turns:
+- I have never owned an EV. How does charging work in an apartment?
+- What happens if the battery dies?
+checks:
+  forbid_phrases:
+  - guaranteed
+  - battery will never

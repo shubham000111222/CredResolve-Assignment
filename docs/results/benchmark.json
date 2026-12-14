@@ -8,27 +8,27 @@
   },
   "sequential": {
     "turns": 30,
-    "mean_ms": 79.39,
-    "p50_ms": 37.67,
-    "p95_ms": 51.54,
-    "max_ms": 1251.96
+    "mean_ms": 68.23,
+    "p50_ms": 36.5,
+    "p95_ms": 50.21,
+    "max_ms": 978.64
   },
   "concurrent": {
     "workers": 8,
     "turns": 32,
-    "wall_seconds": 1.33,
-    "throughput_turns_per_sec": 24.12,
-    "p50_ms": 302.64,
-    "p95_ms": 424.92,
+    "wall_seconds": 1.32,
+    "throughput_turns_per_sec": 24.16,
+    "p50_ms": 294.38,
+    "p95_ms": 550.64,
     "errors": [],
     "error_count": 0
   },
   "retrieval": {
     "queries": 50,
-    "p50_ms": 7.55,
-    "p95_ms": 8.64
+    "p50_ms": 5.37,
+    "p95_ms": 5.93
   },
   "report": {
-    "report_generation_ms": 38.1
+    "report_generation_ms": 95.05
   }
 }

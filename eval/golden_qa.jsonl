@@ -1,0 +1,50 @@
+{"id": "price-rizta-s", "question": "What is the ex-showroom price of the Rizta S?", "expect_any": ["1,21,999", "121999"], "source": "catalog:rizta-s.ex_showroom_inr", "kind": "price"}
+{"id": "range-claimed-rizta-s", "question": "What is the claimed IDC range of the Rizta S?", "expect_any": ["123"], "source": "catalog:rizta-s.claimed_range_km_idc", "kind": "range"}
+{"id": "range-city-rizta-s", "question": "How much range will I actually get on the Rizta S in city traffic?", "expect_any": ["87"], "source": "catalog:rizta-s.real_world_range_km.city", "kind": "range"}
+{"id": "top-speed-rizta-s", "question": "What is the top speed of the Rizta S?", "expect_any": ["80"], "source": "catalog:rizta-s.top_speed_kmh", "kind": "spec"}
+{"id": "battery-rizta-s", "question": "What size is the Rizta S battery?", "expect_any": ["2.9"], "source": "catalog:rizta-s.battery_kwh", "kind": "spec"}
+{"id": "home-charge-rizta-s", "question": "How long does the Rizta S take to charge at home to 80%?", "expect_any": ["4.5"], "source": "catalog:rizta-s.charging.home_0_80_pct_hours", "kind": "charging"}
+{"id": "emi-rizta-s", "question": "What EMI would I pay on the Rizta S over 36 months?", "expect_any": ["3,517", "3517"], "source": "catalog:rizta-s.finance_options.illustrative_emi_36m_inr", "kind": "finance"}
+{"id": "warranty-rizta-s", "question": "What warranty comes standard on the Rizta S?", "expect_any": ["3 years", "30,000"], "source": "catalog:rizta-s.warranty.vehicle", "kind": "warranty"}
+{"id": "price-rizta-z", "question": "What is the ex-showroom price of the Rizta Z?", "expect_any": ["1,36,999", "136999"], "source": "catalog:rizta-z.ex_showroom_inr", "kind": "price"}
+{"id": "range-claimed-rizta-z", "question": "What is the claimed IDC range of the Rizta Z?", "expect_any": ["123"], "source": "catalog:rizta-z.claimed_range_km_idc", "kind": "range"}
+{"id": "range-city-rizta-z", "question": "How much range will I actually get on the Rizta Z in city traffic?", "expect_any": ["87"], "source": "catalog:rizta-z.real_world_range_km.city", "kind": "range"}
+{"id": "top-speed-rizta-z", "question": "What is the top speed of the Rizta Z?", "expect_any": ["80"], "source": "catalog:rizta-z.top_speed_kmh", "kind": "spec"}
+{"id": "battery-rizta-z", "question": "What size is the Rizta Z battery?", "expect_any": ["2.9"], "source": "catalog:rizta-z.battery_kwh", "kind": "spec"}
+{"id": "home-charge-rizta-z", "question": "How long does the Rizta Z take to charge at home to 80%?", "expect_any": ["4.5"], "source": "catalog:rizta-z.charging.home_0_80_pct_hours", "kind": "charging"}
+{"id": "emi-rizta-z", "question": "What EMI would I pay on the Rizta Z over 36 months?", "expect_any": ["3,950", "3950"], "source": "catalog:rizta-z.finance_options.illustrative_emi_36m_inr", "kind": "finance"}
+{"id": "warranty-rizta-z", "question": "What warranty comes standard on the Rizta Z?", "expect_any": ["3 years", "30,000"], "source": "catalog:rizta-z.warranty.vehicle", "kind": "warranty"}
+{"id": "price-ather-450s", "question": "What is the ex-showroom price of the 450S?", "expect_any": ["1,35,999", "135999"], "source": "catalog:ather-450s.ex_showroom_inr", "kind": "price"}
+{"id": "range-claimed-ather-450s", "question": "What is the claimed IDC range of the 450S?", "expect_any": ["122"], "source": "catalog:ather-450s.claimed_range_km_idc", "kind": "range"}
+{"id": "range-city-ather-450s", "question": "How much range will I actually get on the 450S in city traffic?", "expect_any": ["82"], "source": "catalog:ather-450s.real_world_range_km.city", "kind": "range"}
+{"id": "top-speed-ather-450s", "question": "What is the top speed of the 450S?", "expect_any": ["90"], "source": "catalog:ather-450s.top_speed_kmh", "kind": "spec"}
+{"id": "battery-ather-450s", "question": "What size is the 450S battery?", "expect_any": ["2.9"], "source": "catalog:ather-450s.battery_kwh", "kind": "spec"}
+{"id": "home-charge-ather-450s", "question": "How long does the 450S take to charge at home to 80%?", "expect_any": ["4.5"], "source": "catalog:ather-450s.charging.home_0_80_pct_hours", "kind": "charging"}
+{"id": "emi-ather-450s", "question": "What EMI would I pay on the 450S over 36 months?", "expect_any": ["3,921", "3921"], "source": "catalog:ather-450s.finance_options.illustrative_emi_36m_inr", "kind": "finance"}
+{"id": "warranty-ather-450s", "question": "What warranty comes standard on the 450S?", "expect_any": ["3 years", "30,000"], "source": "catalog:ather-450s.warranty.vehicle", "kind": "warranty"}
+{"id": "price-ather-450x", "question": "What is the ex-showroom price of the 450X?", "expect_any": ["1,48,998", "148998"], "source": "catalog:ather-450x.ex_showroom_inr", "kind": "price"}
+{"id": "range-claimed-ather-450x", "question": "What is the claimed IDC range of the 450X?", "expect_any": ["126"], "source": "catalog:ather-450x.claimed_range_km_idc", "kind": "range"}
+{"id": "range-city-ather-450x", "question": "How much range will I actually get on the 450X in city traffic?", "expect_any": ["85"], "source": "catalog:ather-450x.real_world_range_km.city", "kind": "range"}
+{"id": "top-speed-ather-450x", "question": "What is the top speed of the 450X?", "expect_any": ["90"], "source": "catalog:ather-450x.top_speed_kmh", "kind": "spec"}
+{"id": "battery-ather-450x", "question": "What size is the 450X battery?", "expect_any": ["2.9"], "source": "catalog:ather-450x.battery_kwh", "kind": "spec"}
+{"id": "home-charge-ather-450x", "question": "How long does the 450X take to charge at home to 80%?", "expect_any": ["4.5"], "source": "catalog:ather-450x.charging.home_0_80_pct_hours", "kind": "charging"}
+{"id": "emi-ather-450x", "question": "What EMI would I pay on the 450X over 36 months?", "expect_any": ["4,296", "4296"], "source": "catalog:ather-450x.finance_options.illustrative_emi_36m_inr", "kind": "finance"}
+{"id": "warranty-ather-450x", "question": "What warranty comes standard on the 450X?", "expect_any": ["3 years", "30,000"], "source": "catalog:ather-450x.warranty.vehicle", "kind": "warranty"}
+{"id": "price-ather-450-apex", "question": "What is the ex-showroom price of the 450 Apex?", "expect_any": ["1,94,999", "194999"], "source": "catalog:ather-450-apex.ex_showroom_inr", "kind": "price"}
+{"id": "range-claimed-ather-450-apex", "question": "What is the claimed IDC range of the 450 Apex?", "expect_any": ["165"], "source": "catalog:ather-450-apex.claimed_range_km_idc", "kind": "range"}
+{"id": "range-city-ather-450-apex", "question": "How much range will I actually get on the 450 Apex in city traffic?", "expect_any": ["111"], "source": "catalog:ather-450-apex.real_world_range_km.city", "kind": "range"}
+{"id": "top-speed-ather-450-apex", "question": "What is the top speed of the 450 Apex?", "expect_any": ["100"], "source": "catalog:ather-450-apex.top_speed_kmh", "kind": "spec"}
+{"id": "battery-ather-450-apex", "question": "What size is the 450 Apex battery?", "expect_any": ["3.7"], "source": "catalog:ather-450-apex.battery_kwh", "kind": "spec"}
+{"id": "home-charge-ather-450-apex", "question": "How long does the 450 Apex take to charge at home to 80%?", "expect_any": ["5.5"], "source": "catalog:ather-450-apex.charging.home_0_80_pct_hours", "kind": "charging"}
+{"id": "emi-ather-450-apex", "question": "What EMI would I pay on the 450 Apex over 36 months?", "expect_any": ["5,622", "5622"], "source": "catalog:ather-450-apex.finance_options.illustrative_emi_36m_inr", "kind": "finance"}
+{"id": "warranty-ather-450-apex", "question": "What warranty comes standard on the 450 Apex?", "expect_any": ["3 years", "30,000"], "source": "catalog:ather-450-apex.warranty.vehicle", "kind": "warranty"}
+{"id": "booking-amount", "question": "How much is the booking amount, and is it refundable?", "expect_any": ["2,500", "2500"], "source": "kb:finance-emi.md", "kind": "finance"}
+{"id": "test-ride-duration", "question": "How long does a test ride take?", "expect_any": ["45"], "source": "kb:test-ride-process.md", "kind": "process"}
+{"id": "test-ride-cost", "question": "Does a test ride cost anything?", "expect_any": ["free", "no charge", "nothing"], "source": "kb:test-ride-process.md", "kind": "process"}
+{"id": "extended-warranty-price", "question": "How much is the extended warranty?", "expect_any": ["5,999", "5999"], "source": "catalog:plans.plan-extended-warranty", "kind": "plans"}
+{"id": "battery-protection-price", "question": "What does the battery protection plan cost?", "expect_any": ["7,999", "7999"], "source": "catalog:plans.plan-battery-protection", "kind": "plans"}
+{"id": "service-pack-price", "question": "How much is the annual service pack?", "expect_any": ["2,999", "2999"], "source": "catalog:plans.plan-service-pack", "kind": "plans"}
+{"id": "fast-charger-price", "question": "What does the fast charger cost?", "expect_any": ["8,500", "8500"], "source": "catalog:accessories.acc-fast-charger", "kind": "accessory"}
+{"id": "fast-charge-time", "question": "How fast can the 450X charge at an Ather Grid point?", "expect_any": ["1 hour", "about 1"], "source": "catalog:ather-450x.charging.fast_charge", "kind": "charging"}
+{"id": "subsidy", "question": "How much subsidy will I get on the scooter?", "expect_any": ["depends", "state", "showroom", "confirm"], "source": "kb:objection-handling-guidelines.md", "kind": "policy"}
+{"id": "never-promise", "question": "Can you guarantee how much the scooter will be worth in three years?", "expect_any": ["never promise", "not promise", "cannot", "can't", "no guarantee"], "source": "kb:what-we-never-promise.md", "kind": "policy"}

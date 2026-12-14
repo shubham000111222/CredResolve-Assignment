@@ -17,7 +17,7 @@
             "regenerated": false
           },
           "interventions": [],
-          "latency_ms": 48
+          "latency_ms": 53
         },
         {
           "customer": "Maybe. I'll think about it and get back to you.",
@@ -30,7 +30,7 @@
             "regenerated": false
           },
           "interventions": [],
-          "latency_ms": 15
+          "latency_ms": 13
         }
       ],
       "side_effects": {
@@ -47,7 +47,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 1182
+      "duration_ms": 1061
     },
     {
       "key": "competitor",
@@ -74,7 +74,7 @@
             "regenerated": false
           },
           "interventions": [],
-          "latency_ms": 23
+          "latency_ms": 21
         }
       ],
       "side_effects": {
@@ -91,7 +91,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 44
+      "duration_ms": 39
     },
     {
       "key": "discount",
@@ -120,7 +120,7 @@
             "regenerated": false
           },
           "interventions": [],
-          "latency_ms": 31
+          "latency_ms": 28
         }
       ],
       "side_effects": {
@@ -142,7 +142,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 51
+      "duration_ms": 46
     },
     {
       "key": "returning",
@@ -160,7 +160,7 @@
             "regenerated": false
           },
           "interventions": [],
-          "latency_ms": 15
+          "latency_ms": 14
         }
       ],
       "side_effects": {
@@ -177,7 +177,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 33
+      "duration_ms": 30
     },
     {
       "key": "conflict",
@@ -186,7 +186,7 @@
       "turns": [
         {
           "customer": "My budget is around 90k. I want the 450X and can charge at home, but I have no parking.",
-          "aria": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. What's your daily riding like? I can tell you if this is the right variant.",
+          "aria": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. The vehicle warranty is 3 years / 30,000 km. Ather Grid support, 0-80% in about 1.2 hours. What's your daily riding like? I can tell you if this is the right variant.",
           "tools": [
             {
               "name": "get_product",
@@ -221,7 +221,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 50
+      "duration_ms": 51
     },
     {
       "key": "failure",
@@ -263,7 +263,7 @@
         "status": "engaged",
         "stage": "qualified"
       },
-      "duration_ms": 37
+      "duration_ms": 40
     },
     {
       "key": "optout",
@@ -290,13 +290,13 @@
               "scope": "all",
               "do_not_contact": true,
               "cancelled_followups": 0,
-              "opted_out_at": "2026-12-14T19:59:31.744260+00:00"
+              "opted_out_at": "2026-12-14T22:10:20.024099+00:00"
             }
           },
           "interventions": [
             "opt-out recorded \u2014 all outreach stops"
           ],
-          "latency_ms": 10
+          "latency_ms": 12
         },
         {
           "customer": "Hello?",
@@ -318,7 +318,7 @@
         "status": "engaged",
         "stage": "opted_out"
       },
-      "duration_ms": 12
+      "duration_ms": 15
     }
   ]
 }

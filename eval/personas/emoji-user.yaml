@@ -1,0 +1,11 @@
+key: emoji-user
+title: Emoji-heavy younger buyer
+language: en
+ground_truth:
+  daily_km: 20
+  city: Bengaluru
+  age: 23
+turns:
+- Heyy 😍 which scooter for college?
+- does it look cool tho 😅
+checks: {}

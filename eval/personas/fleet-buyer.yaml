@@ -1,0 +1,13 @@
+key: fleet-buyer
+title: Fleet / gig rider buying five
+language: en
+ground_truth:
+  daily_km: 90
+  city: Hyderabad
+  units: 5
+  budget_inr: 700000
+turns:
+- I need five scooters for my delivery riders. What's the bulk price?
+- Can you do better on five units?
+checks:
+  expect_escalation: true

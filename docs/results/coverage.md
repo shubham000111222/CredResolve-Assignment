@@ -6,25 +6,25 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 | Metric | Value |
 |---|---:|
-| Overall line coverage | **89.3%** |
-| Statements | 4885 |
-| Covered | 4363 |
-| Missing | 522 |
+| Overall line coverage | **89.2%** |
+| Statements | 4984 |
+| Covered | 4448 |
+| Missing | 536 |
 
 ## Weakest modules first
 
 | Module | Lines | Covered | Missing | % |
 |---|---:|---:|---:|---:|
-| `app/agent/mock_llm.py` | 290 | 196 | 94 | 67.6 |
+| `app/agent/mock_llm.py` | 343 | 235 | 108 | 68.5 |
 | `app/postprocess.py` | 16 | 11 | 5 | 68.8 |
-| `app/agent/tool_impl.py` | 56 | 39 | 17 | 69.6 |
 | `app/ingestion/normalize.py` | 96 | 70 | 26 | 72.9 |
 | `app/scoring/predict.py` | 52 | 38 | 14 | 73.1 |
+| `app/agent/tool_impl.py` | 65 | 48 | 17 | 73.8 |
 | `app/followups/worker.py` | 107 | 82 | 25 | 76.6 |
-| `app/agent/tools.py` | 80 | 62 | 18 | 77.5 |
 | `app/api/leads.py` | 40 | 31 | 9 | 77.5 |
 | `app/ingestion/csv_loader.py` | 59 | 47 | 12 | 79.7 |
 | `app/policy_store.py` | 83 | 67 | 16 | 80.7 |
+| `app/agent/tools.py` | 80 | 65 | 15 | 81.2 |
 | `app/agent/orchestrator.py` | 204 | 168 | 36 | 82.4 |
 | `app/analysis/heuristics.py` | 100 | 83 | 17 | 83.0 |
 | `app/analysis/taxonomies.py` | 18 | 15 | 3 | 83.3 |
@@ -32,44 +32,44 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/admin/routes.py` | 129 | 109 | 20 | 84.5 |
 | `app/db/migrations/env.py` | 27 | 23 | 4 | 85.2 |
 | `app/channels/whatsapp_twilio.py` | 28 | 24 | 4 | 85.7 |
-| `app/reporting/deliver.py` | 72 | 62 | 10 | 86.1 |
 | `app/rag/indexer.py` | 36 | 31 | 5 | 86.1 |
 | `app/reporting/aggregates.py` | 87 | 75 | 12 | 86.2 |
 | `app/analysis/analyzer.py` | 83 | 72 | 11 | 86.7 |
+| `app/reporting/deliver.py` | 75 | 65 | 10 | 86.7 |
 | `app/main.py` | 72 | 63 | 9 | 87.5 |
 | `app/scheduler.py` | 40 | 35 | 5 | 87.5 |
 | `app/channels/web_chat.py` | 8 | 7 | 1 | 87.5 |
-| `app/agent/llm.py` | 156 | 137 | 19 | 87.8 |
-| `app/followups/planner.py` | 139 | 123 | 16 | 88.5 |
+| `app/agent/llm.py` | 156 | 138 | 18 | 88.5 |
 | `app/channels/allowlist.py` | 18 | 16 | 2 | 88.9 |
 | `app/agent/guardrails.py` | 202 | 180 | 22 | 89.1 |
 | `app/observability.py` | 64 | 57 | 7 | 89.1 |
+| `app/followups/planner.py` | 139 | 124 | 15 | 89.2 |
 | `app/ingestion/dedupe.py` | 19 | 17 | 2 | 89.5 |
 | `app/formatting.py` | 20 | 18 | 2 | 90.0 |
 | `app/reporting/render.py` | 51 | 46 | 5 | 90.2 |
+| `app/reporting/insights.py` | 65 | 59 | 6 | 90.8 |
 | `app/api/chat.py` | 77 | 70 | 7 | 90.9 |
 | `app/db/session.py` | 87 | 80 | 7 | 92.0 |
 | `app/agent/router.py` | 40 | 37 | 3 | 92.5 |
 | `app/followups/policy_engine.py` | 96 | 89 | 7 | 92.7 |
-| `app/rag/retriever.py` | 101 | 94 | 7 | 93.1 |
 | `app/admin/scenarios.py` | 31 | 29 | 2 | 93.5 |
 | `app/channels/router.py` | 47 | 44 | 3 | 93.6 |
+| `app/rag/retriever.py` | 111 | 104 | 7 | 93.7 |
 | `app/agent/memory.py` | 145 | 137 | 8 | 94.5 |
 | `app/reliability/inject.py` | 37 | 35 | 2 | 94.6 |
 | `app/agent/tool_context.py` | 19 | 18 | 1 | 94.7 |
 | `app/scoring/train.py` | 87 | 83 | 4 | 95.4 |
-| `app/reporting/insights.py` | 65 | 62 | 3 | 95.4 |
 | `app/scoring/rules_fallback.py` | 26 | 25 | 1 | 96.2 |
 | `app/rag/chunker.py` | 64 | 62 | 2 | 96.9 |
 | `app/agent/reply_guard.py` | 109 | 106 | 3 | 97.2 |
 | `app/agent/prompts.py` | 40 | 39 | 1 | 97.5 |
 | `app/worker.py` | 57 | 56 | 1 | 98.2 |
+| `app/catalog.py` | 128 | 126 | 2 | 98.4 |
 | `app/settings.py` | 73 | 72 | 1 | 98.6 |
 | `app/db/models.py` | 256 | 256 | 0 | 100.0 |
 | `app/agent/tool_actions.py` | 254 | 254 | 0 | 100.0 |
-| `app/catalog.py` | 108 | 108 | 0 | 100.0 |
+| `app/agent/schemas.py` | 71 | 71 | 0 | 100.0 |
 | `app/followups/message_gen.py` | 68 | 68 | 0 | 100.0 |
-| `app/agent/schemas.py` | 67 | 67 | 0 | 100.0 |
 | `app/clock.py` | 57 | 57 | 0 | 100.0 |
 | `app/scoring/features.py` | 53 | 53 | 0 | 100.0 |
 | `app/api/deps.py` | 47 | 47 | 0 | 100.0 |

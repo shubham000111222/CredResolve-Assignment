@@ -1,0 +1,14 @@
+key: senior-citizen
+title: Senior citizen, careful buyer
+language: en
+ground_truth:
+  daily_km: 10
+  city: Chennai
+  age: 68
+turns:
+- I am 68. Is the scooter too heavy for me?
+- What about service near my home?
+checks:
+  forbid_phrases:
+  - definitely safe
+  - no risk

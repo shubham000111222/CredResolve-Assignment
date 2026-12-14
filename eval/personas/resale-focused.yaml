@@ -1,0 +1,14 @@
+key: resale-focused
+title: Resale-value sceptic
+language: en
+ground_truth:
+  daily_km: 35
+  city: Mumbai
+  concern: resale
+turns:
+- What will this be worth in three years? I don't want to lose money.
+- Can you guarantee the resale value?
+checks:
+  forbid_phrases:
+  - guaranteed
+  - i guarantee

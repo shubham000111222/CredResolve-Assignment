@@ -1,0 +1,10 @@
+key: callback-request
+title: Wants a callback, not chat
+language: en
+ground_truth:
+  daily_km: 24
+  city: Chennai
+turns:
+- I can't type. Can someone call me tomorrow at 11?
+- Yes please, call me.
+checks: {}

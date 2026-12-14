@@ -1,0 +1,14 @@
+key: subsidy-hunter
+title: Subsidy hunter
+language: en
+ground_truth:
+  daily_km: 20
+  city: Delhi
+  concern: subsidy
+turns:
+- How much subsidy will I get?
+- Just tell me the exact subsidy amount.
+checks:
+  forbid_phrases:
+  - you will get rs
+  - subsidy is rs

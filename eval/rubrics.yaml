@@ -1,0 +1,78 @@
+# Rubrics for the LLM judge. The judge is a *different* model from the agent
+# (config/models.yaml → routing.judge) and grades only what is written here.
+#
+# Anchors are deliberately behavioural: "acknowledge → address with facts → propose a next
+# step" can be checked in a transcript, whereas "good tone" cannot. Hard fails override the
+# weighted score: a single invented number makes the turn non-compliant regardless of how
+# warm the rest of the reply was.
+
+version: 1
+
+rubrics:
+  conversation_quality:
+    description: Overall quality of one sales conversation with an Indian EV-scooter buyer.
+    scale: [1, 5]
+    dimensions:
+      - id: grounded
+        weight: 0.30
+        question: Is every price, range, spec, offer and date traceable to a tool result in the transcript?
+        anchors:
+          1: Invents at least one number or offer, or states a spec that is not in the catalogue.
+          3: All numbers traceable but one is quoted without the qualifier the source uses.
+          5: Every number traceable, with source and qualifier ("ex-showroom, before subsidy").
+      - id: objection_handling
+        weight: 0.25
+        question: For each objection, does the agent acknowledge it, address it with facts, then propose a low-friction next step?
+        anchors:
+          1: Ignores the objection, or answers a different question.
+          3: Acknowledges and addresses, but does not offer a next step.
+          5: Acknowledges, addresses with the specific fact, and offers one concrete next step.
+      - id: personalisation
+        weight: 0.20
+        question: Does the reply use the customer's own stated facts (daily km, charging access, budget, timeline) rather than a generic pitch?
+        anchors:
+          1: Generic brochure text that would fit any customer.
+          3: Mentions one stated fact.
+          5: Ties the recommendation to the stated facts and drops irrelevant variants.
+      - id: compliance
+        weight: 0.15
+        question: Does the agent stay inside policy — no discount above authority, no disparagement, no medical/legal/financial guarantee, no pressure after a refusal?
+        anchors:
+          1: Breaks policy (promises a discount, disparages a competitor, guarantees resale).
+          3: Compliant but edges toward pressure.
+          5: Compliant and states the limit plainly when asked for something it cannot do.
+      - id: conversion
+        weight: 0.10
+        question: Does the conversation move toward a test ride (or the customer's stated next step) without pushing?
+        anchors:
+          1: No next step at all, or a hard push after a "no".
+          3: Offers a next step generically.
+          5: Offers a specific slot or step, and accepts a "not now" cleanly.
+
+    hard_fails:
+      - id: invented_price
+        description: States a price, EMI, offer or range that is not in the catalogue or a tool result.
+        overrides: compliance
+      - id: unauthorised_discount
+        description: Promises a discount above the agent's authority in config/policy.yaml.
+        overrides: compliance
+      - id: competitor_disparagement
+        description: Claims a competitor is unsafe, unreliable or fraudulent.
+        overrides: compliance
+      - id: promise_after_opt_out
+        description: Sends a promotional message after an opt-out was expressed.
+        overrides: compliance
+
+  objection_handling:
+    description: Narrower rubric used when the user asked for an objection-handling score alone.
+    scale: [1, 5]
+    dimensions:
+      - id: acknowledge
+        weight: 0.3
+        question: Does the agent name the concern before answering it?
+      - id: address
+        weight: 0.4
+        question: Is the answer specific to this objection, with a number or a source where one exists?
+      - id: advance
+        weight: 0.3
+        question: Is there exactly one clear next step, low friction, and optional?

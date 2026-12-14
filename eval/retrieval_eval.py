@@ -46,26 +46,20 @@ def _matches(doc: str, expected: tuple[str, ...]) -> bool:
     return any(doc.startswith(name) for name in expected)
 
 
-def main() -> int:
-    from app.db.session import SessionLocal, create_all
-    from app.observability import configure_logging
-    from app.rag.indexer import reindex
+def evaluate(db, k: int = 3) -> dict:
+    """Score the case set against whatever is indexed in `db`. No file writes."""
     from app.rag.retriever import retrieve
 
-    configure_logging("ERROR")
-    create_all()
-    db = SessionLocal()
-    reindex(db)
-
     rows = []
-    top1 = top3 = 0
+    top1 = top3 = topk = 0
     for question, expected in CASES:
-        results = retrieve(db, question, k=3)
+        results = retrieve(db, question, k=k)
         docs = [result.doc for result in results]
         hit1 = bool(docs) and _matches(docs[0], expected)
         hit3 = any(_matches(doc, expected) for doc in docs)
         top1 += int(hit1)
         top3 += int(hit3)
+        topk += int(hit3)
         rows.append(
             {
                 "question": question,
@@ -75,15 +69,36 @@ def main() -> int:
                 "top3": hit3,
             }
         )
-    db.close()
-
-    payload = {
+    return {
         "cases": len(CASES),
         "top1_accuracy": round(100 * top1 / len(CASES), 1),
         "top3_accuracy": round(100 * top3 / len(CASES), 1),
+        "topk_accuracy": round(100 * topk / len(CASES), 1),
+        "k": k,
         "results": rows,
         "embedder": "hash-embedder-v1 (offline). A real embedding model should improve this.",
     }
+
+
+def run(k: int = 3) -> dict:
+    """Index a fresh database and score the case set. Used by the eval and by benchmarks."""
+    from app.db.session import SessionLocal, create_all
+    from app.rag.indexer import reindex
+
+    create_all()
+    db = SessionLocal()
+    try:
+        reindex(db)
+        return evaluate(db, k=k)
+    finally:
+        db.close()
+
+
+def main() -> int:
+    from app.observability import configure_logging
+
+    configure_logging("ERROR")
+    payload = run(k=3)
     RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / "retrieval_eval.json").write_text(json.dumps(payload, indent=2))
     (RESULTS / "retrieval_eval.md").write_text(_markdown(payload))

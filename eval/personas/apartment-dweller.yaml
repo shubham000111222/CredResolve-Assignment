@@ -1,0 +1,11 @@
+key: apartment-dweller
+title: Apartment dweller with no parking socket
+language: en
+ground_truth:
+  daily_km: 30
+  city: Pune
+  charging: common area
+turns:
+- My society won't let me install a charger. Can I still buy it?
+- Is a portable charger enough?
+checks: {}

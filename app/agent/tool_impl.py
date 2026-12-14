@@ -16,6 +16,7 @@ from app.agent.schemas import (
     GetProductArgs,
     ListProductsArgs,
     OffersArgs,
+    PlansArgs,
     SearchKBArgs,
 )
 from app.agent.tool_context import ToolContext, ToolError
@@ -24,7 +25,9 @@ from app.catalog import (
     competitors_meta,
     get_competitor,
     get_offers,
+    get_plan,
     get_product,
+    list_plans,
     list_products,
     load_catalog,
 )
@@ -69,6 +72,20 @@ def get_product_tool(ctx: ToolContext, args: GetProductArgs) -> dict[str, Any]:
         available = [p["id"] for p in load_catalog(ctx.db).get("products", [])]
         raise ToolError("not_found", f"No product '{args.product_id}'. Available: {available}")
     return product
+
+
+def get_plan_tool(ctx: ToolContext, args: PlansArgs) -> dict[str, Any]:
+    """Plans and accessories: prices for the paid extras, never invented."""
+    if args.plan_id:
+        plan = get_plan(ctx.db, args.plan_id)
+        if plan is None:
+            available = [item["id"] for item in list_plans(ctx.db)]
+            raise ToolError(
+                "not_found", f"No plan or accessory '{args.plan_id}'. Available: {available}"
+            )
+        return plan
+    items = list_plans(ctx.db, kind=args.kind)
+    return {"plans": items, "count": len(items)}
 
 
 def list_products_tool(ctx: ToolContext, args: ListProductsArgs) -> dict[str, Any]:

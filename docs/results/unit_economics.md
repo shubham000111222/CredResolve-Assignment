@@ -2,13 +2,13 @@
 
 _Measured token usage from a six-turn conversation; priced at config/models.yaml list rates._
 
-Conversation: 6 turns · 21 model calls · 24624 input tokens · 446 output tokens (estimated characters/4).
+Conversation: 6 turns · 21 model calls · 25005 input tokens · 457 output tokens (estimated characters/4).
 
 | Model | ₹ / conversation | ₹ / test ride | ₹ / paid booking |
 |---|---:|---:|---:|
-| gpt-4o-mini | 0.3327 | 2.26 | 5.46 |
-| gpt-4o | 5.5457 | 37.67 | 91.06 |
-| gemini-2.0-flash | 0.2218 | 1.51 | 3.64 |
+| gpt-4o-mini | 0.3381 | 2.3 | 5.55 |
+| gpt-4o | 5.6349 | 38.28 | 92.53 |
+| gemini-2.0-flash | 0.2254 | 1.53 | 3.7 |
 
 WhatsApp template messages add ₹0.336 per conversation at the stated assumption (40% of conversations, 2 messages each).
 

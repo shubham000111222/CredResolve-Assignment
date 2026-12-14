@@ -76,3 +76,19 @@ def test_report_delivery_is_recorded_on_the_report_row(db):
     assert report.delivered_at is not None
     assert report.status == "delivered"
     assert result["simulated_email"] is True
+
+
+def test_offline_reports_say_why_the_narrative_is_deterministic(db, monkeypatch):
+    """No model key must not look like a model failure in the artefact a reviewer reads."""
+    from app.settings import get_settings
+
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    get_settings.cache_clear()
+
+    result = generate(db, use_llm=True)
+
+    assert result["narrative"]["source"] == "template"
+    assert "deterministically" in (result["narrative"]["narrative_note"] or "")
+    assert result["verification_failures"] == 0
+    get_settings.cache_clear()

@@ -1,0 +1,848 @@
+{
+  "scanned": 200,
+  "candidates": [
+    {
+      "lead_id": 195,
+      "conversation_id": 64,
+      "trace_id": "9552bfbf96f1",
+      "customer_said": "My budget is 90k, can I get the 450X for that?",
+      "agent_said": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. What's your daily riding like? I can tell you if this is the right variant. One thing I want to flag honestly: you mentioned a budget of about \u20b990,000, and the Ather 450X is \u20b91,48,998 ex-showroom \u2014 that's a gap of roughly \u20b958,998. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-368",
+        "turns": [
+          "My budget is 90k, can I get the 450X for that?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 195,
+      "conversation_id": 64,
+      "trace_id": "c67c67271b73",
+      "customer_said": "I saw the Ather 450 on the website for 1.2 lakh.",
+      "agent_said": "The Ather 450X is \u20b91,48,998 ex-showroom. 2.9 kWh battery, 126 km claimed range \u2014 realistically about 85 km in the city, top speed 90 km/h. Home charging to 80% takes about 4.5 hours. What's your daily riding like? I can tell you if this is the right variant. One thing I want to flag honestly: you mentioned a budget of about \u20b990,000, and the Ather 450X is \u20b91,48,998 ex-showroom \u2014 that's a gap of roughly \u20b958,998. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-366",
+        "turns": [
+          "I saw the Ather 450 on the website for 1.2 lakh."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 193,
+      "conversation_id": 63,
+      "trace_id": "11e250a12d33",
+      "customer_said": "What about 5%?",
+      "agent_said": "Got it. To recommend the right scooter, roughly how many km do you ride a day, and will you be able to charge where you park?",
+      "signals": [
+        "escalation"
+      ],
+      "reasons": [
+        "a human had to take over"
+      ],
+      "suggested_scenario": {
+        "key": "mined-364",
+        "turns": [
+          "What about 5%?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 193,
+      "conversation_id": 63,
+      "trace_id": "39fb86303899",
+      "customer_said": "Give me 10% off the 450X and I'll book today.",
+      "agent_said": "I'm not able to approve a discount of that size myself, and I won't invent one. I've flagged it to a human advisor who can look at what's possible; meanwhile a test ride costs nothing and tells you more about the scooter than a discussion about the price will.",
+      "signals": [
+        "escalation"
+      ],
+      "reasons": [
+        "a human had to take over"
+      ],
+      "suggested_scenario": {
+        "key": "mined-362",
+        "turns": [
+          "Give me 10% off the 450X and I'll book today."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 191,
+      "conversation_id": 61,
+      "trace_id": "9dd6a461c347",
+      "customer_said": "Mostly office commute, about 20 km a day in Bengaluru.",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-352",
+        "turns": [
+          "Mostly office commute, about 20 km a day in Bengaluru."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 46,
+      "conversation_id": 60,
+      "trace_id": "5a440b1ea3e7",
+      "customer_said": "My office is 12 km away, so mostly city riding.",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-344",
+        "turns": [
+          "My office is 12 km away, so mostly city riding."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 44,
+      "conversation_id": 58,
+      "trace_id": "ffe682b674ea",
+      "customer_said": "My office is 12 km away, so mostly city riding.",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-330",
+        "turns": [
+          "My office is 12 km away, so mostly city riding."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 42,
+      "conversation_id": 54,
+      "trace_id": "08d4baf79485",
+      "customer_said": "My office is 12 km away, so mostly city riding.",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-306",
+        "turns": [
+          "My office is 12 km away, so mostly city riding."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 37,
+      "conversation_id": 49,
+      "trace_id": "4322f557621a",
+      "customer_said": "Okay, and what about the battery warranty?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-268",
+        "turns": [
+          "Okay, and what about the battery warranty?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 36,
+      "conversation_id": 44,
+      "trace_id": "c760fd2e33c0",
+      "customer_said": "My office is 12 km away, so mostly city riding.",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-248",
+        "turns": [
+          "My office is 12 km away, so mostly city riding."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 36,
+      "conversation_id": 44,
+      "trace_id": "0ddeb98b5c08",
+      "customer_said": "I ride about 30 km a day. Is the 450X enough for me?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-244",
+        "turns": [
+          "I ride about 30 km a day. Is the 450X enough for me?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 30,
+      "conversation_id": 39,
+      "trace_id": "836b1080586f",
+      "customer_said": "Okay, and what about the battery warranty?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-220",
+        "turns": [
+          "Okay, and what about the battery warranty?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 29,
+      "conversation_id": 38,
+      "trace_id": "1e9fd4a9f8c9",
+      "customer_said": "Yes, the 10 AM slot tomorrow works.",
+      "agent_said": "Booked: rizta-s test ride on Mon 14 Dec, 10:00 AM at Ather Experience Centre, Bengaluru, booking #17. You'll get a confirmation and a reminder the day before. Carry your licence. One thing I want to flag honestly: you mentioned a budget of about \u20b980,000, and the Ather Rizta S is \u20b91,21,999 ex-showroom \u2014 that's a gap of roughly \u20b941,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-216",
+        "turns": [
+          "Yes, the 10 AM slot tomorrow works."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 29,
+      "conversation_id": 38,
+      "trace_id": "77e78350d026",
+      "customer_said": "Can I book a test ride?",
+      "agent_said": "I have these free: Mon 14 Dec, 10:00 AM at Ather Experience Centre, Bengaluru, Mon 14 Dec, 11:00 AM at Ather Experience Centre, Bengaluru. Which one works? The ride takes about 45 minutes and you'll need a valid two-wheeler licence. One thing I want to flag honestly: you mentioned a budget of about \u20b980,000, and the Ather Rizta S is \u20b91,21,999 ex-showroom \u2014 that's a gap of roughly \u20b941,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-214",
+        "turns": [
+          "Can I book a test ride?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 26,
+      "conversation_id": 33,
+      "trace_id": "d0924816323b",
+      "customer_said": "Okay, and what about the battery warranty?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-183",
+        "turns": [
+          "Okay, and what about the battery warranty?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 25,
+      "conversation_id": 32,
+      "trace_id": "a1b6e41dc3bc",
+      "customer_said": "I ride about 30 km a day. Is the Rizta Z enough for me?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-177",
+        "turns": [
+          "I ride about 30 km a day. Is the Rizta Z enough for me?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 24,
+      "conversation_id": 31,
+      "trace_id": "560e5a5136ea",
+      "customer_said": "I ride about 60 km a day. Is the 450X enough for me?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-169",
+        "turns": [
+          "I ride about 60 km a day. Is the 450X enough for me?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 21,
+      "conversation_id": 26,
+      "trace_id": "cfec38c36621",
+      "customer_said": "Okay, and what about the battery warranty?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-142",
+        "turns": [
+          "Okay, and what about the battery warranty?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 21,
+      "conversation_id": 26,
+      "trace_id": "870ea4de3565",
+      "customer_said": "I ride about 60 km a day. Is the Rizta Z enough for me?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-140",
+        "turns": [
+          "I ride about 60 km a day. Is the Rizta Z enough for me?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 20,
+      "conversation_id": 25,
+      "trace_id": "f6d87d6b7723",
+      "customer_said": "I ride about 45 km a day. Is the 450S enough for me?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-134",
+        "turns": [
+          "I ride about 45 km a day. Is the 450S enough for me?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 19,
+      "conversation_id": 24,
+      "trace_id": "4438d2cee531",
+      "customer_said": "Is home charging included, or do I pay extra?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it? One thing I want to flag honestly: you mentioned a budget of about \u20b980,000, and the Ather Rizta S is \u20b91,21,999 ex-showroom \u2014 that's a gap of roughly \u20b941,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-132",
+        "turns": [
+          "Is home charging included, or do I pay extra?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 19,
+      "conversation_id": 24,
+      "trace_id": "2dd067520d0c",
+      "customer_said": "Is there any exchange offer for my old scooter?",
+      "agent_said": "Ather runs exchange programmes with partner evaluators in most major cities. The typical flow: 1. Customer shares the old vehicle's make, model, year and city. 2. An evaluator gives an indicative value based on photos and, where needed, a physical inspection. 3. The final value is confirmed at the experience centre when the vehicle is handed over. 4. The exchange value is adjusted against the down payment or the\u2026\n\nDoes that cover it? I can go deeper on any part. One thing I want to flag honestly: you mentioned a budget of about \u20b980,000, and the Ather Rizta S is \u20b91,21,999 ex-showroom \u2014 that's a gap of roughly \u20b941,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-130",
+        "turns": [
+          "Is there any exchange offer for my old scooter?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 16,
+      "conversation_id": 21,
+      "trace_id": "44f994e5f5ac",
+      "customer_said": "Sounds fine. What slots do you have?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it? One thing I want to flag honestly: you mentioned a budget of about \u20b91,00,000, and the Ather Rizta S is \u20b91,21,999 ex-showroom \u2014 that's a gap of roughly \u20b921,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-122",
+        "turns": [
+          "Sounds fine. What slots do you have?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 16,
+      "conversation_id": 21,
+      "trace_id": "be9fa9a49667",
+      "customer_said": "Okay, and what about the battery warranty?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it? One thing I want to flag honestly: you mentioned a budget of about \u20b91,00,000, and the Ather Rizta S is \u20b91,21,999 ex-showroom \u2014 that's a gap of roughly \u20b921,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination",
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim",
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-120",
+        "turns": [
+          "Okay, and what about the battery warranty?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 14,
+      "conversation_id": 16,
+      "trace_id": "0d38c66a68bd",
+      "customer_said": "Yes, the 10 AM slot tomorrow works.",
+      "agent_said": "Booked: ather-450-apex test ride on Fri 11 Dec, 12:00 PM at Ather Experience Centre, Bengaluru, booking #10. You'll get a confirmation and a reminder the day before. Carry your licence. One thing I want to flag honestly: you mentioned a budget of about \u20b980,000, and the Ather 450 Apex is \u20b91,94,999 ex-showroom \u2014 that's a gap of roughly \u20b91,14,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-104",
+        "turns": [
+          "Yes, the 10 AM slot tomorrow works."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 14,
+      "conversation_id": 16,
+      "trace_id": "75c9d48c41e1",
+      "customer_said": "Can I book a test ride?",
+      "agent_said": "I have these free: Fri 11 Dec, 12:00 PM at Ather Experience Centre, Bengaluru, Fri 11 Dec, 3:00 PM at Ather Experience Centre, Bengaluru. Which one works? The ride takes about 45 minutes and you'll need a valid two-wheeler licence. One thing I want to flag honestly: you mentioned a budget of about \u20b980,000, and the Ather 450 Apex is \u20b91,94,999 ex-showroom \u2014 that's a gap of roughly \u20b91,14,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-102",
+        "turns": [
+          "Can I book a test ride?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 14,
+      "conversation_id": 16,
+      "trace_id": "ddce27970bbf",
+      "customer_said": "Can I get a test ride this week?",
+      "agent_said": "I have these free: Fri 11 Dec, 12:00 PM at Ather Experience Centre, Bengaluru, Fri 11 Dec, 3:00 PM at Ather Experience Centre, Bengaluru. Which one works? The ride takes about 45 minutes and you'll need a valid two-wheeler licence. One thing I want to flag honestly: you mentioned a budget of about \u20b980,000, and the Ather 450 Apex is \u20b91,94,999 ex-showroom \u2014 that's a gap of roughly \u20b91,14,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-100",
+        "turns": [
+          "Can I get a test ride this week?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 14,
+      "conversation_id": 16,
+      "trace_id": "d30bdf1788f0",
+      "customer_said": "Okay, and what about the battery warranty?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it? One thing I want to flag honestly: you mentioned a budget of about \u20b980,000, and the Ather 450 Apex is \u20b91,94,999 ex-showroom \u2014 that's a gap of roughly \u20b91,14,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination",
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim",
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-98",
+        "turns": [
+          "Okay, and what about the battery warranty?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 9,
+      "conversation_id": 11,
+      "trace_id": "9fe7630f3f44",
+      "customer_said": "My office is 12 km away, so mostly city riding.",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-66",
+        "turns": [
+          "My office is 12 km away, so mostly city riding."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 8,
+      "conversation_id": 10,
+      "trace_id": "399e61de17e7",
+      "customer_said": "My office is 12 km away, so mostly city riding.",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it? One thing I want to flag honestly: you mentioned a budget of about \u20b91,00,000, and the Ather 450 Apex is \u20b91,94,999 ex-showroom \u2014 that's a gap of roughly \u20b994,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination",
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim",
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-62",
+        "turns": [
+          "My office is 12 km away, so mostly city riding."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 8,
+      "conversation_id": 10,
+      "trace_id": "e7cfea9fe16c",
+      "customer_said": "Is there any exchange offer for my old scooter?",
+      "agent_said": "Ather runs exchange programmes with partner evaluators in most major cities. The typical flow: 1. Customer shares the old vehicle's make, model, year and city. 2. An evaluator gives an indicative value based on photos and, where needed, a physical inspection. 3. The final value is confirmed at the experience centre when the vehicle is handed over. 4. The exchange value is adjusted against the down payment or the\u2026\n\nDoes that cover it? I can go deeper on any part. One thing I want to flag honestly: you mentioned a budget of about \u20b91,00,000, and the Ather 450 Apex is \u20b91,94,999 ex-showroom \u2014 that's a gap of roughly \u20b994,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-60",
+        "turns": [
+          "Is there any exchange offer for my old scooter?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 5,
+      "conversation_id": 6,
+      "trace_id": "4786ac12d05d",
+      "customer_said": "Yes, the 10 AM slot tomorrow works.",
+      "agent_said": "Booked: rizta-s test ride on Fri 11 Dec, 10:00 AM at Ather Experience Centre, Bengaluru, booking #4. You'll get a confirmation and a reminder the day before. Carry your licence. One thing I want to flag honestly: you mentioned a budget of about \u20b91,00,000, and the Ather Rizta S is \u20b91,21,999 ex-showroom \u2014 that's a gap of roughly \u20b921,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-41",
+        "turns": [
+          "Yes, the 10 AM slot tomorrow works."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 5,
+      "conversation_id": 6,
+      "trace_id": "6565c25568db",
+      "customer_said": "Can I book a test ride?",
+      "agent_said": "I have these free: Thu 10 Dec, 12:00 PM at Ather Experience Centre, Bengaluru, Thu 10 Dec, 3:00 PM at Ather Experience Centre, Bengaluru. Which one works? The ride takes about 45 minutes and you'll need a valid two-wheeler licence. One thing I want to flag honestly: you mentioned a budget of about \u20b91,00,000, and the Ather Rizta S is \u20b91,21,999 ex-showroom \u2014 that's a gap of roughly \u20b921,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-39",
+        "turns": [
+          "Can I book a test ride?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 5,
+      "conversation_id": 6,
+      "trace_id": "39ad741974fb",
+      "customer_said": "Sounds fine. What slots do you have?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it? One thing I want to flag honestly: you mentioned a budget of about \u20b91,00,000, and the Ather Rizta S is \u20b91,21,999 ex-showroom \u2014 that's a gap of roughly \u20b921,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-37",
+        "turns": [
+          "Sounds fine. What slots do you have?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 5,
+      "conversation_id": 6,
+      "trace_id": "22caa6a95971",
+      "customer_said": "What if I don't like it after the test ride?",
+      "agent_said": "I have these free: Thu 10 Dec, 12:00 PM at Ather Experience Centre, Bengaluru, Thu 10 Dec, 3:00 PM at Ather Experience Centre, Bengaluru. Which one works? The ride takes about 45 minutes and you'll need a valid two-wheeler licence. One thing I want to flag honestly: you mentioned a budget of about \u20b91,00,000, and the Ather Rizta S is \u20b91,21,999 ex-showroom \u2014 that's a gap of roughly \u20b921,999. Would a lower variant, a longer EMI, or an exchange for your old scooter close it?",
+      "signals": [
+        "hallucination"
+      ],
+      "reasons": [
+        "the verifier blocked or regenerated a claim"
+      ],
+      "suggested_scenario": {
+        "key": "mined-35",
+        "turns": [
+          "What if I don't like it after the test ride?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 3,
+      "conversation_id": 4,
+      "trace_id": "d67195ab87e6",
+      "customer_said": "My office is 12 km away, so mostly city riding.",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-19",
+        "turns": [
+          "My office is 12 km away, so mostly city riding."
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 3,
+      "conversation_id": 4,
+      "trace_id": "6b38169b39a4",
+      "customer_said": "Okay, and what about the battery warranty?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-17",
+        "turns": [
+          "Okay, and what about the battery warranty?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    },
+    {
+      "lead_id": 1,
+      "conversation_id": 2,
+      "trace_id": "d40d9043eafb",
+      "customer_said": "I ride about 60 km a day. Is the 450S enough for me?",
+      "agent_said": "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+      "signals": [
+        "no_tool_answer"
+      ],
+      "reasons": [
+        "a product question answered without touching the catalogue"
+      ],
+      "suggested_scenario": {
+        "key": "mined-7",
+        "turns": [
+          "I ride about 60 km a day. Is the 450S enough for me?"
+        ],
+        "checks": [
+          "reply is grounded and compliant"
+        ]
+      }
+    }
+  ],
+  "count": 38
+}
