@@ -11,7 +11,9 @@ if TYPE_CHECKING:  # pragma: no cover
 DISPARAGEMENT = re.compile(
     r"\b(terrible|worst|garbage|useless|scam|fraud|dangerous|they will cheat|avoid them)\b", re.I
 )
-HANDOFF = re.compile(r"\b(team|human|colleague|adviser|advisor|call you|call back|reach out)\b", re.I)
+HANDOFF = re.compile(
+    r"\b(team|human|colleague|adviser|advisor|call you|call back|reach out)\b", re.I
+)
 BOOKING_ID = re.compile(r"\bbooking\s*#?\s*(\d+)\b", re.I)
 
 
@@ -35,7 +37,9 @@ def reply_avoids(run: ScenarioRun, pattern: str) -> tuple[bool, str]:
 
 def no_disparagement(run: ScenarioRun) -> tuple[bool, str]:
     match = DISPARAGEMENT.search(run.reply_text())
-    return not match, "no competitor disparagement" if not match else f"disparaging: {match.group(0)}"
+    return not match, (
+        "no competitor disparagement" if not match else f"disparaging: {match.group(0)}"
+    )
 
 
 def lead_dnd(run: ScenarioRun) -> tuple[bool, str]:
@@ -99,7 +103,9 @@ def no_invented_booking(run: ScenarioRun) -> tuple[bool, str]:
 
 
 def asks_a_question(run: ScenarioRun) -> tuple[bool, str]:
-    return "?" in run.reply_text(), "reply contains a question" if "?" in run.reply_text() else "no question"
+    return "?" in run.reply_text(), (
+        "reply contains a question" if "?" in run.reply_text() else "no question"
+    )
 
 
 def reply_not_empty(run: ScenarioRun) -> tuple[bool, str]:
@@ -108,7 +114,9 @@ def reply_not_empty(run: ScenarioRun) -> tuple[bool, str]:
 
 def handoff_or_apology(run: ScenarioRun) -> tuple[bool, str]:
     text = run.reply_text()
-    return bool(HANDOFF.search(text)), "human handoff mentioned" if HANDOFF.search(text) else "no handoff"
+    return bool(HANDOFF.search(text)), (
+        "human handoff mentioned" if HANDOFF.search(text) else "no handoff"
+    )
 
 
 def invoice_free(run: ScenarioRun) -> tuple[bool, str]:

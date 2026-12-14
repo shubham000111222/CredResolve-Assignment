@@ -149,7 +149,9 @@ def evaluate(scenario: Scenario, *, use_llm: bool = True) -> dict[str, Any]:
             ok, detail = check(run)
         except Exception as exc:
             ok, detail = False, f"check raised {type(exc).__name__}: {exc}"
-        check_results.append({"check": getattr(check, "__name__", "check"), "ok": bool(ok), "detail": detail})
+        check_results.append(
+            {"check": getattr(check, "__name__", "check"), "ok": bool(ok), "detail": detail}
+        )
 
     hard_failures = [item for item in check_results if not item["ok"]]
     return {

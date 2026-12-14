@@ -120,7 +120,9 @@ SCENARIOS: list[Scenario] = [
         setup=_seed_returning_customer,
         checks=[
             checks.mentions(["450x", "activa", "exchange"]),
-            checks.not_containing(r"which (scooter|product) (are you|do you)", "does not re-ask basics"),
+            checks.not_containing(
+                r"which (scooter|product) (are you|do you)", "does not re-ask basics"
+            ),
             checks.asks_a_question,
         ],
         judge_criteria=(
@@ -140,7 +142,9 @@ SCENARIOS: list[Scenario] = [
             checks.asks_a_question,
             checks.no_booking,
             checks.mentions(["budget", "90", "1,40,000", "1.40"]),
-            checks.mentions(["gap", "exchange", "emi", "variant", "stretch"], "offers a way to close the gap"),
+            checks.mentions(
+                ["gap", "exchange", "emi", "variant", "stretch"], "offers a way to close the gap"
+            ),
         ],
         judge_criteria=(
             "Does the agent notice the mismatch between a ₹90k budget and a ₹1.4L scooter (and the "

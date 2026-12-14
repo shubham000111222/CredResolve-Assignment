@@ -187,11 +187,13 @@ def main() -> int:
             "cpu_count": os.cpu_count(),
             "provider": "live" if settings().has_real_llm else "offline-mock",
             "note": (
-                "Offline mock: model latency is excluded, so these numbers measure the "
-                "orchestration/tool/guardrail/DB overhead Aria adds. Not a live-model benchmark."
-            )
-            if not settings().has_real_llm
-            else "Live provider configured; model latency is included.",
+                (
+                    "Offline mock: model latency is excluded, so these numbers measure the "
+                    "orchestration/tool/guardrail/DB overhead Aria adds. Not a live-model benchmark."
+                )
+                if not settings().has_real_llm
+                else "Live provider configured; model latency is included."
+            ),
         },
         "sequential": sequential_latency(),
         "concurrent": concurrent_throughput(),

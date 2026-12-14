@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -32,6 +32,26 @@ def get_lead(lead_id: int, db: Session = Depends(get_db)) -> dict:
     if lead is None:
         raise HTTPException(status_code=404, detail="Lead not found")
     return lead_detail(db, lead)
+
+
+@router.post("/leads/import")
+async def import_leads_csv(
+    file: UploadFile = File(...),
+    source: str = "csv_upload",
+    db: Session = Depends(get_db),
+) -> dict:
+    """CSV upload: same normalise/dedupe/quarantine path as the seeder and the webhook."""
+    from app.ingestion.csv_loader import ingest_csv
+
+    raw = await file.read()
+    if len(raw) > 5_000_000:
+        raise HTTPException(status_code=413, detail="CSV too large (5 MB limit)")
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise HTTPException(status_code=422, detail="CSV must be UTF-8") from exc
+    report = ingest_csv(db, text, source=source)
+    return {"filename": file.filename, **report.as_dict()}
 
 
 @router.post("/leads/webhook")
