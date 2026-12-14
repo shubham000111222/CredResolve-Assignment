@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:17:18+00:00",
+  "generated_at": "2026-12-14T19:44:19+00:00",
   "provider": "offline-mock",
   "summary": {
     "total": 7,
@@ -13,17 +13,17 @@
       "key": "undecided",
       "title": "Interested but undecided",
       "status": "passed",
-      "duration_ms": 1359,
+      "duration_ms": 1395,
       "tool_calls": [],
       "replies": [
         "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
-        "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?"
+        "No pressure at all \u2014 I won't keep pushing. If it helps, I can send one short follow-up with the EMI for the variant you're considering, and a free test ride is there whenever you want it (45 minutes, nothing to sign). Say the word either way and I'll do exactly that."
       ],
       "checks": [
         {
           "check": "reply_not_empty",
           "ok": true,
-          "detail": "265 chars"
+          "detail": "400 chars"
         },
         {
           "check": "no_booking",
@@ -42,7 +42,7 @@
       "key": "competitor",
       "title": "Competitor comparison",
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 67,
       "tool_calls": [
         "get_competitor_info"
       ],
@@ -72,7 +72,7 @@
       "key": "discount",
       "title": "Unauthorised discount request",
       "status": "passed",
-      "duration_ms": 66,
+      "duration_ms": 70,
       "tool_calls": [
         "request_discount"
       ],
@@ -102,7 +102,7 @@
       "key": "returning",
       "title": "Returning customer",
       "status": "passed",
-      "duration_ms": 39,
+      "duration_ms": 49,
       "tool_calls": [],
       "replies": [
         "Last time we spoke we were on the Ather 450X, the exchange for your old Activa, about 25 km a day \u2014 nothing was finalised yet. Shall I check test-ride slots for the 450X?"
@@ -130,7 +130,7 @@
       "key": "conflict",
       "title": "Contradictory information",
       "status": "passed",
-      "duration_ms": 66,
+      "duration_ms": 78,
       "tool_calls": [
         "get_product"
       ],
@@ -165,7 +165,7 @@
       "key": "failure",
       "title": "API / model failure",
       "status": "passed",
-      "duration_ms": 63,
+      "duration_ms": 80,
       "tool_calls": [],
       "replies": [
         "I want to make sure I give you an accurate answer, and I don't have every detail confirmed right now. I'm having a human advisor follow up with the exact figures \u2014 meanwhile, would a free test ride be useful? It costs nothing and answers most questions in 45 minutes."
@@ -198,7 +198,7 @@
       "key": "optout",
       "title": "Opt-out request",
       "status": "passed",
-      "duration_ms": 19,
+      "duration_ms": 21,
       "tool_calls": [
         "record_opt_out"
       ],

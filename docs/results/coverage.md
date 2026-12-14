@@ -6,10 +6,10 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 | Metric | Value |
 |---|---:|
-| Overall line coverage | **83.6%** |
-| Statements | 4890 |
-| Covered | 4087 |
-| Missing | 803 |
+| Overall line coverage | **84.0%** |
+| Statements | 4896 |
+| Covered | 4111 |
+| Missing | 785 |
 
 ## Weakest modules first
 
@@ -22,8 +22,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/api/outbox_api.py` | 15 | 9 | 6 | 60.0 |
 | `app/worker.py` | 57 | 35 | 22 | 61.4 |
 | `app/channels/outbox.py` | 53 | 33 | 20 | 62.3 |
-| `app/api/chat.py` | 76 | 48 | 28 | 63.2 |
-| `app/agent/mock_llm.py` | 285 | 194 | 91 | 68.1 |
+| `app/agent/mock_llm.py` | 290 | 196 | 94 | 67.6 |
 | `app/postprocess.py` | 16 | 11 | 5 | 68.8 |
 | `app/agent/tool_impl.py` | 56 | 39 | 17 | 69.6 |
 | `app/ingestion/normalize.py` | 96 | 70 | 26 | 72.9 |
@@ -55,6 +54,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/ingestion/dedupe.py` | 19 | 17 | 2 | 89.5 |
 | `app/formatting.py` | 20 | 18 | 2 | 90.0 |
 | `app/reporting/render.py` | 51 | 46 | 5 | 90.2 |
+| `app/api/chat.py` | 77 | 70 | 7 | 90.9 |
 | `app/clock.py` | 57 | 52 | 5 | 91.2 |
 | `app/db/session.py` | 87 | 80 | 7 | 92.0 |
 | `app/agent/prompts.py` | 40 | 37 | 3 | 92.5 |
