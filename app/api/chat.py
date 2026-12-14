@@ -23,6 +23,7 @@ from app.api.deps import limit_chat
 from app.api.serializers import lead_summary
 from app.db.models import Lead
 from app.db.session import get_db
+from app.postprocess import process_turn
 
 router = APIRouter(prefix="/api", tags=["chat"])
 
@@ -66,7 +67,9 @@ def _resolve_lead(db: Session, payload: ChatRequest) -> Lead:
 def chat(payload: ChatRequest, request: Request, db: Session = Depends(get_db)) -> ChatResponse:
     limit_chat(request.client.host if request.client else "anon")
     lead = _resolve_lead(db, payload)
-    turn = SalesAgent().handle_message(db, lead, payload.message, channel=payload.channel)
+    turn = SalesAgent(post_process=process_turn).handle_message(
+        db, lead, payload.message, channel=payload.channel
+    )
     db.refresh(lead)
     return ChatResponse(**turn.as_dict(), lead=lead_summary(lead))
 
@@ -107,7 +110,9 @@ def _run_turn(lead_id: int, message: str, channel: str) -> dict:
     try:
         lead = db.get(Lead, lead_id)
         assert lead is not None
-        turn = SalesAgent().handle_message(db, lead, message, channel=channel)
+        turn = SalesAgent(post_process=process_turn).handle_message(
+            db, lead, message, channel=channel
+        )
         db.refresh(lead)
         return {**turn.as_dict(), "lead": lead_summary(lead)}
     finally:

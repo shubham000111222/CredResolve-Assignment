@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 from app import clock
+from app.admin.routes import router as admin_router
 from app.api import api_router
 from app.db.session import create_all, get_engine, session_scope
 from app.observability import configure_logging
@@ -62,6 +63,7 @@ app.add_middleware(
 
 
 app.include_router(api_router)
+app.include_router(admin_router)
 app.mount("/static", StaticFiles(directory=ROOT_DIR / "web"), name="static")
 
 
