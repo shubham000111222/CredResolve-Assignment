@@ -208,11 +208,10 @@ def book_test_ride(ctx: ToolContext, args: BookTestRideArgs) -> dict[str, Any]:
     if not ctx.lead.phone_e164:
         raise ToolError("invalid_lead", "A phone number is required to confirm a test ride")
     start = _parse_slot(args.slot)
-    if start in _taken_slots(ctx):
-        raise ToolError(
-            "slot_taken", "That slot has just been booked. Offer another from the list."
-        )
 
+    # Idempotency first: if *this* customer already holds the slot, re-asking must confirm it
+    # rather than report it as taken. The generic taken-check below would otherwise refuse the
+    # customer's own booking and send the agent off to offer a different time.
     existing = ctx.db.execute(
         select(Booking).where(
             Booking.lead_id == ctx.lead.id,
@@ -229,6 +228,11 @@ def book_test_ride(ctx: ToolContext, args: BookTestRideArgs) -> dict[str, Any]:
             "status": existing.status,
             "note": "already booked",
         }
+
+    if start in _taken_slots(ctx):
+        raise ToolError(
+            "slot_taken", "That slot has just been booked. Offer another from the list."
+        )
 
     location = (
         args.location

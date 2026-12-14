@@ -6,16 +6,15 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 | Metric | Value |
 |---|---:|
-| Overall line coverage | **85.5%** |
+| Overall line coverage | **88.0%** |
 | Statements | 4902 |
-| Covered | 4192 |
-| Missing | 710 |
+| Covered | 4315 |
+| Missing | 587 |
 
 ## Weakest modules first
 
 | Module | Lines | Covered | Missing | % |
 |---|---:|---:|---:|---:|
-| `app/agent/tool_actions.py` | 254 | 138 | 116 | 54.3 |
 | `app/channels/email.py` | 42 | 24 | 18 | 57.1 |
 | `app/api/outbox_api.py` | 15 | 9 | 6 | 60.0 |
 | `app/worker.py` | 57 | 35 | 22 | 61.4 |
@@ -46,21 +45,20 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/channels/web_chat.py` | 8 | 7 | 1 | 87.5 |
 | `app/agent/llm.py` | 156 | 137 | 19 | 87.8 |
 | `app/followups/planner.py` | 139 | 123 | 16 | 88.5 |
-| `app/agent/guardrails.py` | 202 | 179 | 23 | 88.6 |
 | `app/channels/allowlist.py` | 18 | 16 | 2 | 88.9 |
+| `app/agent/guardrails.py` | 202 | 180 | 22 | 89.1 |
 | `app/observability.py` | 64 | 57 | 7 | 89.1 |
 | `app/ingestion/dedupe.py` | 19 | 17 | 2 | 89.5 |
 | `app/formatting.py` | 20 | 18 | 2 | 90.0 |
 | `app/reporting/render.py` | 51 | 46 | 5 | 90.2 |
 | `app/api/chat.py` | 77 | 70 | 7 | 90.9 |
-| `app/clock.py` | 57 | 52 | 5 | 91.2 |
 | `app/db/session.py` | 87 | 80 | 7 | 92.0 |
 | `app/agent/router.py` | 40 | 37 | 3 | 92.5 |
 | `app/followups/policy_engine.py` | 96 | 89 | 7 | 92.7 |
 | `app/rag/retriever.py` | 101 | 94 | 7 | 93.1 |
 | `app/admin/scenarios.py` | 31 | 29 | 2 | 93.5 |
 | `app/channels/router.py` | 47 | 44 | 3 | 93.6 |
-| `app/agent/memory.py` | 145 | 136 | 9 | 93.8 |
+| `app/agent/memory.py` | 145 | 137 | 8 | 94.5 |
 | `app/reliability/inject.py` | 37 | 35 | 2 | 94.6 |
 | `app/agent/tool_context.py` | 19 | 18 | 1 | 94.7 |
 | `app/scoring/train.py` | 87 | 83 | 4 | 95.4 |
@@ -71,9 +69,11 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/agent/prompts.py` | 40 | 39 | 1 | 97.5 |
 | `app/settings.py` | 73 | 72 | 1 | 98.6 |
 | `app/db/models.py` | 256 | 256 | 0 | 100.0 |
+| `app/agent/tool_actions.py` | 254 | 254 | 0 | 100.0 |
 | `app/catalog.py` | 108 | 108 | 0 | 100.0 |
 | `app/followups/message_gen.py` | 68 | 68 | 0 | 100.0 |
 | `app/agent/schemas.py` | 67 | 67 | 0 | 100.0 |
+| `app/clock.py` | 57 | 57 | 0 | 100.0 |
 | `app/scoring/features.py` | 53 | 53 | 0 | 100.0 |
 | `app/api/deps.py` | 47 | 47 | 0 | 100.0 |
 | `app/analysis/schema.py` | 44 | 44 | 0 | 100.0 |

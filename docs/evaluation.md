@@ -104,8 +104,8 @@ reported as *Not yet run*.
 
 ## 6. Unit tests and coverage
 
-`make test` runs 223 tests; `make coverage` writes `docs/results/coverage.md`. Current
-line coverage is **85.5%**, with the weakest modules listed first. The remaining gaps are
+`make test` runs 267 tests; `make coverage` writes `docs/results/coverage.md`. Current
+line coverage is **88.0%**, with the weakest modules listed first. The remaining gaps are
 deliberate or cheap to explain:
 
 - the long-running scheduler/worker loops are covered through one-shot entry points, not

@@ -17,7 +17,7 @@ hand, and nothing is included that was not actually run. The provider was the of
 | `e2e_smoke.json` | 13 HTTP steps from ingestion to report, all passing | `make e2e` |
 | `sample_report.md` / `.html` | the daily management report, generated from the demo DB | `make report` |
 | `demo_transcript.md` | The seven mandatory scenarios, as real replies | `make demo-transcript` |
-| `coverage.md` | 85.5% line coverage, weakest modules first | `make coverage` |
+| `coverage.md` | 88.0% line coverage, weakest modules first | `make coverage` |
 
 ## Reading the numbers honestly
 
