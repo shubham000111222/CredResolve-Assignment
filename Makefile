@@ -104,6 +104,8 @@ ci: ## Replicate .github/workflows/ci.yml locally (throwaway database)
 	DATABASE_URL=sqlite:///./data/runtime/ci_local.db $(PY) -m scripts.reindex_kb
 	$(PY) -m scripts.e2e_smoke
 	$(PY) -m eval.run_eval --config eval/configs/ci_smoke.yaml --gate
+	$(PY) -m eval.golden_qa --gate-grounding
+	$(PY) -m eval.simulator
 
 demo-talk: ## Play demo conversations into the DB so the console has real state
 	$(PY) -m scripts.demo_conversations

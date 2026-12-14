@@ -155,8 +155,18 @@ def _markdown(payload: dict) -> str:
     return "\n".join(lines)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
     from app.observability import configure_logging
+
+    parser = argparse.ArgumentParser(description="Golden product QA")
+    parser.add_argument(
+        "--gate-grounding",
+        action="store_true",
+        help="fail the process if any reply contains an unverifiable number (CI gate)",
+    )
+    args = parser.parse_args(argv)
 
     configure_logging("ERROR")
     payload = run()
@@ -167,6 +177,11 @@ def main() -> int:
         f"answer accuracy {payload['answer_accuracy_pct']}% · "
         f"grounding {payload['grounding_rate_pct']}% · wrote {RESULTS}/golden_qa.md"
     )
+    # Accuracy depends on the provider, so it is reported, not gated. Grounding is the
+    # pipeline's own promise and must be absolute on any provider.
+    if args.gate_grounding and payload["grounding_rate_pct"] < 100.0:
+        print("GATE FAILED: a reply contained a number the verifier could not trace")
+        return 1
     return 0
 
 

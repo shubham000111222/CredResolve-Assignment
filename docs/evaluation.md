@@ -165,7 +165,7 @@ tool, and emits 38 candidate cases for a human to promote into `eval/scenarios.p
 
 ## 6. Unit tests and coverage
 
-`make test` runs 330 tests; `make coverage` writes `docs/results/coverage.md`. Current
+`make test` runs 341 tests; `make coverage` writes `docs/results/coverage.md`. Current
 line coverage is **89.2%**, with the weakest modules listed first. The remaining gaps are
 deliberate or cheap to explain:
 

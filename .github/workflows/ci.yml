@@ -38,6 +38,12 @@ jobs:
         # Fails the build if opt-out compliance or discount-policy compliance < 100%,
         # or if any numeric-verifier case regresses.
         run: python -m eval.run_eval --config eval/configs/ci_smoke.yaml --gate
+      - name: Golden QA grounding gate
+        # Every reply must be traceable to a tool result. Accuracy depends on the provider
+        # and is reported, not gated.
+        run: python -m eval.golden_qa --gate-grounding
+      - name: Persona simulation (20 customers, scripted, offline)
+        run: python -m eval.simulator
       - name: Upload eval artefacts
         if: always()
         uses: actions/upload-artifact@v4

@@ -10,7 +10,7 @@ enforcing every promise the model is allowed to make.
 
 Built as a production-shaped system, not a prompt: FastAPI service, SQLAlchemy schema,
 Alembic migrations, a ten-page operations dashboard, an evaluation harness with adversarial
-cases, benchmarks and unit economics produced by running code, and a 330-test suite.
+cases, benchmarks and unit economics produced by running code, and a 341-test suite.
 
 > **Honesty note.** There is no live model key in this environment, so all measured
 > numbers below were produced with the scripted offline mock provider (a test double that
@@ -298,9 +298,10 @@ Run with `make eval` (writes `docs/results/eval_*.json` and `eval_summary.md`).
 | Postgres schema compiled from the models | **23 tables / 39 indexes**, drift-tested — [`postgres_schema.sql`](docs/results/postgres_schema.sql) |
 | Mine failures from real turns | **38 candidates** — [`mined_failures.json`](docs/results/mined_failures.json) |
 | Chat/embedding model comparison | **Not yet run** for keyed models — [`model_comparison.md`](docs/results/model_comparison.md) |
-| LLM-as-judge (conversational quality) | **Not yet run** — requires a live provider; rubrics and weighted scoring are in place |
+| LLM-as-judge (conversational quality) | **Not yet run** — needs a live provider. Rubric, weighted scoring, hard fails and the response parsing are covered by a stub-client test (`test_judge_path.py`), and judge–human kappa is wired (`eval/judge_agreement.py`, currently 0/20 labelled) |
 | Provider client path (stub server) | **5/5 passed** — request shape, tools, retries, cost |
 | Line coverage | **89.2%** — [`docs/results/coverage.md`](docs/results/coverage.md) |
+| CI gates | compliance (`ci_smoke --gate`) · **grounding 100%** (`golden_qa --gate-grounding`) · **20/20 personas** — all in `.github/workflows/ci.yml` |
 
 Checks read database state as well as reply text: a polite reply on top of a missing
 escalation, an invented booking id or an uncancelled follow-up still fails. The guardrail
@@ -434,7 +435,7 @@ benchmarks/     latency and throughput
 data/           catalog, competitors, KB markdown, synthetic leads/outcomes
 docs/           architecture, decisions, evaluation, runbook, security, limitations, results
 scripts/        seed, reindex, simulate history, sample report, demo, unit economics
-tests/          330 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
+tests/          341 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
 ```
 
 ## 19. The seven demo scenarios
@@ -463,7 +464,6 @@ tests/          330 tests: unit, integration, guardrails, follow-ups, reporting,
 - [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md) — the live-evaluation playbook: change a price, add a tool, change the discount authority, swap a model
 - [`docs/models.md`](docs/models.md) — model ladder, routing rules, what is measured and what is not
 - [`docs/unit_economics.md`](docs/unit_economics.md) — the formula, the numbers, the sensitivity
-- [`docs/submission_check.md`](docs/submission_check.md) — requirement-by-requirement status, with the evidence and the three things still needing a key or a deploy account
 - [`docs/prompt_catalog.md`](docs/prompt_catalog.md) — each prompt, and the code that enforces it
 - [`docs/api.md`](docs/api.md) — every HTTP route, generated from the app ([`docs/openapi.json`](docs/openapi.json))
 - [`docs/business.md`](docs/business.md) — the business context and unit assumptions
