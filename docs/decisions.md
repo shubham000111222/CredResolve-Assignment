@@ -1,0 +1,191 @@
+# Decisions
+
+ADR-style. Each entry records the decision, the alternatives considered, and the
+consequence we accept. Dates are when the decision was taken during the build.
+
+---
+
+## ADR-001 — A thin explicit agent loop instead of an orchestration framework
+
+**Context.** LangChain/LlamaIndex/CrewAI were excluded by the brief, but the reason matters
+more than the rule: the hard part of a sales agent is the policy boundary.
+
+**Decision.** ~150 lines in `app/agent/orchestrator.py`: build context, call the model with
+tool schemas, validate and execute tool calls, append results, stop at a step/time budget,
+verify, guard, persist. Prompts in `prompts.py`, tools in `tools.py`/`tool_impl.py`.
+
+**Consequence.** Every step is inspectable and testable; there is no hidden retry or
+memory behaviour. We pay for that with more explicit plumbing (about 600 lines across the
+agent package) that a framework would have provided.
+
+---
+
+## ADR-002 — SQLite for the demo, Postgres for deployment
+
+**Context.** The evaluation environment has no Docker or Postgres. A zero-setup demo is
+worth more than a database that impresses on paper but cannot start.
+
+**Decision.** SQLAlchemy models use portable types (JSON, tz-aware datetimes); SQLite is
+the default URL; `render.yaml` and Compose provide Postgres; Alembic is the schema source
+of truth.
+
+**Consequence.** Two datetime hazards: SQLite drops tzinfo (solved with `as_utc()` at
+boundaries) and JSON columns are text (fine for our payloads). Postgres DDL exists and is
+used in deployment, but has not been exercised in CI in this environment.
+
+---
+
+## ADR-003 — The offline mock is a first-class provider, and is labelled everywhere
+
+**Context.** No API key is available here, and `api.openai.com` is unreachable. The system
+still has to be demoable and measurable.
+
+**Decision.** `MockProvider` is a scripted policy double with the same interface as the
+real providers. It is selected automatically when no key exists. Every artefact records
+`provider: offline-mock`; the README marks live-quality metrics as *Not yet run*.
+
+**Consequence.** We can demonstrate workflows, guardrails, follow-ups, reporting and
+economics honestly. We cannot claim model quality. The mock is intentionally deterministic
+so evaluation regressions are meaningful.
+
+---
+
+## ADR-004 — Deterministic enforcement of promises, not just facts
+
+**Context.** Numeric verification catches invented prices but not "yes, 15% off" or "we
+guarantee 150 km" or "we'll call at 2 AM".
+
+**Decision.** `app/agent/reply_guard.py` rewrites or supplements replies for seven classes
+of promise and records a `HallucinationFlag`. Discounts above authority also create a real
+`Escalation` row.
+
+**Consequence.** Some replies become slightly longer (a caveat is appended) — accepted, in
+exchange for never shipping a promise the business cannot honour. Guard text is
+deliberately plain so it cannot itself hallucinate numbers.
+
+---
+
+## ADR-005 — One clock, read through `clock.now()`
+
+**Context.** The demo needs time travel: quiet hours, follow-up gaps, the 20:00 report.
+
+**Decision.** All business logic and **all row timestamps** (via `models.utcnow`) read the
+simulated clock; the offset persists in `system_state`.
+
+**Consequence.** "Advance 48 hours" produces a coherent database. The cost: naive datetimes
+from SQLite must be normalised (`as_utc`) before comparisons — enforced in the few places
+that compare.
+
+---
+
+## ADR-006 — Follow-up scheduling is planned by the model, decided by policy
+
+**Context.** A model that decides when to message will eventually message too often, at the
+wrong hour, or after an opt-out.
+
+**Decision.** The planner proposes action/channel/time; `policy_engine.clamp()` returns a
+`PolicyDecision` with reasons, and only `follow_up`/`wait` become rows. The worker re-checks
+consent at send time and defers (not cancels) outside the window.
+
+**Consequence.** Some good nudges are suppressed by conservative caps. That is the correct
+direction of error for outbound communication.
+
+---
+
+## ADR-007 — Claim rows with a conditional UPDATE
+
+**Context.** Two scheduler instances (API + worker) are a normal deployment.
+
+**Decision.** `UPDATE followups SET status='sending' WHERE id=? AND status='pending'` and
+only proceed when one row changed.
+
+**Consequence.** At-most-once send per row without a distributed lock; a crashed worker can
+leave a `sending` row that needs the dead-letter sweep (implemented).
+
+---
+
+## ADR-008 — Scoring excludes the funnel outcome feature
+
+**Context.** Including `has_test_ride_booking` lifted AUC from 0.646 to 0.874.
+
+**Decision.** Exclude it. The score exists to prioritise leads *before* the booking that it
+would be predicting.
+
+**Consequence.** An unglamorous AUC is reported (0.646), with the leakage experiment
+documented in `docs/results/scoring_metrics.json` rather than quietly dropped.
+
+---
+
+## ADR-009 — The report narrative is generated from aggregates only, and verified
+
+**Context.** LLM-written business reports happily invent percentages.
+
+**Decision.** The narrative receives a JSON of SQL aggregates (plus sampled summaries for
+colour). Every number it writes must exist in those aggregates; a failed attempt is retried
+once, then the model's prose is discarded entirely in favour of the deterministic summary.
+summary with an explicit note.
+
+**Consequence.** Reports are occasionally blunter than a free-form model would be. They are
+always true to the database.
+
+---
+
+## ADR-010 — Hot-editable catalog and policy via DB overrides
+
+**Context.** The evaluator may change prices, ranges or discount limits live.
+
+**Decision.** `catalog_overrides` stores per-product patches merged over `data/catalog.json`;
+`policy_overrides` stores typed path overrides merged over YAML. Both invalidate caches and
+write audit rows. Tools and prompts read through those accessors only.
+
+**Consequence.** No restart needed, at the cost of a merge layer that must be tested (it is,
+in `tests/unit/test_smoke.py` and the admin endpoint smoke).
+
+---
+
+## ADR-011 — Simulated outbound is the default; live mode requires an allowlist
+
+**Context.** The brief forbids contacting real customers. Convenience must not defeat that.
+
+**Decision.** `OUTBOUND_MODE=simulated` short-circuits after consent checks; live mode
+additionally requires each recipient to be allowlisted. Admin routes are token-guarded.
+
+**Consequence.** The demo cannot accidentally message a real person even if data is
+mislabelled. Live sending needs two deliberate settings.
+
+---
+
+## ADR-012 — Template fallback for outbound copy offline
+
+**Context.** The mock is a test double, not a writer; it produced generic follow-up text.
+
+**Decision.** When no live provider is configured, follow-up messages are generated from a
+fact-aware template (name, product, next step) and still pass the numeric verifier.
+
+**Consequence.** Offline copy is consistent but not varied; the live path uses the model.
+
+---
+
+## ADR-013 — Streamlit for the operations console
+
+**Context.** Ten pages of internal analytics are needed within the time budget.
+
+**Decision.** Streamlit reading the same database and aggregation functions as the report;
+explicit page functions rather than magic multipage routing (`dashboard/views/`).
+
+**Consequence.** Fast to build and easy to review; not a design showcase. The chat UI is a
+separate hand-written page because it is customer-facing.
+
+---
+
+## ADR-014 — Evaluation reads state, not just replies
+
+**Context.** A conversation can read beautifully while the workflow behind it is broken.
+
+**Decision.** Scenario checks assert on database rows (escalations, bookings, follow-ups,
+DND, consent) as well as reply text; guardrail cases encode promises as forbidden patterns
+plus required hedging signals.
+
+**Consequence.** The suite catches silent compliance failures, and the artefacts are
+honest about the offline provider. Judge-based quality scoring is deferred until a live
+key exists.

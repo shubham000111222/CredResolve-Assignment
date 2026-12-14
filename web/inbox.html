@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulated inbox — every outbound message</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    body { padding: 28px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; background: #fff; border-radius: 12px; overflow: hidden; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: top; }
+    th { background: #f1f4ef; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+    .sent { color: #0c5a45; font-weight: 600; }
+    .failed { color: var(--danger); font-weight: 600; }
+    .queued { color: var(--warn); font-weight: 600; }
+    .note { background: var(--accent-soft); border: 1px solid #cbe7da; padding: 12px 14px; border-radius: 10px; font-size: 13px; color: #0c5a45; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Simulated outbound inbox</h1>
+    <p class="muted">Nothing here left the process. Every row passed the consent + quiet-hours + allowlist gate.</p>
+    <p class="note">This is the delivery proof: confirmations, follow-ups and opt-out acknowledgements are recorded here instead of being sent to a real phone number.</p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Customer</th><th>Channel</th><th>To</th><th>Message</th><th>Status</th><th>When</th></tr>
+      </thead>
+      <tbody id="rows"><tr><td colspan="7">Loading…</td></tr></tbody>
+    </table>
+  </div>
+  <script>
+    fetch("/api/outbox?limit=200").then(r => r.json()).then(data => {
+      const body = document.getElementById("rows");
+      body.innerHTML = data.messages.length ? "" : '<tr><td colspan="7">No outbound messages yet.</td></tr>';
+      data.messages.forEach(row => {
+        const tr = document.createElement("tr");
+        const cells = [row.id, row.lead_name || row.lead_id, row.channel, row.to, row.body, row.status,
+          row.created_at ? new Date(row.created_at).toLocaleString() : "—"];
+        cells.forEach((value, index) => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          if (index === 5) td.className = value;
+          if (index === 4) td.style.maxWidth = "360px";
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    });
+  </script>
+</body>
+</html>

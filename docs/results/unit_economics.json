@@ -1,0 +1,100 @@
+{
+  "generated_from": "live pipeline run (offline mock provider) with configured pricing",
+  "usd_inr": 84.0,
+  "measured_usage": {
+    "by_purpose": {
+      "chat": {
+        "calls": 13,
+        "in_tokens": 19402,
+        "out_tokens": 422
+      },
+      "analysis": {
+        "calls": 6,
+        "in_tokens": 4555,
+        "out_tokens": 18
+      },
+      "planner": {
+        "calls": 2,
+        "in_tokens": 667,
+        "out_tokens": 6
+      }
+    },
+    "totals": {
+      "calls": 21,
+      "in_tokens": 24624,
+      "out_tokens": 446
+    },
+    "turns": 6
+  },
+  "funnel": {
+    "lead_to_test_ride": 0.1472,
+    "test_ride_to_paid": 0.4138,
+    "lead_to_paid": 0.0609,
+    "source": "measured from data/runtime/dev.db (197 leads, 29 rides, 12 paid)"
+  },
+  "assumptions": {
+    "turns_per_conversation": 6,
+    "infra_monthly_usd": 14.0,
+    "conversations_per_month": [
+      1000,
+      3000,
+      10000
+    ],
+    "scooter_gross_margin_inr": 15000,
+    "booking_amount_inr": 2500,
+    "token_estimate": "characters/4 (the client's estimate_tokens helper)",
+    "whatsapp_per_message_usd": 0.005,
+    "conversations_with_followup": 0.4,
+    "followups_per_conversation": 2.0
+  },
+  "packages": {
+    "gpt-4o-mini": {
+      "model": "gpt-4o-mini",
+      "cost_usd_per_conversation": 0.003961,
+      "cost_inr_per_conversation": 0.3327,
+      "cost_inr_per_test_ride": 2.26,
+      "cost_inr_per_paid_booking": 5.46
+    },
+    "gpt-4o": {
+      "model": "gpt-4o",
+      "cost_usd_per_conversation": 0.06602,
+      "cost_inr_per_conversation": 5.5457,
+      "cost_inr_per_test_ride": 37.67,
+      "cost_inr_per_paid_booking": 91.06
+    },
+    "gemini-2.0-flash": {
+      "model": "gemini-2.0-flash",
+      "cost_usd_per_conversation": 0.002641,
+      "cost_inr_per_conversation": 0.2218,
+      "cost_inr_per_test_ride": 1.51,
+      "cost_inr_per_paid_booking": 3.64
+    }
+  },
+  "whatsapp_cost_inr_per_conversation": 0.336,
+  "infra": [
+    {
+      "conversations_per_month": 1000,
+      "infra_cost_per_conversation_inr": 1.18
+    },
+    {
+      "conversations_per_month": 3000,
+      "infra_cost_per_conversation_inr": 0.39
+    },
+    {
+      "conversations_per_month": 10000,
+      "infra_cost_per_conversation_inr": 0.12
+    }
+  ],
+  "totals": {
+    "ai_cost_inr_per_conversation": 0.67,
+    "all_in_cost_inr_per_conversation_at_1k": 1.85,
+    "ai_cost_as_pct_of_booking_value": 0.03,
+    "ai_cost_as_pct_of_gross_margin": 0.04
+  },
+  "caveats": [
+    "Token counts are measured; prices are list prices from config/models.yaml, not an invoice.",
+    "Offline mock runs cost \u20b90, so the live figures are modelled from measured token counts.",
+    "Conversion rates come from synthetic leads and should be replaced with production data.",
+    "Email/SMS transport fees, GST and human-agent time are excluded."
+  ]
+}

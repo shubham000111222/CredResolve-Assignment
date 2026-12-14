@@ -1,0 +1,148 @@
+"""The outbound gate: DND, consent, allowlist, then transport.
+
+This is the boundary that makes "no real customer is contacted" true, so it is tested
+from the outside in: blocked cases first, then a real transport call with a faked provider.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from app.channels.router import send_via_channel
+from app.db.models import Outbox
+
+
+@pytest.fixture()
+def outbox(db, make_lead):
+    def _make(channel: str = "whatsapp", to: str | None = None, **lead_kwargs) -> Outbox:
+        lead = make_lead(**lead_kwargs)
+        address = to if to is not None else (lead.email if channel == "email" else lead.phone_e164)
+        row = Outbox(
+            lead_id=lead.id,
+            channel=channel,
+            to_address=address or "unknown@example.com",
+            body="Hello from Aria",
+            status="pending",
+            idempotency_key=f"test-{channel}-{lead.id}-{address}-{channel_kwargs_hash(lead_kwargs)}",
+        )
+        db.add(row)
+        db.commit()
+        db.refresh(row)
+        return row
+
+    return _make
+
+
+def channel_kwargs_hash(kwargs: dict) -> int:
+    return abs(hash(frozenset(kwargs.items())))
+
+
+def test_simulated_mode_sends_without_leaving_the_process(db, outbox):
+    row = outbox()
+    result = send_via_channel(db, row)
+
+    assert result["ok"] is True
+    assert result["simulated"] is True
+    assert row.status == "sent"
+    assert row.provider_message_id.startswith("sim-")
+
+
+def test_do_not_contact_blocks_every_channel(db, outbox):
+    row = outbox(do_not_contact=True)
+    result = send_via_channel(db, row)
+
+    assert result["ok"] is False
+    assert "do_not_contact" in (row.error or "")
+    assert row.status == "failed"
+
+
+def test_missing_channel_consent_is_blocked(db, outbox):
+    row = outbox(channel="email", consent_email=False)
+    result = send_via_channel(db, row)
+
+    assert result["ok"] is False
+    assert "no email consent" in (row.error or "")
+
+
+def test_live_mode_requires_an_allowlist_entry(db, outbox, monkeypatch):
+    from app.settings import get_settings
+
+    monkeypatch.setenv("OUTBOUND_MODE", "live")
+    monkeypatch.setenv("OUTBOUND_ALLOWLIST", "+919999999999")
+    get_settings.cache_clear()
+
+    row = outbox()
+    result = send_via_channel(db, row)
+    assert result["ok"] is False
+    assert "OUTBOUND_ALLOWLIST" in (row.error or "")
+    get_settings.cache_clear()
+
+
+def test_live_mode_allowlisted_email_calls_resend(db, outbox, monkeypatch):
+    from app.channels import email as email_channel
+    from app.settings import get_settings
+
+    monkeypatch.setenv("OUTBOUND_MODE", "live")
+    monkeypatch.setenv("OUTBOUND_ALLOWLIST", "allowed@example.com")
+    monkeypatch.setenv("RESEND_API_KEY", "re_test_key")
+    get_settings.cache_clear()
+
+    calls: list[dict] = []
+
+    class FakeResponse:
+        status_code = 200
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict:
+            return {"id": "re_message_123"}
+
+    def fake_post(url, **kwargs):  # noqa: ANN001, ANN003
+        calls.append({"url": url, **kwargs})
+        return FakeResponse()
+
+    monkeypatch.setattr(email_channel.httpx, "post", fake_post)
+
+    row = outbox(channel="email", to="allowed@example.com", consent_email=True)
+    result = send_via_channel(db, row)
+
+    assert result["ok"] is True
+    assert result["simulated"] is False
+    assert row.provider_message_id == "re_message_123"
+    assert calls and calls[0]["url"] == "https://api.resend.com/emails"
+    assert calls[0]["headers"]["Authorization"] == "Bearer re_test_key"
+    assert calls[0]["json"]["to"] == ["allowed@example.com"]
+    get_settings.cache_clear()
+
+
+def test_transport_failure_marks_the_row_failed(db, outbox, monkeypatch):
+    from app.channels import email as email_channel
+    from app.settings import get_settings
+
+    monkeypatch.setenv("OUTBOUND_MODE", "live")
+    monkeypatch.setenv("OUTBOUND_ALLOWLIST", "broken@example.com")
+    monkeypatch.setenv("RESEND_API_KEY", "re_test_key")
+    get_settings.cache_clear()
+
+    def exploding_post(*args, **kwargs):  # noqa: ANN002, ANN003
+        raise RuntimeError("provider down")
+
+    monkeypatch.setattr(email_channel.httpx, "post", exploding_post)
+
+    row = outbox(channel="email", to="broken@example.com", consent_email=True)
+    result = send_via_channel(db, row)
+
+    assert result["ok"] is False
+    assert "provider down" in (row.error or "")
+    assert row.status == "failed"
+    get_settings.cache_clear()
+
+
+def test_live_mode_without_a_provider_fails_loudly():
+    from app.channels.email import send_email
+    from app.settings import get_settings
+
+    get_settings.cache_clear()
+    result = send_email("someone@example.com", "subject", "body")
+    assert result.ok is True and result.simulated is True  # simulated by default

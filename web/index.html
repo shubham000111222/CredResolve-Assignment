@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aria — Ather AI sales assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>
+          <div class="brand-name">Ather Energy</div>
+          <div class="brand-sub">Aria · AI sales assistant</div>
+        </div>
+      </div>
+
+      <label class="field-label" for="lead-search">Customer</label>
+      <input id="lead-search" class="search" placeholder="Search a seeded lead…" autocomplete="off" />
+      <div id="lead-list" class="lead-list"></div>
+
+      <div class="sidebar-footer">
+        <a href="/inbox" target="_blank" rel="noopener">Simulated inbox ↗</a>
+        <a href="/docs" target="_blank" rel="noopener">API docs ↗</a>
+        <span id="mode-badge" class="mode-badge">offline mock</span>
+      </div>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-header">
+        <div>
+          <h1 id="lead-title">Select a customer</h1>
+          <p id="lead-meta" class="muted">Qualification, product Q&amp;A, test rides and follow-ups.</p>
+        </div>
+        <div id="lead-chips" class="chips"></div>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite">
+        <div class="empty">
+          <h2>Start a conversation</h2>
+          <p>Pick a customer on the left. Replies are generated live by the agent; tool calls and guardrail checks appear under each turn.</p>
+        </div>
+      </section>
+
+      <div id="suggestions" class="suggestions"></div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <textarea id="input" rows="2" placeholder="Ask about range, charging, EMI, or book a test ride…" maxlength="1200"></textarea>
+        <button id="send" type="submit">Send</button>
+      </form>
+      <p class="disclaimer">AI assistant. Synthetic demo data. Prices are an illustrative snapshot, not live pricing.</p>
+    </main>
+
+    <aside class="trace" id="trace">
+      <h2>Turn trace</h2>
+      <p class="muted small">Everything the agent did on the last message: routing, tool calls, guardrail verifier.</p>
+      <div id="trace-body" class="trace-body">
+        <p class="muted small">Send a message to see the trace.</p>
+      </div>
+    </aside>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

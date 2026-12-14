@@ -1,0 +1,60 @@
+# Model routing + pricing. Prices are in USD per 1M tokens and are used ONLY for
+# cost estimates in `llm_calls` and reporting. Verify against provider pricing
+# before quoting them to a customer (see docs/TODO_VERIFY.md).
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+  gemini:
+    # Gemini exposes an OpenAI-compatible surface, so one SDK covers both.
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+  mock:
+    base_url: null
+    api_key_env: null
+
+routing:
+  chat:
+    primary: {provider: openai, model: gpt-4o-mini}
+    fallback: {provider: gemini, model: gemini-2.0-flash}
+    escalate: {provider: openai, model: gpt-4o}
+  analysis:
+    primary: {provider: openai, model: gpt-4o-mini}
+    fallback: {provider: gemini, model: gemini-2.0-flash}
+  planner:
+    primary: {provider: openai, model: gpt-4o-mini}
+    fallback: {provider: gemini, model: gemini-2.0-flash}
+  report:
+    primary: {provider: openai, model: gpt-4o-mini}
+    fallback: {provider: gemini, model: gemini-2.0-flash}
+  judge:
+    primary: {provider: openai, model: gpt-4o}
+    fallback: {provider: gemini, model: gemini-2.0-flash}
+  embed:
+    primary: {provider: openai, model: text-embedding-3-small}
+    fallback: {provider: local, model: hash-embedder-v1}
+
+# Escalation rule (deterministic, checked by app/agent/router.py):
+router:
+  escalate_when:
+    low_confidence_below: 0.55
+    failed_guardrail_checks_at: 2
+    high_value_score_above: 0.8
+    always_for: []                 # e.g. ["x"] to force escalation for debugging
+  log_decisions: true
+
+timeouts:
+  connect_seconds: 5
+  request_seconds: 30
+  max_retries: 2
+  retry_backoff_seconds: 1.5
+
+pricing_usd_per_1m_tokens:
+  gpt-4o-mini: {input: 0.15, output: 0.60}
+  gpt-4o: {input: 2.50, output: 10.00}
+  gemini-2.0-flash: {input: 0.10, output: 0.40}
+  text-embedding-3-small: {input: 0.02, output: 0.0}
+  hash-embedder-v1: {input: 0.0, output: 0.0}
+  mock: {input: 0.0, output: 0.0}
+
+usd_to_inr: 84.0

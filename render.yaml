@@ -1,0 +1,48 @@
+# Render blueprint: API + dashboard + managed Postgres (pgvector available).
+# Deploy: push this repo, create a Blueprint from render.yaml, set the secret env vars.
+services:
+  - type: web
+    name: aria-sales-agent-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    dockerCommand: sh -c "alembic upgrade head && python -m scripts.seed --if-empty && python -m scripts.reindex_kb && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aria-postgres
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JUDGE_API_KEY
+        sync: false
+      - key: ENABLE_SCHEDULER
+        value: "true"
+      - key: OUTBOUND_MODE
+        value: simulated
+
+  - type: web
+    name: aria-sales-agent-dashboard
+    runtime: docker
+    plan: starter
+    dockerCommand: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aria-postgres
+          property: connectionString
+      - key: ADMIN_TOKEN
+        sync: false
+
+databases:
+  - name: aria-postgres
+    plan: basic-256mb
+    postgresMajorVersion: "16"

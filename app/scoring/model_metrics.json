@@ -1,0 +1,9 @@
+{
+  "status": "trained",
+  "selected_model": "logistic_regression",
+  "auc": 0.6463,
+  "brier": 0.1173,
+  "n_train": 146,
+  "n_test": 49,
+  "trained_on": "synthetic_outcomes.csv"
+}
