@@ -31,34 +31,34 @@
 <body>
 <div class="sheet">
   <h1>Daily sales &amp; AI operations report</h1>
-  <div class="sub">Ather Energy · 2026-12-14 · generated 2026-12-14 16:56 · Moderate sample (197 leads). Percentages are indicative.</div>
+  <div class="sub">Ather Energy · 2026-12-14 · generated 2026-12-14 17:17 · Moderate sample (197 leads). Percentages are indicative.</div>
 
   <div class="kpis">
     <div class="kpi"><div class="label">Leads</div><div class="value">197</div><div class="hint">197 today</div></div>
     <div class="kpi"><div class="label">Test rides</div><div class="value">29</div><div class="hint">14.72% of leads</div></div>
     <div class="kpi"><div class="label">Bookings paid</div><div class="value">12</div><div class="hint">41.38% of rides</div></div>
-    <div class="kpi"><div class="label">First response (p50)</div><div class="value">0.04s</div><div class="hint">p95 0.08s · n=150</div></div>
+    <div class="kpi"><div class="label">First response (p50)</div><div class="value">0.02s</div><div class="hint">p95 0.04s · n=172</div></div>
   </div>
 
   <p class="note">AI narrative unavailable (model returned no usable narrative) — numbers and deterministic summary only.</p>
 
   <h2>Key patterns</h2>
-  <ul><li>197 leads ingested; 29 test rides booked (14.72% lead-to-test-ride).</li><li>Median first response 0.04 seconds across 150 replies.</li><li>Top objection: range (14 conversations).</li></ul>
+  <ul><li>197 leads ingested; 29 test rides booked (14.72% lead-to-test-ride).</li><li>Median first response 0.02 seconds across 172 replies.</li><li>Top objection: range (15 conversations).</li></ul>
 
   <h2>Problems</h2>
-  <ul><li>49 follow-ups sent and 39 replies, a 79.59% reply rate.</li><li>Loss reasons are not being recorded — the biggest analytical gap right now.</li><li>0 guardrail flags and 1 tool errors need review.</li></ul>
+  <ul><li>49 follow-ups sent and 39 replies, a 79.59% reply rate.</li><li>Loss reasons are not being recorded — the biggest analytical gap right now.</li><li>14 guardrail flags and 1 tool errors need review.</li></ul>
 
   <h2>Recommended actions</h2>
-  <div class="action"><strong>Build an objection play for 'range' in the KB.</strong><div class="impact">metric: 14 conversations · expected impact: Fewer repeat objections, faster qualification.</div></div>
+  <div class="action"><strong>Build an objection play for 'range' in the KB.</strong><div class="impact">metric: 15 conversations · expected impact: Fewer repeat objections, faster qualification.</div></div>
   <div class="action"><strong>Tighten the follow-up cadence for leads that replied but did not book.</strong><div class="impact">metric: 79.59% follow-up reply rate · expected impact: More test rides from the same lead volume.</div></div>
-  <div class="action"><strong>Review every guardrail flag and add the failing case to the eval set.</strong><div class="impact">metric: 0 flags · expected impact: Lower hallucination rate next run.</div></div>
+  <div class="action"><strong>Review every guardrail flag and add the failing case to the eval set.</strong><div class="impact">metric: 14 flags · expected impact: Lower hallucination rate next run.</div></div>
 
   <h2>Funnel</h2>
   <table>
     <tr><th>Stage</th><th class="num">Count</th><th class="num">% of leads</th></tr>
     <tr><td>Ingested</td><td class="num">197</td><td class="num">%</td></tr>
-    <tr><td>Contacted</td><td class="num">46</td><td class="num">%</td></tr>
-    <tr><td>Engaged</td><td class="num">45</td><td class="num">%</td></tr>
+    <tr><td>Contacted</td><td class="num">50</td><td class="num">%</td></tr>
+    <tr><td>Engaged</td><td class="num">49</td><td class="num">%</td></tr>
     <tr><td>Qualified</td><td class="num">29</td><td class="num">%</td></tr>
     <tr><td>Test ride booked</td><td class="num">29</td><td class="num">%</td></tr>
     <tr><td>Booking paid</td><td class="num">12</td><td class="num">%</td></tr>
@@ -67,10 +67,11 @@
   <h2>Objections</h2>
   <table>
     <tr><th>Category</th><th class="num">Conversations</th><th class="num">Unhandled</th></tr>
-    <tr><td>range</td><td class="num">14</td><td class="num">0</td></tr>
+    <tr><td>range</td><td class="num">15</td><td class="num">0</td></tr>
+    <tr><td>price</td><td class="num">9</td><td class="num">0</td></tr>
     <tr><td>charging</td><td class="num">8</td><td class="num">0</td></tr>
-    <tr><td>price</td><td class="num">8</td><td class="num">0</td></tr>
-    <tr><td>competitor</td><td class="num">7</td><td class="num">0</td></tr>
+    <tr><td>competitor</td><td class="num">8</td><td class="num">0</td></tr>
+    <tr><td>service</td><td class="num">1</td><td class="num">0</td></tr>
   </table>
 
   <h2>Lost sales &amp; reasons</h2>
@@ -82,8 +83,8 @@
   <h2>Demand by product</h2>
   <table>
     <tr><th>Product</th><th class="num">Interest recorded</th><th class="num">Test rides</th></tr>
-    <tr><td>rizta-s</td><td class="num">23</td><td class="num">0</td></tr>
-    <tr><td>ather-450x</td><td class="num">9</td><td class="num">0</td></tr>
+    <tr><td>rizta-s</td><td class="num">24</td><td class="num">0</td></tr>
+    <tr><td>ather-450x</td><td class="num">11</td><td class="num">0</td></tr>
     <tr><td>ather-450-apex</td><td class="num">8</td><td class="num">0</td></tr>
     <tr><td>ather-450s</td><td class="num">7</td><td class="num">0</td></tr>
   </table>
@@ -105,24 +106,26 @@
   <table>
     <tr><th>Follow-ups sent</th><td class="num">49</td>
         <th>Replied after follow-up</th><td class="num">39 (79.59%)</td></tr>
-    <tr><th>Open escalations</th><td class="num">0</td>
-        <th>Opt-outs</th><td class="num">6</td></tr>
+    <tr><th>Open escalations</th><td class="num">1</td>
+        <th>Opt-outs</th><td class="num">7</td></tr>
   </table>
 
   <h2>AI operations</h2>
   <table>
-    <tr><th>Model calls</th><td class="num">633</td><th>p50 / p95 latency</th><td class="num">1.0 / 1.0 ms</td></tr>
+    <tr><th>Model calls</th><td class="num">695</td><th>p50 / p95 latency</th><td class="num">1.0 / 1.0 ms</td></tr>
     <tr><th>Error rate</th><td class="num">0.0%</td><th>Fallback rate</th><td class="num">0.0%</td></tr>
     <tr><th>Cost total</th><td class="num">₹0.0</td><th>Cost / conversation</th><td class="num">₹0.0</td></tr>
-    <tr><th>Hallucination flags</th><td class="num">0</td><th>Tool errors</th><td class="num">1</td></tr>
+    <tr><th>Hallucination flags</th><td class="num">14</td><th>Tool errors</th><td class="num">1</td></tr>
   </table>
 
+  <h2>Leads needing human attention</h2>
+  <ul><li>#193 Meera Iyer — discount_above_authority (high)</li></ul>
 
   <h2>Experiments to try</h2>
   <ul><li>Offer two specific slots in the first booking prompt and compare booking rate.</li><li>Test Hinglish-first replies against English-first for the same segment.</li></ul>
 
   <footer>
-    Generated automatically at 2026-12-14 16:56 by the Aria reporting worker (narrative source: template).
+    Generated automatically at 2026-12-14 17:17 by the Aria reporting worker (narrative source: template).
     All customer data is synthetic. Product prices are an illustrative snapshot, not live pricing.
     Numbers come from SQL aggregates; narrative numbers are verified against them.
   </footer>
