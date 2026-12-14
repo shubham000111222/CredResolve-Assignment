@@ -84,7 +84,7 @@ def render() -> None:
                 }
                 for call in tool_calls
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
     else:

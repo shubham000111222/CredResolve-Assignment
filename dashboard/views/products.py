@@ -43,7 +43,7 @@ def render() -> None:
             }
             for p in products
         ],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
     st.caption(catalog.get("meta", {}).get("note", ""))
@@ -114,7 +114,7 @@ def render() -> None:
                 }
                 for o in overrides
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         if st.button("Reset all overrides"):

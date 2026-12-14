@@ -50,7 +50,7 @@ def render() -> None:
             fig.update_layout(
                 height=260, margin={"t": 10, "b": 10, "l": 10, "r": 10}, showlegend=False
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         else:
             st.info("No model calls recorded yet.")
     with right:
@@ -64,7 +64,7 @@ def render() -> None:
                     {"purpose": key, "calls": value}
                     for key, value in sorted(purposes.items(), key=lambda x: -x[1])
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         st.caption(
@@ -85,7 +85,7 @@ def render() -> None:
                 {"tool": name, "calls": stats["calls"], "errors": stats["errors"]}
                 for name, stats in sorted(by_tool.items(), key=lambda x: -x[1]["calls"])
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         failures = [row for row in tool_rows if not row.success][:5]
@@ -100,7 +100,7 @@ def render() -> None:
                     }
                     for row in failures
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
     else:
@@ -111,15 +111,15 @@ def render() -> None:
         st.dataframe(
             [
                 {
-                    "kind": flag.flag_type,
-                    "detail": (flag.detail or "")[:140],
-                    "severity": flag.severity,
+                    "kind": flag.reason,
+                    "detail": (flag.claim or "")[:140],
+                    "action": flag.action,
                     "lead": flag.lead_id,
                     "at": flag.created_at.strftime("%d %b %H:%M"),
                 }
                 for flag in flags
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
     else:

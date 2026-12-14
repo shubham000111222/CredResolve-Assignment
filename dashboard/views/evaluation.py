@@ -41,7 +41,7 @@ def render() -> None:
             cols[3].metric("Hard failures", summary.get("hard_failures", "—"))
         rows = payload.get("scenarios") or payload.get("cases") or []
         if rows:
-            st.dataframe(rows, use_container_width=True, hide_index=True)
+            st.dataframe(rows, width="stretch", hide_index=True)
         with st.expander("Raw artefact"):
             st.code(json.dumps(payload, indent=2)[:8000], language="json")
 

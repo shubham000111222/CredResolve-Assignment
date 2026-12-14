@@ -78,7 +78,7 @@ def render() -> None:
     )
     if stage_filter:
         table = [row for row in table if row["status"] in stage_filter]
-    st.dataframe(pd.DataFrame(table), use_container_width=True, hide_index=True, height=460)
+    st.dataframe(pd.DataFrame(table), width="stretch", hide_index=True, height=460)
 
     st.caption(
         "Quiet hours (21:00–09:00 IST) defer rather than cancel. Opt-outs cancel pending rows "

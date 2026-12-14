@@ -1,6 +1,6 @@
 """Aria dashboard — one entry point, explicit page functions.
 
-Run with `make dashboard` (streamlit run dashboard/app.py --server.port 8501).
+Run with `make dashboard` (streamlit run dashboard/main.py --server.port 8501).
 Pages are plain functions over `dashboard/pages.py` so the navigation stays explicit and
 each page can be reviewed on its own.
 """

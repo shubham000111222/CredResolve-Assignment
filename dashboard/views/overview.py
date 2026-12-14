@@ -56,7 +56,7 @@ def render() -> None:
     left, right = st.columns([1.1, 1])
     with left:
         st.subheader("Funnel")
-        st.plotly_chart(_funnel_chart(a["funnel"]), use_container_width=True)
+        st.plotly_chart(_funnel_chart(a["funnel"]), width="stretch")
     with right:
         st.subheader("Volume")
         wow, dod = a["volume"]["wow_change_pct"], a["volume"]["dod_change_pct"]
@@ -95,7 +95,7 @@ def render() -> None:
                     }
                     for row in demand
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         else:
@@ -104,7 +104,7 @@ def render() -> None:
         st.subheader("Source mix")
         st.dataframe(
             [{"Source": row["key"], "Leads": row["count"]} for row in a["by_source"]],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 

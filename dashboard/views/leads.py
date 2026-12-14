@@ -60,7 +60,7 @@ def render() -> None:
         )
 
     st.caption(f"{len(rows)} of {len(leads)} leads shown")
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True, height=340)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, height=340)
 
     st.subheader("Lead detail")
     options = {f"#{row['id']} · {row['name']} · {row['stage']}": row["id"] for row in rows}
@@ -120,7 +120,7 @@ def render() -> None:
                         }
                         for item in top
                     ],
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True,
                 )
 
@@ -137,13 +137,13 @@ def render() -> None:
                     }
                     for fact in facts
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
             st.markdown("**Objections**")
             st.dataframe(
                 [{"category": o.category, "handled": o.handled} for o in objections],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         with right:
@@ -162,7 +162,7 @@ def render() -> None:
                     }
                     for f in followups
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
             st.markdown("**Escalations**")
@@ -171,7 +171,7 @@ def render() -> None:
                     {"reason": e.reason, "severity": e.severity, "status": e.status}
                     for e in escalations
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 

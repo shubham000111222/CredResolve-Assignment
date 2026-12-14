@@ -125,7 +125,7 @@ def render() -> None:
                     {"path": row.path, "value": row.value_json, "by": row.updated_by}
                     for row in overrides
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
             if st.button("Clear overrides"):

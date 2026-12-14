@@ -8,6 +8,7 @@ from common import aggregates, db_session, header
 from sqlalchemy import select
 
 from app import clock
+from app.clock import as_utc
 from app.db.models import Escalation, Lead
 
 
@@ -40,7 +41,9 @@ def render() -> None:
     table = []
     for row in rows:
         name, phone = names.get(row.lead_id, ("?", "?"))
-        age_hours = (now - row.created_at).total_seconds() / 3600 if row.created_at else None
+        age_hours = (
+            (now - as_utc(row.created_at)).total_seconds() / 3600 if row.created_at else None
+        )
         table.append(
             {
                 "id": row.id,
@@ -53,7 +56,7 @@ def render() -> None:
                 "summary": (row.summary or "")[:90],
             }
         )
-    st.dataframe(pd.DataFrame(table), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(table), width="stretch", hide_index=True)
 
     open_rows = [row for row in rows if row.status == "open"]
     if open_rows:
