@@ -84,7 +84,6 @@ def _pay(db, lead: Lead, booking: Booking) -> None:
     )
     lead.stage = "booking_paid"
     lead.status = "converted"
-    lead.is_converted = True
     db.commit()
 
 

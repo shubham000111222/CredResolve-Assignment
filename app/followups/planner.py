@@ -21,6 +21,7 @@ from app import clock
 from app.agent import memory
 from app.agent.llm import LLMClient, LLMUnavailable, StructuredOutputError
 from app.analysis.heuristics import detect_objections
+from app.audit import write as audit
 from app.db.models import FollowUp, Lead, Message
 from app.escalations import ensure_escalation
 from app.followups import policy_engine
@@ -332,6 +333,28 @@ def plan_for_lead(
             ),
         ),
     )
+
+    if decision.action == "stop":
+        # A lead that has exhausted its attempts (or is invalid) is a lost lead, not an
+        # open one. Recording that here is what makes the loss-reason table in the daily
+        # report non-empty instead of a permanent gap.
+        if (
+            lead.loss_reason is None
+            and lead.status != "converted"
+            and lead.stage not in {"test_ride_booked", "booking_paid", "opted_out", "invalid"}
+        ):
+            lead.disposition = "No Response"
+            lead.status = "lost"
+            lead.loss_reason = "no_response"
+            audit(
+                db,
+                actor="planner",
+                action="lead_marked_lost",
+                entity="lead",
+                entity_id=lead.id,
+                diff={"reason": "no_response", "why": decision.reasons},
+            )
+        db.commit()
 
     if decision.action == "escalate":
         ensure_escalation(

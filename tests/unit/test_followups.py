@@ -217,3 +217,45 @@ def test_daytime_requests_are_not_moved(db, make_lead, hour):
     decision = _clamp(lead, requested_when=_at(hour, 30), now=_at(hour, 0))
     assert decision.due_at is not None
     assert decision.due_at.astimezone(IST).hour == hour
+
+
+def test_exhausted_lead_is_marked_lost_with_a_reason():
+    """A lead that runs out of attempts is a loss that the report can count."""
+    from app.db.models import Lead
+    from app.db.session import SessionLocal
+
+    db = SessionLocal()
+    lead = Lead(
+        name="Exhausted Lead",
+        phone_e164="+919700000123",
+        city="Pune",
+        source="test",
+        status="engaged",
+        stage="qualified",
+        consent_whatsapp=True,
+        consent_source="test",
+    )
+    db.add(lead)
+    db.commit()
+    db.refresh(lead)
+
+    for attempt in range(1, 6):
+        db.add(
+            FollowUp(
+                lead_id=lead.id,
+                due_at=clock.now(),
+                channel="whatsapp",
+                reason="nudge",
+                status="sent",
+                attempt_no=attempt,
+                created_by="test",
+            )
+        )
+    db.commit()
+
+    plan_for_lead(db, lead, now=clock.now(), use_llm=False)
+    db.refresh(lead)
+    assert lead.status == "lost"
+    assert lead.loss_reason == "no_response"
+    assert lead.disposition == "No Response"
+    db.close()

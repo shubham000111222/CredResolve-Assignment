@@ -1,6 +1,6 @@
 # Daily report — 2026-12-14
 
-_Ather Energy · generated 2026-12-14 17:22 · Moderate sample (197 leads). Percentages are indicative._
+_Ather Energy · generated 2026-12-14 17:24 · Moderate sample (197 leads). Percentages are indicative._
 
 > AI narrative unavailable (model returned no usable narrative) — numbers and deterministic summary only.
 
@@ -13,7 +13,7 @@ _Ather Energy · generated 2026-12-14 17:22 · Moderate sample (197 leads). Perc
 ## Problems
 
 - 49 follow-ups sent and 39 replies, a 79.59% reply rate.
-- Loss reasons are not being recorded — the biggest analytical gap right now.
+- 11 lost leads cite 'no_response'.
 - 12 guardrail flags and 1 tool errors need review.
 
 ## Recommended actions
@@ -27,8 +27,8 @@ _Ather Energy · generated 2026-12-14 17:22 · Moderate sample (197 leads). Perc
 | Stage | Count | % of leads |
 |---|---:|---:|
 | Ingested | 197 | 100.0% |
-| Contacted | 50 | 25.4% |
-| Engaged | 49 | 24.9% |
+| Contacted | 39 | 19.8% |
+| Engaged | 38 | 19.3% |
 | Qualified | 29 | 14.7% |
 | Test ride booked | 29 | 14.7% |
 | Booking paid | 12 | 6.1% |
@@ -47,12 +47,13 @@ _Ather Energy · generated 2026-12-14 17:22 · Moderate sample (197 leads). Perc
 
 | Reason | Leads |
 |---|---:|
+| no_response | 11 |
 
 ## AI operations
 
 | Metric | Value |
 |---|---:|
-| llm_calls | 668 |
+| llm_calls | 626 |
 | latency_p50_ms | 1.0 |
 | latency_p95_ms | 1.0 |
 | error_rate_pct | 0.0 |
