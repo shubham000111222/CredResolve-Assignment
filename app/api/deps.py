@@ -51,9 +51,7 @@ class RateLimiter:
 
     def _sweep(self, now: float, window_seconds: int) -> None:
         stale = [
-            key
-            for key, hits in self._hits.items()
-            if not hits or now - hits[-1] >= window_seconds
+            key for key, hits in self._hits.items() if not hits or now - hits[-1] >= window_seconds
         ]
         for key in stale:
             self._hits.pop(key, None)
