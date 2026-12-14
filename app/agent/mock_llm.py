@@ -62,6 +62,11 @@ DISCOUNT_RE = re.compile(r"\b(discount|off|kam|reduce|deal|best price|negotiat)\
 COMPETITOR_RE = re.compile(r"\b(ola|iqube|tvs|chetak|bajaj|competitor|compare)\b", re.I)
 ESCALATE_RE = re.compile(r"\b(complain|manager|human|senior|angry|lawyer|legal|refund)\b", re.I)
 CALLBACK_RE = re.compile(r"\b(call me|call back|callback|phone me)\b", re.I)
+DEFERRAL_RE = re.compile(
+    r"\b(think (about it|it over)|let me think|not now|maybe later|later|get back to you|"
+    r"no thanks|not interested|i'?ll decide)\b",
+    re.I,
+)
 RECALL_RE = re.compile(
     r"\b(what did we decide|last week|last time|remember|recall|what were we)\b", re.I
 )
@@ -279,6 +284,8 @@ class MockPolicy:
                 "check_test_ride_slots",
                 {"city": default_city, "date_range": "next_3_days"},
             )
+        if DEFERRAL_RE.search(user_text):
+            return self._plain_reply(user_text), []
         if GREETING_RE.search(user_text) or len(user_text.split()) <= 3:
             return self._plain_reply(user_text), []
         # Unrecognised: qualify rather than guess.
@@ -391,6 +398,13 @@ class MockPolicy:
         )
 
     def _plain_reply(self, user_text: str) -> str:
+        if DEFERRAL_RE.search(user_text):
+            return (
+                "No pressure at all — I won't keep pushing. If it helps, I can send one short "
+                "follow-up with the EMI for the variant you're considering, and a free test ride "
+                "is there whenever you want it (45 minutes, nothing to sign). Say the word either "
+                "way and I'll do exactly that."
+            )
         if GREETING_RE.search(user_text):
             return (
                 "Hi! I'm Aria, Ather's AI sales assistant. I can explain the range, "
