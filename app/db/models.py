@@ -6,7 +6,7 @@ SQLite (local demo) and Postgres (deployment); see docs/decisions.md ADR-002.
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import (
@@ -25,7 +25,15 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 def utcnow() -> datetime:
-    return datetime.now(UTC)
+    """Single source of time for every row.
+
+    Reads the simulated clock so a demo that jumps 48 hours produces a coherent
+    database: message timestamps, quiet hours, follow-up gaps and the daily report all
+    agree. Imported lazily to keep the models module free of import cycles.
+    """
+    from app import clock
+
+    return clock.now()
 
 
 class Base(DeclarativeBase):

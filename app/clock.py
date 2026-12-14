@@ -67,6 +67,18 @@ def now_ist() -> datetime:
     return CLOCK.now_ist()
 
 
+def as_utc(value):
+    """Attach UTC to naive datetimes.
+
+    SQLite (the zero-setup demo database) does not preserve tzinfo, so every value that
+    crosses the DB boundary is normalised here rather than sprinkling `tzinfo=` checks
+    through the business logic. Postgres returns aware values and this is a no-op.
+    """
+    if value is None:
+        return None
+    return value if value.tzinfo else value.replace(tzinfo=UTC)
+
+
 # --- persistence hooks (wired in app/main.py; no-op when unused) -------------
 _persist_hook = None
 
