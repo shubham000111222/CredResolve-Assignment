@@ -6,16 +6,15 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 | Metric | Value |
 |---|---:|
-| Overall line coverage | **81.6%** |
-| Statements | 4835 |
-| Covered | 3947 |
-| Missing | 888 |
+| Overall line coverage | **83.3%** |
+| Statements | 4840 |
+| Covered | 4030 |
+| Missing | 810 |
 
 ## Weakest modules first
 
 | Module | Lines | Covered | Missing | % |
 |---|---:|---:|---:|---:|
-| `app/scoring/train.py` | 82 | 0 | 82 | 0.0 |
 | `app/channels/whatsapp_twilio.py` | 26 | 11 | 15 | 42.3 |
 | `app/followups/message_gen.py` | 68 | 36 | 32 | 52.9 |
 | `app/agent/tool_actions.py` | 254 | 138 | 116 | 54.3 |
@@ -66,6 +65,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/agent/memory.py` | 145 | 136 | 9 | 93.8 |
 | `app/reliability/inject.py` | 37 | 35 | 2 | 94.6 |
 | `app/agent/tool_context.py` | 19 | 18 | 1 | 94.7 |
+| `app/scoring/train.py` | 87 | 83 | 4 | 95.4 |
 | `app/reporting/insights.py` | 65 | 62 | 3 | 95.4 |
 | `app/scoring/rules_fallback.py` | 26 | 25 | 1 | 96.2 |
 | `app/rag/chunker.py` | 64 | 62 | 2 | 96.9 |
@@ -99,7 +99,6 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 Modules under 50% coverage, and why:
 
-- `app/scoring/train.py` — 82 unexecuted lines.
 - `app/channels/whatsapp_twilio.py` — 15 unexecuted lines.
 
 - `app/scoring/train.py` is a training entry point: it rewrites the committed model and metrics, so it is exercised by running it (see `docs/results/scoring_metrics.json`) rather than from the unit suite.

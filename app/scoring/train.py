@@ -24,11 +24,12 @@ RESULTS = ROOT / "docs" / "results"
 MODEL_PATH = Path(__file__).resolve().parent / "model.joblib"
 
 
-def _load_training_rows() -> tuple[np.ndarray, np.ndarray]:
-    leads = {row["external_id"]: row for row in csv.DictReader((DATA / "leads_seed.csv").open())}
+def _load_training_rows(data_dir: Path | None = None) -> tuple[np.ndarray, np.ndarray]:
+    base = data_dir or DATA
+    leads = {row["external_id"]: row for row in csv.DictReader((base / "leads_seed.csv").open())}
     rows: list[list[float]] = []
     labels: list[int] = []
-    for outcome in csv.DictReader((DATA / "synthetic_outcomes.csv").open()):
+    for outcome in csv.DictReader((base / "synthetic_outcomes.csv").open()):
         lead = leads.get(outcome["external_id"])
         if not lead:
             continue
@@ -72,7 +73,20 @@ def _reliability_curve(y_true: np.ndarray, probs: np.ndarray, bins: int = 5) -> 
     return curve
 
 
-def train() -> dict:
+def train(
+    *,
+    output_dir: Path | None = None,
+    model_path: Path | None = None,
+    data_dir: Path | None = None,
+) -> dict:
+    """Train, evaluate and write artefacts.
+
+    Paths are injectable so the suite can train into a temporary directory instead of
+    overwriting the committed model and metrics.
+    """
+    results_dir = output_dir or RESULTS
+    model_out = model_path or MODEL_PATH
+
     from sklearn.ensemble import GradientBoostingClassifier
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import brier_score_loss, roc_auc_score
@@ -80,7 +94,7 @@ def train() -> dict:
     from sklearn.pipeline import Pipeline
     from sklearn.preprocessing import StandardScaler
 
-    X, y = _load_training_rows()
+    X, y = _load_training_rows(data_dir)
     if len(set(y.tolist())) < 2:
         raise SystemExit("Training needs both converted and non-converted examples.")
     X_train, X_test, y_train, y_test = train_test_split(
@@ -119,7 +133,8 @@ def train() -> dict:
     best = fitted[best_name]
     import joblib
 
-    joblib.dump(best, MODEL_PATH)
+    model_out.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(best, model_out)
 
     # Feature importance for the write-up (GBM) or coefficients (LR).
     clf = best.named_steps["clf"]
@@ -150,8 +165,8 @@ def train() -> dict:
         "feature_importance": feature_importance,
         "caveat": "Synthetic labels. Retrain on real conversions before operational use.",
     }
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / "scoring_metrics.json").write_text(json.dumps(metrics, indent=2))
+    results_dir.mkdir(parents=True, exist_ok=True)
+    (results_dir / "scoring_metrics.json").write_text(json.dumps(metrics, indent=2))
     metrics_for_app = {
         "status": "trained",
         "selected_model": best_name,
@@ -161,9 +176,12 @@ def train() -> dict:
         "n_test": results[best_name]["n_test"],
         "trained_on": "synthetic_outcomes.csv",
     }
-    (Path(__file__).resolve().parent / "model_metrics.json").write_text(
-        json.dumps(metrics_for_app, indent=2)
+    app_metrics_path = (
+        results_dir / "model_metrics.json"
+        if output_dir is not None
+        else Path(__file__).resolve().parent / "model_metrics.json"
     )
+    app_metrics_path.write_text(json.dumps(metrics_for_app, indent=2))
 
     markdown = [
         "| model | ROC AUC | Brier | mean predicted | base rate |",
@@ -180,7 +198,7 @@ def train() -> dict:
     markdown.append("|---|---|")
     for row in feature_importance[:6]:
         markdown.append(f"| {row['feature']} | {row['importance']} |")
-    (RESULTS / "scoring_metrics.md").write_text("\n".join(markdown) + "\n")
+    (results_dir / "scoring_metrics.md").write_text("\n".join(markdown) + "\n")
 
     print("\n".join(markdown))
     return metrics
