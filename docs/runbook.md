@@ -93,6 +93,23 @@ Both are idempotent and callable manually:
 | `database is locked` under load | SQLite limitation; Postgres for concurrency |
 | Alembic autogenerate drift | models are the source of truth; regenerate and review |
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push and pull request, against SQLite and the
+offline mock:
+
+1. `pip install -e ".[dev]"` on a clean runner (no `data/runtime/` directory)
+2. `ruff check` and `black --check`
+3. `pytest` (132 tests, including the dashboard render and eval-isolation checks)
+4. `alembic upgrade head` — proves migrations work from zero
+5. `python -m scripts.reindex_kb`
+6. `python -m scripts.e2e_smoke` — 13 HTTP steps
+7. `python -m eval.run_eval --config eval/configs/ci_smoke.yaml --gate` — fails the build
+   on any compliance regression
+8. uploads `docs/results/` as a build artefact
+
+Run the same sequence locally with `make lint && make test && make e2e && make eval-smoke`.
+
 ## Deployment notes
 
 - Render: `render.yaml` (API + dashboard + Postgres). Set secrets in the dashboard, not in

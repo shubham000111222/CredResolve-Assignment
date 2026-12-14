@@ -1,5 +1,7 @@
 # Aria — an AI sales agent for Ather Energy
 
+[![CI](https://github.com/shubham000111222/CredResolve-Assignment/actions/workflows/ci.yml/badge.svg?branch=arena%2Fa0d26ee0-credresolve-assignment)](https://github.com/shubham000111222/CredResolve-Assignment/actions/workflows/ci.yml)
+
 An end-to-end, deployable AI sales agent for Ather Energy's scooters. Aria qualifies
 leads, answers product questions from a knowledge base, books and confirms **test rides**
 (the primary conversion), handles objections without inventing discounts, follows up on
