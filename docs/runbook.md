@@ -16,6 +16,8 @@ Defaults are safe: `OUTBOUND_MODE=simulated`, mock LLM, SQLite at
 
 ## Demo script (10 minutes)
 
+0. **Prepare.** `make seed && make demo-data && make demo-talk && make report` — this
+   gives the console real escalations, bookings and an opt-out to show.
 1. **Ingestion.** `make seed` (already done) — mention 190 accepted / 2 updated / 4
    duplicates / 6 quarantined, and that the same code path handles a CSV or webhook.
 2. **Happy path.** Open `/`, pick `demo-undecided`, ask about range and EMI, then book a

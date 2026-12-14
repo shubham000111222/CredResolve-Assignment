@@ -1,4 +1,4 @@
-.PHONY: help install up down logs seed index test lint fmt cov eval eval-smoke e2e benchmark report economics demo demo-data migrate clean
+.PHONY: help install up down logs seed index test lint fmt cov eval eval-smoke e2e benchmark report economics demo demo-data demo-talk migrate clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -60,6 +60,9 @@ economics: ## Unit economics from real llm_calls -> docs/results/unit_economics.
 
 demo: ## Create the 7 demo scenarios and print links
 	$(PY) -m scripts.demo_scenarios
+
+demo-talk: ## Play demo conversations into the DB so the console has real state
+	$(PY) -m scripts.demo_conversations
 
 demo-data: ## Replay a week of synthetic conversations (dashboard/report data)
 	$(PY) -m scripts.simulate_history --leads 45 --days 6
