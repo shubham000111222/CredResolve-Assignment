@@ -21,10 +21,10 @@ import logging
 import re
 from dataclasses import dataclass, field
 
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.db.models import Escalation, HallucinationFlag, Lead
+from app.db.models import HallucinationFlag, Lead
+from app.escalations import ensure_escalation
 from app.formatting import inr
 from app.policy_store import get_policy
 
@@ -81,25 +81,8 @@ class Guarded:
     escalated: bool = False
 
 
-def _open_escalation(db: Session, lead_id: int, reason: str) -> Escalation | None:
-    return db.execute(
-        select(Escalation).where(
-            Escalation.lead_id == lead_id,
-            Escalation.reason == reason,
-            Escalation.status == "open",
-        )
-    ).scalar_one_or_none()
-
-
 def _escalate(db: Session, lead: Lead, reason: str, summary: str, severity: str = "medium") -> None:
-    if _open_escalation(db, lead.id, reason) is not None:
-        return
-    db.add(
-        Escalation(
-            lead_id=lead.id, reason=reason, severity=severity, status="open", summary=summary
-        )
-    )
-    db.commit()
+    ensure_escalation(db, lead.id, reason, summary, severity=severity, actor="guardrail")
 
 
 def _flag(

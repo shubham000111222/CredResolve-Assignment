@@ -31,7 +31,8 @@ from app.agent.tool_context import ToolContext
 from app.audit import write as audit
 from app.channels import outbox
 from app.channels.router import reply_channel
-from app.db.models import Conversation, Escalation, HallucinationFlag, Lead, Message
+from app.db.models import Conversation, HallucinationFlag, Lead, Message
+from app.escalations import ensure_escalation
 from app.observability import log_event, new_trace_id
 from app.policy_store import get_policy
 
@@ -471,15 +472,7 @@ class SalesAgent:
     def _escalate_quietly(
         self, db: Session, lead: Lead, trace: str, reason: str, summary: str
     ) -> None:
-        db.add(
-            Escalation(
-                lead_id=lead.id,
-                reason=reason,
-                severity="high",
-                status="open",
-                summary=summary,
-            )
-        )
+        ensure_escalation(db, lead.id, reason, summary, severity="high", actor="system")
         audit(
             db,
             actor="system",

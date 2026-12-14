@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     admin_token: str = "demo-admin-token"
     log_level: str = "INFO"
 
-    database_url: str = "sqlite:///./data/runtime/app.db"
+    database_url: str = "sqlite:///./data/runtime/dev.db"
 
     openai_api_key: str = ""
     gemini_api_key: str = ""

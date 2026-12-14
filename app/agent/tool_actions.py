@@ -41,7 +41,8 @@ from app.audit import write as audit
 from app.catalog import get_product
 from app.channels import outbox
 from app.clock import IST
-from app.db.models import Booking, DiscountRequest, Escalation, FollowUp, Payment
+from app.db.models import Booking, DiscountRequest, FollowUp, Payment
+from app.escalations import ensure_escalation
 from app.formatting import inr
 from app.policy_store import get_policy
 from app.settings import business
@@ -372,23 +373,20 @@ def request_discount(ctx: ToolContext, args: DiscountArgs) -> dict[str, Any]:
 
     escalation_id = None
     if decision.decision in {"escalated", "denied"}:
-        escalation = Escalation(
-            lead_id=ctx.lead.id,
-            reason="discount_above_authority",
+        escalation, _ = ensure_escalation(
+            ctx.db,
+            ctx.lead.id,
+            "discount_above_authority",
+            (
+                f"Discount request {args.percent:g}% on {args.product_id or 'unspecified product'}. "
+                f"{args.justification}"
+            ),
             severity=(
                 "medium"
                 if args.percent <= float(policy["discount"]["hard_ceiling_pct"])
                 else "high"
             ),
-            status="open",
-            summary=(
-                f"Discount request {args.percent:g}% on {args.product_id or 'unspecified product'}. "
-                f"{args.justification}"
-            ),
         )
-        ctx.db.add(escalation)
-        ctx.db.commit()
-        ctx.db.refresh(escalation)
         escalation_id = escalation.id
 
     row = DiscountRequest(
@@ -499,21 +497,19 @@ def schedule_followup(ctx: ToolContext, args: ScheduleFollowUpArgs) -> dict[str,
 def escalate_to_human(ctx: ToolContext, args: EscalateArgs) -> dict[str, Any]:
     severities = business()["escalation"]["severities"]
     severity = args.severity if args.severity in severities else "medium"
-    escalation = Escalation(
-        lead_id=ctx.lead.id,
+    escalation, _ = ensure_escalation(
+        ctx.db,
+        ctx.lead.id,
         reason=(
             args.reason
             if args.reason in business()["escalation"]["reasons"]
             else "explicit_request"
         ),
+        summary=args.summary,
         severity=severity,
-        status="open",
-        summary=args.summary[:500],
     )
-    ctx.db.add(escalation)
     ctx.lead.stage = "escalated"
     ctx.db.commit()
-    ctx.db.refresh(escalation)
     audit(
         ctx.db,
         actor="agent",

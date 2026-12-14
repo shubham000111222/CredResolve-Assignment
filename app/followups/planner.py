@@ -21,7 +21,8 @@ from app import clock
 from app.agent import memory
 from app.agent.llm import LLMClient, LLMUnavailable, StructuredOutputError
 from app.analysis.heuristics import detect_objections
-from app.db.models import Escalation, FollowUp, Lead, Message
+from app.db.models import FollowUp, Lead, Message
+from app.escalations import ensure_escalation
 from app.followups import policy_engine
 from app.observability import new_trace_id
 from app.policy_store import get_policy
@@ -333,16 +334,13 @@ def plan_for_lead(
     )
 
     if decision.action == "escalate":
-        db.add(
-            Escalation(
-                lead_id=lead.id,
-                reason=(
-                    "high_value_stalled" if lead.score and lead.score >= 0.6 else "explicit_request"
-                ),
-                severity="high" if pc.negative_sentiment else "medium",
-                status="open",
-                summary=plan.reason,
-            )
+        ensure_escalation(
+            db,
+            lead.id,
+            ("high_value_stalled" if lead.score and lead.score >= 0.6 else "explicit_request"),
+            plan.reason,
+            severity="high" if pc.negative_sentiment else "medium",
+            actor="planner",
         )
         lead.stage = "escalated"
         db.commit()
