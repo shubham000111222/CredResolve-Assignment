@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     smtp_user: str = ""
     smtp_password: str = ""
     email_from: str = "aria@example.com"
+    report_email_to: str = "demo-reports@example.com"
 
     enable_scheduler: bool = False
     enable_whatsapp: bool = False

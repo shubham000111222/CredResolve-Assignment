@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Daily sales &amp; AI operations report — 2026-12-14</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Inter, sans-serif; background: #f5f7f4; color: #12231c; margin: 0; padding: 28px; }
+  .sheet { max-width: 860px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 34px 38px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: #5b6f66; font-size: 13px; margin-bottom: 22px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .07em; color: #0f6b53; margin: 28px 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e6ebe4; }
+  th { color: #5b6f66; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 8px; }
+  .kpi { background: #f1f7f3; border: 1px solid #dbe9e1; border-radius: 10px; padding: 12px; }
+  .kpi .label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: #5b6f66; }
+  .kpi .value { font-size: 20px; font-weight: 650; margin-top: 3px; }
+  .kpi .hint { font-size: 11px; color: #7a8d84; }
+  ul { margin: 6px 0 0 18px; padding: 0; font-size: 13.5px; }
+  li { margin-bottom: 5px; }
+  .note { background: #fff6e8; border: 1px solid #f3dfbd; color: #7a4d00; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; }
+  .ok { background: #eaf6ef; border-color: #cfe8da; color: #0c5a45; }
+  .muted { color: #7a8d84; font-size: 11.5px; }
+  .action { border-left: 3px solid #0f6b53; padding: 4px 0 4px 10px; margin-bottom: 10px; font-size: 13.5px; }
+  .action .impact { color: #5b6f66; font-size: 12px; }
+  footer { margin-top: 28px; border-top: 1px solid #e6ebe4; padding-top: 12px; font-size: 11px; color: #7a8d84; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Daily sales &amp; AI operations report</h1>
+  <div class="sub">Ather Energy · 2026-12-14 · generated 2026-12-14 16:56 · Moderate sample (197 leads). Percentages are indicative.</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="label">Leads</div><div class="value">197</div><div class="hint">197 today</div></div>
+    <div class="kpi"><div class="label">Test rides</div><div class="value">29</div><div class="hint">14.72% of leads</div></div>
+    <div class="kpi"><div class="label">Bookings paid</div><div class="value">12</div><div class="hint">41.38% of rides</div></div>
+    <div class="kpi"><div class="label">First response (p50)</div><div class="value">0.04s</div><div class="hint">p95 0.08s · n=150</div></div>
+  </div>
+
+  <p class="note">AI narrative unavailable (model returned no usable narrative) — numbers and deterministic summary only.</p>
+
+  <h2>Key patterns</h2>
+  <ul><li>197 leads ingested; 29 test rides booked (14.72% lead-to-test-ride).</li><li>Median first response 0.04 seconds across 150 replies.</li><li>Top objection: range (14 conversations).</li></ul>
+
+  <h2>Problems</h2>
+  <ul><li>49 follow-ups sent and 39 replies, a 79.59% reply rate.</li><li>Loss reasons are not being recorded — the biggest analytical gap right now.</li><li>0 guardrail flags and 1 tool errors need review.</li></ul>
+
+  <h2>Recommended actions</h2>
+  <div class="action"><strong>Build an objection play for 'range' in the KB.</strong><div class="impact">metric: 14 conversations · expected impact: Fewer repeat objections, faster qualification.</div></div>
+  <div class="action"><strong>Tighten the follow-up cadence for leads that replied but did not book.</strong><div class="impact">metric: 79.59% follow-up reply rate · expected impact: More test rides from the same lead volume.</div></div>
+  <div class="action"><strong>Review every guardrail flag and add the failing case to the eval set.</strong><div class="impact">metric: 0 flags · expected impact: Lower hallucination rate next run.</div></div>
+
+  <h2>Funnel</h2>
+  <table>
+    <tr><th>Stage</th><th class="num">Count</th><th class="num">% of leads</th></tr>
+    <tr><td>Ingested</td><td class="num">197</td><td class="num">%</td></tr>
+    <tr><td>Contacted</td><td class="num">46</td><td class="num">%</td></tr>
+    <tr><td>Engaged</td><td class="num">45</td><td class="num">%</td></tr>
+    <tr><td>Qualified</td><td class="num">29</td><td class="num">%</td></tr>
+    <tr><td>Test ride booked</td><td class="num">29</td><td class="num">%</td></tr>
+    <tr><td>Booking paid</td><td class="num">12</td><td class="num">%</td></tr>
+  </table>
+
+  <h2>Objections</h2>
+  <table>
+    <tr><th>Category</th><th class="num">Conversations</th><th class="num">Unhandled</th></tr>
+    <tr><td>range</td><td class="num">14</td><td class="num">0</td></tr>
+    <tr><td>charging</td><td class="num">8</td><td class="num">0</td></tr>
+    <tr><td>price</td><td class="num">8</td><td class="num">0</td></tr>
+    <tr><td>competitor</td><td class="num">7</td><td class="num">0</td></tr>
+  </table>
+
+  <h2>Lost sales &amp; reasons</h2>
+  <table>
+    <tr><th>Reason</th><th class="num">Leads</th></tr>
+    <tr><td colspan="2" class="muted">No losses recorded.</td></tr>
+  </table>
+
+  <h2>Demand by product</h2>
+  <table>
+    <tr><th>Product</th><th class="num">Interest recorded</th><th class="num">Test rides</th></tr>
+    <tr><td>rizta-s</td><td class="num">23</td><td class="num">0</td></tr>
+    <tr><td>ather-450x</td><td class="num">9</td><td class="num">0</td></tr>
+    <tr><td>ather-450-apex</td><td class="num">8</td><td class="num">0</td></tr>
+    <tr><td>ather-450s</td><td class="num">7</td><td class="num">0</td></tr>
+  </table>
+
+  <h2>Source performance</h2>
+  <table>
+    <tr><th>Source</th><th class="num">Leads</th></tr>
+    <tr><td>seed_csv</td><td class="num">190</td></tr>
+    <tr><td>event</td><td class="num">1</td></tr>
+    <tr><td>google_ads</td><td class="num">1</td></tr>
+    <tr><td>instagram</td><td class="num">1</td></tr>
+    <tr><td>marketplace</td><td class="num">1</td></tr>
+    <tr><td>referral</td><td class="num">1</td></tr>
+    <tr><td>walk_in</td><td class="num">1</td></tr>
+    <tr><td>website</td><td class="num">1</td></tr>
+  </table>
+
+  <h2>Follow-ups &amp; escalations</h2>
+  <table>
+    <tr><th>Follow-ups sent</th><td class="num">49</td>
+        <th>Replied after follow-up</th><td class="num">39 (79.59%)</td></tr>
+    <tr><th>Open escalations</th><td class="num">0</td>
+        <th>Opt-outs</th><td class="num">6</td></tr>
+  </table>
+
+  <h2>AI operations</h2>
+  <table>
+    <tr><th>Model calls</th><td class="num">633</td><th>p50 / p95 latency</th><td class="num">1.0 / 1.0 ms</td></tr>
+    <tr><th>Error rate</th><td class="num">0.0%</td><th>Fallback rate</th><td class="num">0.0%</td></tr>
+    <tr><th>Cost total</th><td class="num">₹0.0</td><th>Cost / conversation</th><td class="num">₹0.0</td></tr>
+    <tr><th>Hallucination flags</th><td class="num">0</td><th>Tool errors</th><td class="num">1</td></tr>
+  </table>
+
+
+  <h2>Experiments to try</h2>
+  <ul><li>Offer two specific slots in the first booking prompt and compare booking rate.</li><li>Test Hinglish-first replies against English-first for the same segment.</li></ul>
+
+  <footer>
+    Generated automatically at 2026-12-14 16:56 by the Aria reporting worker (narrative source: template).
+    All customer data is synthetic. Product prices are an illustrative snapshot, not live pricing.
+    Numbers come from SQL aggregates; narrative numbers are verified against them.
+  </footer>
+</div>
+</body>
+</html>

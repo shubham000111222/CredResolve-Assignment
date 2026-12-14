@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Daily sales &amp; AI operations report — {{ report_date }}</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Inter, sans-serif; background: #f5f7f4; color: #12231c; margin: 0; padding: 28px; }
+  .sheet { max-width: 860px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 34px 38px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: #5b6f66; font-size: 13px; margin-bottom: 22px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .07em; color: #0f6b53; margin: 28px 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e6ebe4; }
+  th { color: #5b6f66; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 8px; }
+  .kpi { background: #f1f7f3; border: 1px solid #dbe9e1; border-radius: 10px; padding: 12px; }
+  .kpi .label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: #5b6f66; }
+  .kpi .value { font-size: 20px; font-weight: 650; margin-top: 3px; }
+  .kpi .hint { font-size: 11px; color: #7a8d84; }
+  ul { margin: 6px 0 0 18px; padding: 0; font-size: 13.5px; }
+  li { margin-bottom: 5px; }
+  .note { background: #fff6e8; border: 1px solid #f3dfbd; color: #7a4d00; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; }
+  .ok { background: #eaf6ef; border-color: #cfe8da; color: #0c5a45; }
+  .muted { color: #7a8d84; font-size: 11.5px; }
+  .action { border-left: 3px solid #0f6b53; padding: 4px 0 4px 10px; margin-bottom: 10px; font-size: 13.5px; }
+  .action .impact { color: #5b6f66; font-size: 12px; }
+  footer { margin-top: 28px; border-top: 1px solid #e6ebe4; padding-top: 12px; font-size: 11px; color: #7a8d84; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Daily sales &amp; AI operations report</h1>
+  <div class="sub">{{ brand }} · {{ report_date }} · generated {{ generated_at }} · {{ data_confidence }}</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="label">Leads</div><div class="value">{{ a.funnel.ingested }}</div><div class="hint">{{ a.volume.leads_today }} today</div></div>
+    <div class="kpi"><div class="label">Test rides</div><div class="value">{{ a.funnel.test_ride_booked }}</div><div class="hint">{{ a.conversion_rates_pct.lead_to_test_ride }}% of leads</div></div>
+    <div class="kpi"><div class="label">Bookings paid</div><div class="value">{{ a.funnel.booking_paid }}</div><div class="hint">{{ a.conversion_rates_pct.test_ride_to_paid }}% of rides</div></div>
+    <div class="kpi"><div class="label">First response (p50)</div><div class="value">{{ a.response_time.p50_seconds }}s</div><div class="hint">p95 {{ a.response_time.p95_seconds }}s · n={{ a.response_time.samples }}</div></div>
+  </div>
+
+  {% if narrative.narrative_note %}
+  <p class="note">{{ narrative.narrative_note }}</p>
+  {% endif %}
+
+  <h2>Key patterns</h2>
+  <ul>{% for item in narrative.key_patterns %}<li>{{ item }}</li>{% endfor %}</ul>
+
+  <h2>Problems</h2>
+  <ul>{% for item in narrative.problems %}<li>{{ item }}</li>{% endfor %}</ul>
+
+  <h2>Recommended actions</h2>
+  {% for action in narrative.recommended_actions %}
+  <div class="action"><strong>{{ action.action }}</strong><div class="impact">metric: {{ action.metric }} · expected impact: {{ action.expected_impact }}</div></div>
+  {% endfor %}
+
+  <h2>Funnel</h2>
+  <table>
+    <tr><th>Stage</th><th class="num">Count</th><th class="num">% of leads</th></tr>
+    {% for stage, count in funnel_rows %}
+    <tr><td>{{ stage }}</td><td class="num">{{ count }}</td><td class="num">{{ stage_pcts[stage] }}%</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Objections</h2>
+  <table>
+    <tr><th>Category</th><th class="num">Conversations</th><th class="num">Unhandled</th></tr>
+    {% for row in a.objections %}
+    <tr><td>{{ row.category }}</td><td class="num">{{ row.count }}</td><td class="num">{{ row.unhandled }}</td></tr>
+    {% else %}
+    <tr><td colspan="3" class="muted">No objections recorded in this period.</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Lost sales &amp; reasons</h2>
+  <table>
+    <tr><th>Reason</th><th class="num">Leads</th></tr>
+    {% for row in a.loss_reasons %}
+    <tr><td>{{ row.reason }}</td><td class="num">{{ row.count }}</td></tr>
+    {% else %}
+    <tr><td colspan="2" class="muted">No losses recorded.</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Demand by product</h2>
+  <table>
+    <tr><th>Product</th><th class="num">Interest recorded</th><th class="num">Test rides</th></tr>
+    {% for row in a.product_demand %}
+    <tr><td>{{ row.product_id }}</td><td class="num">{{ row.interest_facts }}</td><td class="num">{{ row.bookings | default(0) }}</td></tr>
+    {% else %}
+    <tr><td colspan="3" class="muted">No product interest recorded yet.</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Source performance</h2>
+  <table>
+    <tr><th>Source</th><th class="num">Leads</th></tr>
+    {% for row in a.by_source %}
+    <tr><td>{{ row.key }}</td><td class="num">{{ row.count }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Follow-ups &amp; escalations</h2>
+  <table>
+    <tr><th>Follow-ups sent</th><td class="num">{{ a.followups.sent }}</td>
+        <th>Replied after follow-up</th><td class="num">{{ a.followups.replied_after_followup }} ({{ a.followups.reply_rate_pct }}%)</td></tr>
+    <tr><th>Open escalations</th><td class="num">{{ a.escalations.open }}</td>
+        <th>Opt-outs</th><td class="num">{{ a.opt_outs }}</td></tr>
+  </table>
+
+  <h2>AI operations</h2>
+  <table>
+    <tr><th>Model calls</th><td class="num">{{ a.ai_ops.llm_calls }}</td><th>p50 / p95 latency</th><td class="num">{{ a.ai_ops.latency_p50_ms }} / {{ a.ai_ops.latency_p95_ms }} ms</td></tr>
+    <tr><th>Error rate</th><td class="num">{{ a.ai_ops.error_rate_pct }}%</td><th>Fallback rate</th><td class="num">{{ a.ai_ops.fallback_rate_pct }}%</td></tr>
+    <tr><th>Cost total</th><td class="num">₹{{ a.ai_ops.cost_inr_total }}</td><th>Cost / conversation</th><td class="num">₹{{ a.ai_ops.cost_per_conversation_inr }}</td></tr>
+    <tr><th>Hallucination flags</th><td class="num">{{ a.ai_ops.hallucination_flags }}</td><th>Tool errors</th><td class="num">{{ a.ai_ops.tool_errors }}</td></tr>
+  </table>
+
+  {% if narrative.leads_needing_attention %}
+  <h2>Leads needing human attention</h2>
+  <ul>{% for item in narrative.leads_needing_attention %}<li>{{ item }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <h2>Experiments to try</h2>
+  <ul>{% for item in narrative.experiments %}<li>{{ item }}</li>{% endfor %}</ul>
+
+  <footer>
+    Generated automatically at {{ generated_at }} by the Aria reporting worker (narrative source: {{ narrative.source }}).
+    All customer data is synthetic. Product prices are an illustrative snapshot, not live pricing.
+    Numbers come from SQL aggregates; narrative numbers are verified against them.
+  </footer>
+</div>
+</body>
+</html>
