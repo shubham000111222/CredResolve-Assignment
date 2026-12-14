@@ -1,0 +1,201 @@
+external_id,name,phone,email,city,source,campaign,language,preferred_channel,consent_whatsapp,consent_email,consent_call,consent_source,do_not_contact,notes
+lead-0001,Arjun Menon,+919855923358,arjun.menon1@example.com,Bengaluru,walk_in,rizta-launch,en,whatsapp,false,false,false,,false,dosti me discount chahiye
+lead-0002,Shruti Mehta,+919818189758,shruti.mehta2@example.com,Bengaluru,instagram,monsoon-2026,en,whatsapp,true,true,false,web_form_v2,false,wants to compare with Ola
+lead-0003,Sneha Nair,+919835095752,sneha.nair3@example.com,bengaluru,website,rizta-launch,en,email,false,false,false,,false,wants to compare with Ola
+lead-0004,Divya Shetty,+919892167665,divya.shetty4@example.com,Hyderabad,referral,monsoon-2026,en,call,true,true,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0005,Manish Gupta,+919833260577,manish.gupta5@example.com,bengaluru,marketplace,monsoon-2026,en,call,true,true,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0006,Manish Iyer,+919895510671,manish.iyer6@example.com,bengaluru,event,rizta-launch,en,call,true,true,false,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0007,Sanjay Rao,+919889237364,sanjay.rao7@example.com,Ahmedabad,walk_in,festive,en,email,true,true,false,web_form_v2,false,dosti me discount chahiye
+lead-0008,Ananya Naidu,+919844194252,ananya.naidu8@example.com,Bangalore,marketplace,rizta-launch,en,,true,false,true,web_form_v2,false,asked about range for office commute
+lead-0009,Vikram Menon,+919861703851,vikram.menon9@example.com,Hyderabad,referral,,en,,true,true,true,,false,dosti me discount chahiye
+lead-0010,Ajay Naidu,+919850760262,ajay.naidu10@example.com,Delhi,marketplace,,en,whatsapp,true,true,false,web_form_v2,false,"family use, school drop"
+lead-0011,Suresh Gupta,+919842715105,suresh.gupta11@example.com,bengaluru,website,rizta-launch,en,email,true,true,true,web_form_v2,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0012,Nikhil Desai,+919835400952,nikhil.desai12@example.com,Pune,google_ads,,en,,true,true,true,web_form_v2,false,dosti me discount chahiye
+lead-0013,Farhan Shetty,+919881863785,farhan.shetty13@example.com,Bangalore,webhook,monsoon-2026,en,,false,false,false,,false,wants to compare with Ola
+lead-0014,Ishita Nair,+919811886316,ishita.nair14@example.com,Chennai,google_ads,festive,en,call,true,true,true,web_form_v2,false,wants to compare with Ola
+lead-0015,Ishita Pillai,+919870323288,ishita.pillai15@example.com,Kochi,marketplace,monsoon-2026,en,email,true,true,true,web_form_v2,false,needs delivery before Diwali
+lead-0016,Sneha Mehta,+919839596113,sneha.mehta16@example.com,Pune,google_ads,festive,en,,true,false,true,web_form_v2,false,asked about range for office commute
+lead-0017,விக்ரம்,+919821974789,sanjay.reddy17@example.com,Chennai,google_ads,festive,tamil,email,true,true,true,web_form_v2,false,asked about range for office commute
+lead-0018,Sneha Shetty,+919844536331,sneha.shetty18@example.com,Chennai,marketplace,festive,en,,false,false,false,,false,"kilometres kam hai, city ride only"
+lead-0019,Nikhil Khan,+919811153897,nikhil.khan19@example.com,Mumbai,walk_in,festive,en,call,false,false,false,,false,"family use, school drop"
+lead-0020,Ajay Joshi,+919811153897,ajay.joshi20@example.com,Mumbai,instagram,festive,en,,true,true,true,web_form_v2,false,duplicate submission
+lead-0021,Manish Desai,+919823996201,manish.desai21@example.com,Chennai,walk_in,,en,whatsapp,true,true,false,web_form_v2,false,dosti me discount chahiye
+lead-0022,Harish Naidu,+919818800972,harish.naidu22@example.com,Delhi,referral,festive,en,call,true,true,false,web_form_v2,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0023,Deepa Desai,+919853146457,deepa.desai23@example.com,Chennai,website,,en,,true,true,true,web_form_v2,false,dosti me discount chahiye
+lead-0024,Ravi Patel,+919872010038,ravi.patel24@example.com,Bengaluru,google_ads,monsoon-2026,en,whatsapp,true,true,false,web_form_v2,false,asked about range for office commute
+lead-0025,Gaurav Rao,0000000000,gaurav.rao25@example.com,Mumbai,website,rizta-launch,en,call,true,false,true,web_form_v2,false,dosti me discount chahiye
+lead-0026,Deepa Nair,+919827295192,deepa.nair26@example.com,Delhi,webhook,monsoon-2026,en,whatsapp,true,false,true,web_form_v2,false,"family use, school drop"
+lead-0027,Ravi Khan,+919872405911,ravi.khan27@example.com,Ahmedabad,webhook,rizta-launch,en,email,true,true,false,,false,needs delivery before Diwali
+lead-0028,Sneha Shetty,+919881577502,sneha.shetty28@example.com,Delhi,webhook,festive,en,,true,false,true,web_form_v2,false,asked about range for office commute
+lead-0029,Meera Iyer,+919832094482,meera.iyer29@example.com,bengaluru,website,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,"test rode last month, still deciding"
+lead-0030,Neha Reddy,+919814184365,test@,Ahmedabad,walk_in,festive,en,call,true,false,true,web_form_v2,false,dosti me discount chahiye
+lead-0031,Neha Gupta,+919847047006,neha.gupta31@example.com,Mumbai,webhook,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0032,Naveen Reddy,+919815703124,naveen.reddy32@example.com,Kochi,instagram,festive,en,,true,true,true,web_form_v2,false,"family use, school drop"
+lead-0033,Manish Pillai,+919859070603,manish.pillai33@example.com,bengaluru,walk_in,monsoon-2026,en,call,true,true,false,web_form_v2,true,"ghar pe charging nahi hai, society se poochna hai"
+lead-0034,స్నేహ,+919810748168,sanjay.gupta34@example.com,Hyderabad,google_ads,,telugu,call,true,false,false,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0035,Karthik Naidu,+919821972040,karthik.naidu35@example.com,Chennai,webhook,monsoon-2026,en,,true,true,false,web_form_v2,false,dosti me discount chahiye
+lead-0036,Divya Patel,+919882510029,divya.patel36@example.com,Pune,website,,en,whatsapp,true,true,true,,false,needs delivery before Diwali
+lead-0037,Karthik Shetty,+919886220355,karthik.shetty37@example.com,Hyderabad,webhook,monsoon-2026,en,whatsapp,true,false,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0038,Meera Shetty,+919889601109,meera.shetty38@example.com,Kochi,website,festive,en,email,true,true,true,web_form_v2,false,needs delivery before Diwali
+lead-0039,Meera Singh,+919895158287,meera.singh39@example.com,Pune,referral,rizta-launch,en,whatsapp,true,true,false,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0040,junk row,,,asdf,webhook,festive,en,email,true,false,false,web_form_v2,false,duplicate submission
+lead-0041,Ishita Rao,+919871101423,ishita.rao41@example.com,Kochi,event,festive,en,email,true,true,false,web_form_v2,false,wants to compare with Ola
+lead-0042,Aditya Pillai,+919819689817,aditya.pillai42@example.com,Bengaluru,google_ads,festive,en,whatsapp,true,true,false,web_form_v2,false,"family use, school drop"
+lead-0043,Shruti Nair,+919812650534,shruti.nair43@example.com,Kochi,webhook,monsoon-2026,en,,true,false,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0044,Kavya Iyer,+919840216999,kavya.iyer44@example.com,Bangalore,event,rizta-launch,en,call,true,true,true,web_form_v2,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0045,Shruti Reddy,+919887075999,shruti.reddy45@example.com,Hyderabad,walk_in,,en,,true,true,false,,false,"budget conscious, asked for EMI"
+lead-0046,Aditya Gupta,+919870520710,aditya.gupta46@example.com,Bengaluru,referral,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0047,Shruti Gupta,+919832764826,shruti.gupta47@example.com,Ahmedabad,website,,en,call,true,true,false,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0048,Ajay Pillai,+919872893320,ajay.pillai48@example.com,bengaluru,referral,,en,call,true,true,false,web_form_v2,false,needs delivery before Diwali
+lead-0049,Karthik Verma,+919844039281,karthik.verma49@example.com,bengaluru,webhook,,en,email,true,true,false,web_form_v2,false,asked about range for office commute
+lead-0050,Farhan Bose,0000000000,farhan.bose50@example.com,Delhi,instagram,monsoon-2026,en,whatsapp,true,true,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0051,দীপা,+919855850686,tanvi.shetty51@example.com,bengaluru,google_ads,festive,bengali,call,true,true,false,web_form_v2,false,asked about range for office commute
+lead-0052,Manish Bose,+919889445526,manish.bose52@example.com,Chennai,walk_in,rizta-launch,en,email,true,true,true,web_form_v2,false,needs delivery before Diwali
+lead-0053,Arjun Bose,+919850661898,arjun.bose53@example.com,Kochi,google_ads,festive,en,whatsapp,true,false,false,web_form_v2,false,"test rode last month, still deciding"
+lead-0054,Shruti Kulkarni,+919856281673,shruti.kulkarni54@example.com,Kochi,referral,monsoon-2026,en,email,true,true,true,,false,dosti me discount chahiye
+lead-0055,Ajay Bose,+919863948901,ajay.bose55@example.com,Hyderabad,webhook,festive,en,call,true,true,true,web_form_v2,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0056,Harish Pillai,+919882205109,harish.pillai56@example.com,Bengaluru,google_ads,,en,whatsapp,true,true,true,web_form_v2,false,dosti me discount chahiye
+lead-0057,Rahul Rao,+919843522295,rahul.rao57@example.com,Ahmedabad,referral,,en,email,true,true,false,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0058,Ravi Sharma,+919853921424,ravi.sharma58@example.com,Bengaluru,referral,monsoon-2026,en,email,true,true,true,web_form_v2,false,wants to compare with Ola
+lead-0059,Suresh Nair,+919873346439,suresh.nair59@example.com,Delhi,instagram,rizta-launch,en,call,true,true,true,web_form_v2,false,needs delivery before Diwali
+lead-0060,Lakshmi Patel,+919873346439,not-an-email,Chennai,marketplace,monsoon-2026,en,whatsapp,true,true,true,web_form_v2,false,duplicate submission
+lead-0061,Lakshmi Rao,+919827057405,lakshmi.rao61@example.com,Kochi,referral,monsoon-2026,en,call,true,false,true,web_form_v2,false,needs delivery before Diwali
+lead-0062,Neha Gupta,+919861313249,neha.gupta62@example.com,Hyderabad,walk_in,rizta-launch,en,call,true,true,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0063,Harish Bose,+919824090055,harish.bose63@example.com,Mumbai,event,festive,en,call,true,true,true,,false,wants to compare with Ola
+lead-0064,Lakshmi Khan,+919890505659,lakshmi.khan64@example.com,Mumbai,event,rizta-launch,en,,true,true,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0065,Suresh Verma,+919881779219,suresh.verma65@example.com,Mumbai,webhook,rizta-launch,en,call,true,true,true,web_form_v2,false,wants to compare with Ola
+lead-0066,Meera Pillai,+919895694217,meera.pillai66@example.com,Chennai,marketplace,festive,en,call,true,false,true,web_form_v2,true,"ghar pe charging nahi hai, society se poochna hai"
+lead-0067,Harish Kulkarni,+919860671734,harish.kulkarni67@example.com,Ahmedabad,marketplace,rizta-launch,en,whatsapp,true,false,false,web_form_v2,false,dosti me discount chahiye
+lead-0068,ਪ੍ਰਿਯਾ,+919897626629,ishita.mehta68@example.com,Mumbai,google_ads,monsoon-2026,punjabi,call,true,true,true,web_form_v2,false,needs delivery before Diwali
+lead-0069,Ritu Verma,+919818995916,ritu.verma69@example.com,Mumbai,google_ads,monsoon-2026,en,whatsapp,true,true,true,web_form_v2,false,needs delivery before Diwali
+lead-0070,Pooja Pillai,+919870991590,pooja.pillai70@example.com,Bengaluru,website,rizta-launch,en,whatsapp,true,false,true,web_form_v2,false,wants to compare with Ola
+lead-0071,Suresh Mehta,+919869210525,suresh.mehta71@example.com,Chennai,referral,festive,en,,true,true,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0072,Priya Shetty,+919872724219,priya.shetty72@example.com,Kochi,website,,en,email,true,true,true,,false,needs delivery before Diwali
+lead-0073,Naveen Gupta,+919815587797,naveen.gupta73@example.com,Chennai,website,rizta-launch,en,,true,true,true,web_form_v2,false,"family use, school drop"
+lead-0074,Gaurav Mehta,+919868947708,gaurav.mehta74@example.com,Pune,walk_in,rizta-launch,en,,true,false,false,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0075,Aditya Joshi,12345,aditya.joshi75@example.com,Hyderabad,event,festive,en,,true,true,false,web_form_v2,false,dosti me discount chahiye
+lead-0076,Pooja Patel,+919837749459,pooja.patel76@example.com,Mumbai,website,monsoon-2026,en,,true,true,true,web_form_v2,false,"family use, school drop"
+lead-0077,Arjun Verma,+919862793411,arjun.verma77@example.com,Kochi,website,,en,email,true,true,true,web_form_v2,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0078,Neha Patel,+919812667065,neha.patel78@example.com,Mumbai,webhook,festive,en,whatsapp,false,false,false,,false,needs delivery before Diwali
+lead-0079,Arjun Menon,+919873469713,arjun.menon79@example.com,bengaluru,instagram,,en,call,true,true,false,web_form_v2,false,"family use, school drop"
+lead-0080,junk row,,,asdf,marketplace,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,duplicate submission
+lead-0081,Suresh Joshi,+919880449320,suresh.joshi81@example.com,Pune,webhook,monsoon-2026,en,,true,true,true,,false,dosti me discount chahiye
+lead-0082,Priya Verma,+919860954170,priya.verma82@example.com,Mumbai,webhook,rizta-launch,en,call,true,true,true,web_form_v2,false,dosti me discount chahiye
+lead-0083,Divya Das,+919859397388,divya.das83@example.com,Kochi,event,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,"family use, school drop"
+lead-0084,Nikhil Kulkarni,+919894920020,nikhil.kulkarni84@example.com,Pune,instagram,monsoon-2026,en,,false,false,false,,false,"test rode last month, still deciding"
+lead-0085,मीरा,+919898986046,suresh.singh85@example.com,Kochi,instagram,monsoon-2026,hindi,,true,true,true,web_form_v2,false,"family use, school drop"
+lead-0086,Suresh Rao,+919813005187,suresh.rao86@example.com,Ahmedabad,event,rizta-launch,en,call,false,false,false,,false,needs delivery before Diwali
+lead-0087,Sneha Rao,+919857297994,sneha.rao87@example.com,Pune,referral,,en,call,true,false,true,web_form_v2,false,"test rode last month, still deciding"
+lead-0088,Rohan Bose,+919826291067,rohan.bose88@example.com,Delhi,website,,en,call,false,false,false,,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0089,Rahul Rao,+919835205713,rahul.rao89@example.com,bengaluru,walk_in,,en,,true,true,true,web_form_v2,false,asked about range for office commute
+lead-0090,Ravi Rao,+919821775251,not-an-email,Delhi,event,rizta-launch,en,call,true,true,false,,false,"kilometres kam hai, city ride only"
+lead-0091,Sneha Kulkarni,+919893300893,sneha.kulkarni91@example.com,Chennai,event,rizta-launch,en,,false,false,false,,false,wants to compare with Ola
+lead-0092,Sneha Das,+919816490593,sneha.das92@example.com,Delhi,event,festive,en,call,true,true,true,web_form_v2,false,wants to compare with Ola
+lead-0093,Vikram Reddy,+919817448536,vikram.reddy93@example.com,Bangalore,event,,en,whatsapp,false,false,false,,false,"budget conscious, asked for EMI"
+lead-0094,Vikram Naidu,+919898014519,vikram.naidu94@example.com,Hyderabad,webhook,rizta-launch,en,email,true,true,true,web_form_v2,false,"family use, school drop"
+lead-0095,Gaurav Shetty,+919893745925,gaurav.shetty95@example.com,Ahmedabad,webhook,monsoon-2026,en,call,true,true,true,web_form_v2,false,dosti me discount chahiye
+lead-0096,Ritu Shetty,+919896093338,ritu.shetty96@example.com,Delhi,website,festive,en,email,false,false,false,,false,asked about range for office commute
+lead-0097,Farhan Kulkarni,+919832067669,farhan.kulkarni97@example.com,Kochi,website,monsoon-2026,en,whatsapp,true,false,true,web_form_v2,false,asked about range for office commute
+lead-0098,Naveen Kulkarni,+919880041840,naveen.kulkarni98@example.com,Chennai,walk_in,,en,whatsapp,true,false,false,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0099,Tanvi Joshi,+919852050550,tanvi.joshi99@example.com,Kochi,webhook,,en,email,true,true,true,,true,"ghar pe charging nahi hai, society se poochna hai"
+lead-0100,Ravi Mehta,0000000000,ravi.mehta100@example.com,Delhi,walk_in,,en,email,false,false,false,,false,duplicate submission
+lead-0101,Naveen Shetty,+919848695305,naveen.shetty101@example.com,Delhi,referral,,en,,true,true,true,web_form_v2,false,"family use, school drop"
+lead-0102,അർജുൻ,+919840480840,shruti.khan102@example.com,Hyderabad,marketplace,festive,malayalam,,true,true,false,web_form_v2,false,asked about range for office commute
+lead-0103,Rahul Rao,+919865640076,rahul.rao103@example.com,bengaluru,referral,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,wants to compare with Ola
+lead-0104,Deepa Shetty,+919881424390,deepa.shetty104@example.com,Hyderabad,event,rizta-launch,en,,true,true,true,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0105,Nikhil Nair,+919861818226,nikhil.nair105@example.com,bengaluru,event,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,needs delivery before Diwali
+lead-0106,Vikram Nair,+919860355227,vikram.nair106@example.com,Kochi,google_ads,festive,en,email,true,false,true,web_form_v2,false,asked about range for office commute
+lead-0107,Lakshmi Pillai,+919889877366,lakshmi.pillai107@example.com,Hyderabad,webhook,rizta-launch,en,whatsapp,true,true,false,web_form_v2,false,"family use, school drop"
+lead-0108,Nikhil Singh,+919860620121,nikhil.singh108@example.com,Bangalore,referral,festive,en,call,true,true,true,,false,asked about range for office commute
+lead-0109,Divya Naidu,+919810731449,divya.naidu109@example.com,Delhi,marketplace,rizta-launch,en,whatsapp,false,false,false,,false,"family use, school drop"
+lead-0110,Ananya Shetty,+919833268406,ananya.shetty110@example.com,Mumbai,marketplace,,en,whatsapp,false,false,false,,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0111,Manish Gupta,+919859497141,manish.gupta111@example.com,Bengaluru,website,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,asked about range for office commute
+lead-0112,Shruti Kulkarni,+919861756146,shruti.kulkarni112@example.com,Bengaluru,google_ads,,en,call,true,true,false,web_form_v2,false,dosti me discount chahiye
+lead-0113,Ravi Naidu,+919843399884,ravi.naidu113@example.com,Bengaluru,walk_in,,en,whatsapp,true,true,false,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0114,Nikhil Menon,+919822673906,nikhil.menon114@example.com,Bangalore,event,rizta-launch,en,email,true,true,true,web_form_v2,false,wants to compare with Ola
+lead-0115,Lakshmi Khan,+919889083049,lakshmi.khan115@example.com,Hyderabad,instagram,festive,en,call,false,false,false,,false,needs delivery before Diwali
+lead-0116,Karthik Patel,+919873092214,karthik.patel116@example.com,Ahmedabad,google_ads,,en,,false,false,false,,false,needs delivery before Diwali
+lead-0117,Suresh Verma,+919848183646,suresh.verma117@example.com,Hyderabad,referral,rizta-launch,en,whatsapp,true,true,false,,false,needs delivery before Diwali
+lead-0118,Divya Mehta,+919865287416,divya.mehta118@example.com,Chennai,marketplace,festive,en,email,true,false,true,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0119,કવિતા,+919850217052,neha.shetty119@example.com,Bangalore,marketplace,,gujarati,call,true,true,false,web_form_v2,false,dosti me discount chahiye
+lead-0120,junk row,,,asdf,event,festive,en,whatsapp,true,true,false,web_form_v2,false,duplicate submission
+lead-0121,Nikhil Desai,+919852358590,nikhil.desai121@example.com,Hyderabad,instagram,monsoon-2026,en,,true,true,true,web_form_v2,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0122,Gaurav Naidu,+919837479229,gaurav.naidu122@example.com,Hyderabad,marketplace,festive,en,email,false,false,false,,false,wants to compare with Ola
+lead-0123,Neha Naidu,+919815502804,neha.naidu123@example.com,Delhi,walk_in,,en,whatsapp,true,true,true,web_form_v2,false,dosti me discount chahiye
+lead-0124,Ajay Menon,+919812586667,ajay.menon124@example.com,Mumbai,instagram,festive,en,email,true,true,true,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0125,Rahul Desai,9999999999,rahul.desai125@example.com,Mumbai,webhook,festive,en,email,true,true,true,web_form_v2,false,dosti me discount chahiye
+lead-0126,Nikhil Desai,+919889712698,nikhil.desai126@example.com,Ahmedabad,referral,festive,en,email,true,true,true,,false,dosti me discount chahiye
+lead-0127,Naveen Bose,+919827242142,naveen.bose127@example.com,Chennai,walk_in,festive,en,call,true,true,true,web_form_v2,false,wants to compare with Ola
+lead-0128,Sanjay Naidu,+919875705112,sanjay.naidu128@example.com,Bangalore,website,monsoon-2026,en,whatsapp,true,true,false,web_form_v2,false,needs delivery before Diwali
+lead-0129,Harish Gupta,+919887907550,harish.gupta129@example.com,Kochi,instagram,rizta-launch,en,,true,true,true,web_form_v2,false,dosti me discount chahiye
+lead-0130,Tanvi Khan,+919850229958,tanvi.khan130@example.com,Bengaluru,marketplace,monsoon-2026,en,email,true,false,true,web_form_v2,false,"test rode last month, still deciding"
+lead-0131,Pooja Gupta,+919887747063,pooja.gupta131@example.com,Delhi,google_ads,festive,en,whatsapp,true,true,true,web_form_v2,false,asked about range for office commute
+lead-0132,Arjun Sharma,+919852919305,arjun.sharma132@example.com,Bengaluru,google_ads,rizta-launch,en,email,true,true,true,web_form_v2,true,"ghar pe charging nahi hai, society se poochna hai"
+lead-0133,Rohan Das,+919871776913,rohan.das133@example.com,Hyderabad,referral,festive,en,,true,true,false,web_form_v2,false,needs delivery before Diwali
+lead-0134,Deepa Singh,+919853702619,deepa.singh134@example.com,Ahmedabad,webhook,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0135,Sanjay Verma,+919866509089,sanjay.verma135@example.com,Chennai,instagram,festive,en,,true,false,true,,false,"test rode last month, still deciding"
+lead-0136,अर्जुन,+919881315243,karthik.menon136@example.com,Bengaluru,marketplace,,hindi,whatsapp,true,true,true,web_form_v2,false,dosti me discount chahiye
+lead-0137,Aditya Joshi,+919847672409,aditya.joshi137@example.com,Kochi,event,,en,call,true,true,true,web_form_v2,false,asked about range for office commute
+lead-0138,Rahul Kulkarni,+919818885993,rahul.kulkarni138@example.com,Hyderabad,walk_in,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,"test rode last month, still deciding"
+lead-0139,Rahul Pillai,+919888197399,rahul.pillai139@example.com,Bangalore,referral,festive,en,,true,true,true,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0140,Farhan Bose,+919888197399,farhan.bose140@example.com,Ahmedabad,walk_in,,en,email,true,true,true,web_form_v2,false,duplicate submission
+lead-0141,Sneha Kulkarni,+919895953591,sneha.kulkarni141@example.com,Chennai,marketplace,,en,whatsapp,true,true,true,web_form_v2,false,"test rode last month, still deciding"
+lead-0142,Priya Sharma,+919841938223,priya.sharma142@example.com,Chennai,event,festive,en,email,false,false,false,,false,"test rode last month, still deciding"
+lead-0143,Tanvi Joshi,+919811373665,tanvi.joshi143@example.com,Delhi,marketplace,monsoon-2026,en,,true,true,false,web_form_v2,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0144,Suresh Mehta,+919878647569,suresh.mehta144@example.com,Bangalore,webhook,,en,,true,false,true,,false,asked about range for office commute
+lead-0145,Aditya Shetty,+919877683772,aditya.shetty145@example.com,Bangalore,referral,monsoon-2026,en,call,true,true,false,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0146,Ajay Gupta,+919878219919,ajay.gupta146@example.com,Delhi,event,rizta-launch,en,call,true,true,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0147,Priya Desai,+919898432157,priya.desai147@example.com,Pune,website,festive,en,,true,true,true,web_form_v2,false,asked about range for office commute
+lead-0148,Rohan Joshi,+919832287421,rohan.joshi148@example.com,Mumbai,google_ads,monsoon-2026,en,,true,false,true,web_form_v2,false,needs delivery before Diwali
+lead-0149,Farhan Iyer,+919833433415,farhan.iyer149@example.com,Bengaluru,event,,en,call,true,true,true,web_form_v2,false,"test rode last month, still deciding"
+lead-0150,Kavya Naidu,12345,test@,Ahmedabad,instagram,monsoon-2026,en,email,true,true,true,web_form_v2,false,"family use, school drop"
+lead-0151,Divya Naidu,+919810720907,divya.naidu151@example.com,Chennai,instagram,monsoon-2026,en,,true,true,true,web_form_v2,false,asked about range for office commute
+lead-0152,Suresh Singh,+919856704814,suresh.singh152@example.com,Pune,google_ads,,en,,true,false,true,web_form_v2,false,wants to compare with Ola
+lead-0153,ശ്രുതി,+919814390386,ravi.verma153@example.com,Kochi,marketplace,monsoon-2026,malayalam,email,true,true,false,,false,asked about range for office commute
+lead-0154,Rahul Reddy,+919818116983,rahul.reddy154@example.com,Hyderabad,instagram,rizta-launch,en,email,true,true,true,web_form_v2,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0155,Aditya Joshi,+919874786454,aditya.joshi155@example.com,Chennai,website,rizta-launch,en,call,true,true,false,web_form_v2,false,wants to compare with Ola
+lead-0156,Ananya Pillai,+919828861684,ananya.pillai156@example.com,Kochi,website,rizta-launch,en,email,true,true,false,web_form_v2,false,"family use, school drop"
+lead-0157,Rohan Patel,+919844146010,rohan.patel157@example.com,Bangalore,instagram,,en,whatsapp,true,true,true,web_form_v2,false,needs delivery before Diwali
+lead-0158,Suresh Patel,+919898316542,suresh.patel158@example.com,Hyderabad,google_ads,rizta-launch,en,email,true,true,true,web_form_v2,false,"family use, school drop"
+lead-0159,Gaurav Patel,+919851780106,gaurav.patel159@example.com,Kochi,marketplace,rizta-launch,en,call,true,true,true,web_form_v2,false,needs delivery before Diwali
+lead-0160,junk row,,,asdf,google_ads,,en,email,true,true,true,web_form_v2,false,duplicate submission
+lead-0161,Ravi Singh,+919823120657,ravi.singh161@example.com,Ahmedabad,website,monsoon-2026,en,,true,true,false,web_form_v2,false,"family use, school drop"
+lead-0162,Suresh Das,+919858952673,suresh.das162@example.com,bengaluru,webhook,rizta-launch,en,email,true,true,true,,false,asked about range for office commute
+lead-0163,Suresh Das,+919880023897,suresh.das163@example.com,Pune,event,festive,en,,true,true,true,web_form_v2,false,dosti me discount chahiye
+lead-0164,Priya Mehta,+919859086451,priya.mehta164@example.com,Pune,event,festive,en,call,true,true,false,web_form_v2,false,"family use, school drop"
+lead-0165,Neha Nair,+919878868858,neha.nair165@example.com,Kochi,event,,en,call,true,true,false,web_form_v2,true,"ghar pe charging nahi hai, society se poochna hai"
+lead-0166,Kavya Nair,+919841658651,kavya.nair166@example.com,Kochi,website,monsoon-2026,en,call,true,false,true,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0167,Divya Reddy,+919871924446,divya.reddy167@example.com,Ahmedabad,walk_in,festive,en,call,true,true,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0168,Ajay Bose,+919890622723,ajay.bose168@example.com,Hyderabad,referral,,en,call,true,true,true,web_form_v2,false,"family use, school drop"
+lead-0169,Ravi Verma,+919861822012,ravi.verma169@example.com,Delhi,website,rizta-launch,en,email,true,false,true,web_form_v2,false,wants to compare with Ola
+lead-0170,ಅನನ್ಯ,+919820464838,ajay.reddy170@example.com,Mumbai,website,festive,kannada,email,true,false,true,web_form_v2,false,dosti me discount chahiye
+lead-0171,Arjun Mehta,+919840607845,arjun.mehta171@example.com,Delhi,event,rizta-launch,en,call,true,true,false,,false,dosti me discount chahiye
+lead-0172,Arjun Shetty,+919831406110,arjun.shetty172@example.com,bengaluru,walk_in,festive,en,whatsapp,true,true,true,web_form_v2,false,"test rode last month, still deciding"
+lead-0173,Ritu Bose,+919827615672,ritu.bose173@example.com,Delhi,google_ads,rizta-launch,en,email,false,false,false,,false,"test rode last month, still deciding"
+lead-0174,Aditya Iyer,+919871474839,aditya.iyer174@example.com,Chennai,instagram,rizta-launch,en,,true,true,false,web_form_v2,false,"family use, school drop"
+lead-0175,Arjun Iyer,12345,arjun.iyer175@example.com,Kochi,instagram,,en,call,false,false,false,,false,needs delivery before Diwali
+lead-0176,Naveen Naidu,+919876745769,naveen.naidu176@example.com,Ahmedabad,instagram,rizta-launch,en,email,true,true,true,web_form_v2,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0177,Suresh Shetty,+919832795632,suresh.shetty177@example.com,Bengaluru,website,,en,whatsapp,false,false,false,,false,"family use, school drop"
+lead-0178,Ishita Gupta,+919810418995,ishita.gupta178@example.com,Chennai,instagram,festive,en,call,true,true,true,web_form_v2,false,wants to compare with Ola
+lead-0179,Ravi Desai,+919864737848,ravi.desai179@example.com,Bangalore,webhook,monsoon-2026,en,call,false,false,false,,false,wants to compare with Ola
+lead-0180,Shruti Singh,+919864737848,not-an-email,Bengaluru,event,,en,email,true,true,false,,false,duplicate submission
+lead-0181,Harish Reddy,+919856766379,harish.reddy181@example.com,Kochi,website,monsoon-2026,en,call,true,true,true,web_form_v2,false,asked about range for office commute
+lead-0182,Harish Verma,+919824482046,harish.verma182@example.com,Pune,walk_in,festive,en,call,true,true,true,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0183,Karthik Kulkarni,+919865824106,karthik.kulkarni183@example.com,Mumbai,google_ads,rizta-launch,en,whatsapp,true,false,true,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0184,Vikram Pillai,+919857202658,vikram.pillai184@example.com,Ahmedabad,marketplace,rizta-launch,en,call,false,false,false,,false,"family use, school drop"
+lead-0185,Neha Khan,+919890525010,neha.khan185@example.com,Bangalore,referral,festive,en,whatsapp,true,true,true,web_form_v2,false,dosti me discount chahiye
+lead-0186,Kavya Patel,+919827343148,kavya.patel186@example.com,Delhi,google_ads,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,needs delivery before Diwali
+lead-0187,விக்ரம்,+919866830356,ravi.iyer187@example.com,Ahmedabad,google_ads,monsoon-2026,tamil,call,true,false,false,web_form_v2,false,"ghar pe charging nahi hai, society se poochna hai"
+lead-0188,Naveen Mehta,+919845409503,naveen.mehta188@example.com,Bengaluru,google_ads,monsoon-2026,en,call,true,true,true,web_form_v2,false,wants to compare with Ola
+lead-0189,Meera Bose,+919854037896,meera.bose189@example.com,Mumbai,google_ads,monsoon-2026,en,,false,false,false,,false,dosti me discount chahiye
+lead-0190,Manish Khan,+919899191408,manish.khan190@example.com,bengaluru,marketplace,festive,en,call,true,true,true,web_form_v2,false,needs delivery before Diwali
+lead-0191,Farhan Mehta,+919887981329,farhan.mehta191@example.com,Kochi,instagram,festive,en,whatsapp,true,true,true,web_form_v2,false,"family use, school drop"
+lead-0192,Ananya Khan,+919896604137,ananya.khan192@example.com,Chennai,event,monsoon-2026,en,email,true,true,true,web_form_v2,false,"test rode last month, still deciding"
+lead-0193,Sneha Nair,+919899756184,sneha.nair193@example.com,Mumbai,website,monsoon-2026,en,call,true,false,true,web_form_v2,false,"kilometres kam hai, city ride only"
+lead-0194,Naveen Mehta,+919828020968,naveen.mehta194@example.com,bengaluru,google_ads,rizta-launch,en,whatsapp,true,false,true,web_form_v2,false,asked about range for office commute
+lead-0195,Manish Singh,+919847520760,manish.singh195@example.com,Kochi,event,,en,email,false,false,false,,false,wants to compare with Ola
+lead-0196,Ananya Nair,+919862026897,ananya.nair196@example.com,Mumbai,webhook,rizta-launch,en,whatsapp,true,true,true,web_form_v2,false,"test rode last month, still deciding"
+lead-0197,Arjun Pillai,+919835633407,arjun.pillai197@example.com,Kochi,webhook,,en,whatsapp,true,true,true,web_form_v2,false,"budget conscious, asked for EMI"
+lead-0198,Ritu Das,+919832026439,ritu.das198@example.com,Chennai,walk_in,festive,en,email,true,false,true,,true,"ghar pe charging nahi hai, society se poochna hai"
+lead-0199,Aditya Nair,+919882023972,aditya.nair199@example.com,Bengaluru,referral,rizta-launch,en,,true,true,true,web_form_v2,false,wants to compare with Ola
+lead-0200,junk row,,,asdf,marketplace,rizta-launch,en,email,true,true,true,web_form_v2,false,duplicate submission
