@@ -1,0 +1,127 @@
+{
+  "features_used": [
+    "source_tier",
+    "has_consent_any",
+    "has_whatsapp_consent",
+    "language_non_english",
+    "preferred_channel_known",
+    "turns",
+    "objections_count",
+    "negative_sentiment",
+    "has_budget_fact",
+    "has_daily_km_fact",
+    "response_speed"
+  ],
+  "features_excluded": [
+    "has_test_ride_booking"
+  ],
+  "exclusion_reason": "has_test_ride_booking is a post-conversion funnel flag; including it inflates AUC and makes the score useless for leads that have not booked yet.",
+  "dataset": "data/synthetic_outcomes.csv (synthetic labels)",
+  "label": "booking_paid",
+  "selected_model": "logistic_regression",
+  "models": {
+    "logistic_regression": {
+      "auc": 0.6463,
+      "brier": 0.1173,
+      "mean_predicted": 0.1195,
+      "base_rate": 0.1429,
+      "n_train": 146,
+      "n_test": 49,
+      "calibration": [
+        {
+          "bin": "0.0-0.2",
+          "n": 40,
+          "predicted": 0.073,
+          "actual": 0.1
+        },
+        {
+          "bin": "0.2-0.4",
+          "n": 5,
+          "predicted": 0.246,
+          "actual": 0.4
+        },
+        {
+          "bin": "0.4-0.6",
+          "n": 4,
+          "predicted": 0.425,
+          "actual": 0.25
+        }
+      ]
+    },
+    "gradient_boosting": {
+      "auc": 0.6361,
+      "brier": 0.1187,
+      "mean_predicted": 0.0915,
+      "base_rate": 0.1429,
+      "n_train": 146,
+      "n_test": 49,
+      "calibration": [
+        {
+          "bin": "0.0-0.2",
+          "n": 41,
+          "predicted": 0.045,
+          "actual": 0.122
+        },
+        {
+          "bin": "0.2-0.4",
+          "n": 5,
+          "predicted": 0.24,
+          "actual": 0.0
+        },
+        {
+          "bin": "0.4-0.6",
+          "n": 3,
+          "predicted": 0.472,
+          "actual": 0.667
+        }
+      ]
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "response_speed",
+      "importance": 0.1712
+    },
+    {
+      "feature": "has_consent_any",
+      "importance": 0.147
+    },
+    {
+      "feature": "has_whatsapp_consent",
+      "importance": 0.147
+    },
+    {
+      "feature": "objections_count",
+      "importance": 0.1095
+    },
+    {
+      "feature": "has_budget_fact",
+      "importance": 0.0963
+    },
+    {
+      "feature": "language_non_english",
+      "importance": 0.088
+    },
+    {
+      "feature": "turns",
+      "importance": 0.0843
+    },
+    {
+      "feature": "source_tier",
+      "importance": 0.0588
+    },
+    {
+      "feature": "negative_sentiment",
+      "importance": 0.0496
+    },
+    {
+      "feature": "has_daily_km_fact",
+      "importance": 0.0444
+    },
+    {
+      "feature": "preferred_channel_known",
+      "importance": 0.0039
+    }
+  ],
+  "caveat": "Synthetic labels. Retrain on real conversions before operational use."
+}
