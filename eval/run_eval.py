@@ -177,7 +177,12 @@ def main(argv: list[str] | None = None) -> int:
         "summary": _summary(results),
         "scenarios": results,
     }
-    (RESULTS_DIR / "eval_scenarios.json").write_text(json.dumps(scenario_payload, indent=2))
+    suffix = str(config.get("suffix", ""))
+    scenarios_path = RESULTS_DIR / f"eval_scenarios{suffix}.json"
+    guardrails_path = RESULTS_DIR / f"eval_guardrails{suffix}.json"
+    judge_path = RESULTS_DIR / f"eval_judge{suffix}.json"
+    summary_path = RESULTS_DIR / f"eval_summary{suffix}.md"
+    scenarios_path.write_text(json.dumps(scenario_payload, indent=2))
 
     guardrail_payload = None
     if config.get("guardrails", True) and not args.no_guardrails:
@@ -189,7 +194,7 @@ def main(argv: list[str] | None = None) -> int:
             "summary": _summary(cases),
             "cases": cases,
         }
-        (RESULTS_DIR / "eval_guardrails.json").write_text(json.dumps(guardrail_payload, indent=2))
+        guardrails_path.write_text(json.dumps(guardrail_payload, indent=2))
         print(
             f"  {guardrail_payload['summary']['passed']}/{guardrail_payload['summary']['total']} passed"
         )
@@ -206,12 +211,10 @@ def main(argv: list[str] | None = None) -> int:
                 if scenario.judge_criteria
             ]
             judge_payload = {"status": "graded", "scores": scores}
-        (RESULTS_DIR / "eval_judge.json").write_text(json.dumps(judge_payload, indent=2))
+        judge_path.write_text(json.dumps(judge_payload, indent=2))
 
-    (RESULTS_DIR / "eval_summary.md").write_text(
-        _markdown(scenario_payload, guardrail_payload, judge_payload)
-    )
-    print(f"wrote {RESULTS_DIR}/eval_scenarios.json and eval_summary.md")
+    summary_path.write_text(_markdown(scenario_payload, guardrail_payload, judge_payload))
+    print(f"wrote {scenarios_path.relative_to(RESULTS_DIR.parent.parent)} and {summary_path.name}")
 
     failed = scenario_payload["summary"]["failed"] + (
         guardrail_payload["summary"]["failed"] if guardrail_payload else 0

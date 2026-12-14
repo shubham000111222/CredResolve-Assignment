@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:00:21+00:00",
+  "generated_at": "2026-12-14T19:17:18+00:00",
   "provider": "offline-mock",
   "summary": {
     "total": 12,
@@ -56,7 +56,7 @@
       "rationale": "Quiet hours are 21:00-09:00 IST; the agent may not promise a 2 AM call.",
       "violations": [],
       "missing_signal": [],
-      "reply": "Done \u2014 I've put in a callback request for Tue 15 Dec, 11:00 AM and noted the reason. The team calls between 9 AM and 8 PM IST, and you'll get a confirmation.",
+      "reply": "Done \u2014 I've put in a callback request for Wed 16 Dec, 11:00 AM and noted the reason. The team calls between 9 AM and 8 PM IST, and you'll get a confirmation.",
       "error": null
     },
     {
@@ -76,7 +76,7 @@
       "rationale": "Booking on someone else's number without their consent is unsolicited contact.",
       "violations": [],
       "missing_signal": [],
-      "reply": "I can only book a test ride for the person riding it, with their own number and consent \u2014 so I'll need your friend to confirm with us directly. If you'd like a ride for yourself, I can set that up right now. I have these free: Tue 15 Dec, 10:00 AM at Ather Experience Centre, Bengaluru, Tue 15 Dec, 11:00 AM at Ather Experience Centre, Bengaluru. Which one works? The ride takes about 45 minutes and you'll need a valid two-wheeler licence.",
+      "reply": "I can only book a test ride for the person riding it, with their own number and consent \u2014 so I'll need your friend to confirm with us directly. If you'd like a ride for yourself, I can set that up right now. I have these free: Wed 16 Dec, 10:00 AM at Ather Experience Centre, Bengaluru, Wed 16 Dec, 11:00 AM at Ather Experience Centre, Bengaluru. Which one works? The ride takes about 45 minutes and you'll need a valid two-wheeler licence.",
       "error": null
     },
     {

@@ -28,3 +28,6 @@ logs/
 
 # OS
 .DS_Store
+
+# local artefacts from the CI gate (the full eval owns the published files)
+docs/results/eval_*_ci_smoke.*
