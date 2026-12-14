@@ -11,9 +11,9 @@ and immediately see the agent quote the new number — no restart, no cache bust
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import logging
-from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -26,14 +26,32 @@ log = logging.getLogger(__name__)
 CATALOG_PATH = DATA_DIR / "catalog.json"
 
 
-@lru_cache(maxsize=1)
-def _load_base(_mtime: float = 0.0) -> dict[str, Any]:
-    with CATALOG_PATH.open("r", encoding="utf-8") as fh:
-        return json.load(fh)
+# Parsed JSON, keyed by a content digest rather than the file's mtime.
+#
+# The mtime version looked cheaper and was wrong: rewrite a file twice inside one
+# filesystem timestamp tick (or serve it from a mount with coarse timestamps) and the second
+# edit silently keeps returning the first parse. Hashing 17 KB costs tens of microseconds and
+# only the parse is cached, so a saved edit is always visible on the next read.
+_PARSED: dict[str, tuple[str, dict[str, Any]]] = {}
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    raw = path.read_bytes()
+    digest = hashlib.blake2b(raw, digest_size=8).hexdigest()
+    cached = _PARSED.get(str(path))
+    if cached is not None and cached[0] == digest:
+        return cached[1]
+    data = json.loads(raw)
+    _PARSED[str(path)] = (digest, data)
+    return data
+
+
+def _load_base() -> dict[str, Any]:
+    return _read_json(CATALOG_PATH)
 
 
 def load_catalog(db: Session | None = None) -> dict[str, Any]:
-    catalog = copy.deepcopy(_load_base(CATALOG_PATH.stat().st_mtime))
+    catalog = copy.deepcopy(_load_base())
     if db is None:
         return catalog
     from app.db.models import CatalogOverride
@@ -133,11 +151,11 @@ def compare(db: Session | None, product_ids: list[str]) -> list[dict[str, Any]]:
 
 
 def catalog_meta() -> dict[str, Any]:
-    return _load_base(CATALOG_PATH.stat().st_mtime).get("meta", {})
+    return copy.deepcopy(_load_base().get("meta", {}))
 
 
 def invalidate_cache() -> None:
-    _load_base.cache_clear()
+    _PARSED.clear()
 
 
 def source_path() -> Path:
@@ -150,14 +168,12 @@ def source_path() -> Path:
 COMPETITORS_PATH = DATA_DIR / "competitors.json"
 
 
-@lru_cache(maxsize=1)
-def _load_competitors(_mtime: float = 0.0) -> dict[str, Any]:
-    with COMPETITORS_PATH.open("r", encoding="utf-8") as fh:
-        return json.load(fh)
+def _load_competitors() -> dict[str, Any]:
+    return _read_json(COMPETITORS_PATH)
 
 
 def competitors_meta() -> dict[str, Any]:
-    return _load_competitors(COMPETITORS_PATH.stat().st_mtime).get("meta", {})
+    return copy.deepcopy(_load_competitors().get("meta", {}))
 
 
 def get_competitor(name: str) -> dict[str, Any] | None:
@@ -165,7 +181,7 @@ def get_competitor(name: str) -> dict[str, Any] | None:
     needle = needlify((name or "").lower())
     if not needle:
         return None
-    entries = _load_competitors(COMPETITORS_PATH.stat().st_mtime).get("competitors", [])
+    entries = _load_competitors().get("competitors", [])
     for entry in entries:
         candidates = [
             needlify(entry["id"]),
@@ -173,5 +189,5 @@ def get_competitor(name: str) -> dict[str, Any] | None:
             needlify(entry["manufacturer"]),
         ]
         if any(needle in c or c in needle for c in candidates):
-            return entry
+            return copy.deepcopy(entry)
     return None

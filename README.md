@@ -10,7 +10,7 @@ enforcing every promise the model is allowed to make.
 
 Built as a production-shaped system, not a prompt: FastAPI service, SQLAlchemy schema,
 Alembic migrations, a ten-page operations dashboard, an evaluation harness with adversarial
-cases, benchmarks and unit economics produced by running code, and a 177-test suite.
+cases, benchmarks and unit economics produced by running code, and a 207-test suite.
 
 > **Honesty note.** There is no live model key in this environment, so all measured
 > numbers below were produced with the scripted offline mock provider (a test double that
@@ -278,7 +278,7 @@ Run with `make eval` (writes `docs/results/eval_*.json` and `eval_summary.md`).
 | Retrieval, 20 paraphrased questions | **75% top-1 · 90% top-3** |
 | LLM-as-judge (conversational quality) | **Not yet run** — requires a live provider |
 | Provider client path (stub server) | **5/5 passed** — request shape, tools, retries, cost |
-| Line coverage | **84.0%** — [`docs/results/coverage.md`](docs/results/coverage.md) |
+| Line coverage | **84.8%** — [`docs/results/coverage.md`](docs/results/coverage.md) |
 
 Checks read database state as well as reply text: a polite reply on top of a missing
 escalation, an invented booking id or an uncancelled follow-up still fails. The guardrail
@@ -295,10 +295,10 @@ Method, per-case output and known weaknesses: [`docs/evaluation.md`](docs/evalua
 
 | Measurement | Result |
 |---|---|
-| End-to-end turn latency, p50 / p95 / mean | **46.1 ms / 152.9 ms / 96.4 ms** |
-| Concurrent throughput (8 workers) | **19.3 turns/s**, 0 errors |
-| Retrieval p50 / p95 | 9.8 ms / 15.8 ms |
-| Daily report generation | 41 ms |
+| End-to-end turn latency, p50 / p95 / mean | **37.7 ms / 51.5 ms / 79.4 ms** |
+| Concurrent throughput (8 workers) | **24.1 turns/s**, 0 errors |
+| Retrieval p50 / p95 | 7.6 ms / 8.6 ms |
+| Daily report generation | 38 ms |
 
 These measure the orchestration, tool, guardrail, analysis and database work around a
 model call; with the offline mock the model itself is a local object, so live latency would
@@ -334,6 +334,10 @@ Hot edits without a redeploy: **catalog** (admin/dashboard patch → `catalog_ov
 cache invalidated), **policy** (validated typed overrides in `policy_overrides`),
 **knowledge base** (edit `data/kb/*.md`, click re-index; chunk ids change and the agent
 cites them).
+
+Reads are keyed on a content digest rather than the file's timestamp, so a saved edit is
+visible on the next read even on filesystems with coarse timestamps — the failure mode that
+made a second quick edit silently do nothing.
 
 The catalog path is proven end to end, not just described: `tests/unit/test_hot_edit.py`
 patches the 450X price over HTTP, sends a real customer turn to `/api/chat`, and asserts
@@ -408,7 +412,7 @@ benchmarks/     latency and throughput
 data/           catalog, competitors, KB markdown, synthetic leads/outcomes
 docs/           architecture, decisions, evaluation, runbook, security, limitations, results
 scripts/        seed, reindex, simulate history, sample report, demo, unit economics
-tests/          177 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
+tests/          207 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
 ```
 
 ## 19. The seven demo scenarios
