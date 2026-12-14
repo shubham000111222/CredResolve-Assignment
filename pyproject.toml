@@ -53,7 +53,10 @@ exclude = [".venv", "app/db/migrations/versions", "docs/results"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "C4", "SIM"]
-ignore = ["B008"]  # FastAPI Depends() in defaults is idiomatic
+ignore = [
+  "B008", # FastAPI Depends() in defaults is idiomatic
+  "E501", # line length is black's job; long f-strings are clearer than forced splits
+]
 
 [tool.black]
 line-length = 100
