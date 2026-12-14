@@ -1,4 +1,4 @@
-.PHONY: help install up down logs seed index test lint fmt cov eval eval-smoke benchmark report economics demo screenshots migrate clean
+.PHONY: help install up down logs seed index test lint fmt cov eval eval-smoke benchmark report economics demo demo-data migrate clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -19,9 +19,9 @@ up: ## Run API (and Streamlit dashboard in a second shell with `make dashboard`)
 	.venv/bin/alembic upgrade head && $(UVICORN) app.main:app --host 0.0.0.0 --port 8000 --reload
 
 dashboard: ## Run the Streamlit dashboard
-	.venv/bin/streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
+	.venv/bin/streamlit run dashboard/main.py --server.address 0.0.0.0 --server.port 8501
 
-seed: ## Seed leads, catalog overrides, bookings, conversations
+seed: ## Seed leads, demo scenarios and the knowledge base
 	$(PY) -m scripts.seed --reset
 
 index: ## (Re)index the knowledge base
@@ -58,8 +58,8 @@ economics: ## Unit economics from real llm_calls -> docs/results/unit_economics.
 demo: ## Create the 7 demo scenarios and print links
 	$(PY) -m scripts.demo_scenarios
 
-screenshots: ## Capture UI screenshots (requires playwright)
-	$(PY) -m scripts.capture_screenshots
+demo-data: ## Replay a week of synthetic conversations (dashboard/report data)
+	$(PY) -m scripts.simulate_history --leads 45 --days 6
 
 clean: ## Remove local runtime state
 	rm -rf data/runtime .pytest_cache .ruff_cache

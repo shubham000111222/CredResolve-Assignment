@@ -29,7 +29,7 @@ services:
 
   dashboard:
     build: .
-    command: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
+    command: streamlit run dashboard/main.py --server.address 0.0.0.0 --server.port 8501
     env_file: [.env]
     environment:
       DATABASE_URL: postgresql+psycopg://ather:ather@db:5432/ather

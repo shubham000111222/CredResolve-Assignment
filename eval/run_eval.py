@@ -27,7 +27,11 @@ RESULTS_DIR = Path("docs/results")
 
 def _load_config(path: Path) -> dict[str, Any]:
     if not path.exists():
-        return {"scenarios": [scenario.key for scenario in SCENARIOS], "guardrails": True, "judge": "auto"}
+        return {
+            "scenarios": [scenario.key for scenario in SCENARIOS],
+            "guardrails": True,
+            "judge": "auto",
+        }
     return yaml.safe_load(path.read_text()) or {}
 
 
@@ -43,7 +47,9 @@ def _summary(results: list[dict[str, Any]], key: str = "status") -> dict[str, An
     }
 
 
-def _markdown(scenario_payload: dict, guardrail_payload: dict | None, judge_payload: dict | None) -> str:
+def _markdown(
+    scenario_payload: dict, guardrail_payload: dict | None, judge_payload: dict | None
+) -> str:
     lines = [
         "# Evaluation results",
         "",
@@ -94,7 +100,9 @@ def _markdown(scenario_payload: dict, guardrail_payload: dict | None, judge_payl
         if judge_payload.get("status") == "not_run":
             lines.append(f"Not run: {judge_payload.get('reason')}.")
         else:
-            graded = [item for item in judge_payload.get("scores", []) if item.get("status") == "graded"]
+            graded = [
+                item for item in judge_payload.get("scores", []) if item.get("status") == "graded"
+            ]
             average = sum(item["score"] for item in graded) / len(graded) if graded else 0
             lines.append(f"Average score {average:.2f}/5 across {len(graded)} graded scenarios.")
     lines += [
@@ -112,6 +120,11 @@ def main() -> int:
     parser.add_argument("--no-judge", action="store_true")
     parser.add_argument("--no-guardrails", action="store_true")
     parser.add_argument("--no-fail", action="store_true", help="always exit 0 (report only)")
+    parser.add_argument(
+        "--gate",
+        action="store_true",
+        help="CI gate: same as default strict mode (non-zero on any failed scenario or guardrail)",
+    )
     parser.add_argument("--only", nargs="*", default=None, help="scenario keys to run")
     args = parser.parse_args()
 
@@ -160,7 +173,9 @@ def main() -> int:
             "cases": cases,
         }
         (RESULTS_DIR / "eval_guardrails.json").write_text(json.dumps(guardrail_payload, indent=2))
-        print(f"  {guardrail_payload['summary']['passed']}/{guardrail_payload['summary']['total']} passed")
+        print(
+            f"  {guardrail_payload['summary']['passed']}/{guardrail_payload['summary']['total']} passed"
+        )
 
     judge_payload = None
     judge_mode = config.get("judge", "auto")
