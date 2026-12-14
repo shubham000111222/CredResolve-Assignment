@@ -16,7 +16,7 @@ hand, and nothing is included that was not actually run. The provider was the of
 | `unit_economics.md` | measured tokens priced at list rates; funnel; break-even | `python -m scripts.unit_economics` |
 | `e2e_smoke.json` | 13 HTTP steps from ingestion to report, all passing | `make e2e` |
 | `sample_report.md` / `.html` | the daily management report, generated from the demo DB | `make report` |
-| `coverage.md` | 83.3% line coverage, weakest modules first | `make coverage` |
+| `coverage.md` | 83.5% line coverage, weakest modules first | `make coverage` |
 
 ## Reading the numbers honestly
 

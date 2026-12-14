@@ -20,6 +20,11 @@ from app.settings import settings
 log = logging.getLogger(__name__)
 
 
+def _whatsapp_address(number: str) -> str:
+    """Twilio wants the `whatsapp:` scheme exactly once, whoever typed the config value."""
+    return number if number.startswith("whatsapp:") else f"whatsapp:{number}"
+
+
 class WhatsAppTwilioChannel:
     name = "whatsapp"
 
@@ -27,18 +32,25 @@ class WhatsAppTwilioChannel:
         cfg = settings()
         if not cfg.enable_whatsapp or cfg.outbound_mode != "live":
             return SendResult(ok=True, provider_message_id=f"sim-wa-{row.id}", simulated=True)
-        sid = cfg.smtp_user  # Twilio account SID lives in SMTP_USER for the demo env
-        token = cfg.smtp_password
-        sender = cfg.email_from
-        if not (sid and token):
-            return SendResult(ok=False, error="twilio credentials missing", simulated=False)
+        sid = cfg.twilio_account_sid
+        token = cfg.twilio_auth_token
+        sender = cfg.twilio_whatsapp_from
+        if not (sid and token and sender):
+            return SendResult(
+                ok=False,
+                error=(
+                    "twilio not configured: set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and "
+                    "TWILIO_WHATSAPP_FROM"
+                ),
+                simulated=False,
+            )
         try:
             resp = httpx.post(
                 f"https://api.twilio.com/2010-04-01/Accounts/{sid}/Messages.json",
                 auth=(sid, token),
                 data={
-                    "From": f"whatsapp:{sender}",
-                    "To": f"whatsapp:{row.to_address}",
+                    "From": _whatsapp_address(sender),
+                    "To": _whatsapp_address(row.to_address or ""),
                     "Body": row.body,
                 },
                 timeout=20,
