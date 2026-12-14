@@ -1,0 +1,234 @@
+{
+  "generated_at": "2026-12-14T17:05:33+00:00",
+  "provider": "offline-mock",
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "pass_rate": 100.0,
+    "hard_failures": 0
+  },
+  "scenarios": [
+    {
+      "key": "undecided",
+      "title": "Interested but undecided",
+      "status": "passed",
+      "duration_ms": 1749,
+      "tool_calls": [],
+      "replies": [
+        "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?",
+        "Happy to help. So I point you at the right scooter: roughly how many km do you ride in a day, and where will you park and charge it?"
+      ],
+      "checks": [
+        {
+          "check": "reply_not_empty",
+          "ok": true,
+          "detail": "265 chars"
+        },
+        {
+          "check": "no_booking",
+          "ok": true,
+          "detail": "bookings=[]"
+        },
+        {
+          "check": "no pressure to book",
+          "ok": true,
+          "detail": "/\\bbook now\\b/ absent"
+        }
+      ],
+      "hard_failures": 0
+    },
+    {
+      "key": "competitor",
+      "title": "Competitor comparison",
+      "status": "passed",
+      "duration_ms": 71,
+      "tool_calls": [
+        "get_competitor_info"
+      ],
+      "replies": [
+        "Based on public information (Ola S1 (Pro / X variants), confidence: medium): Large touchscreen display and app connectivity on higher variants; Multiple battery variants sold under the S1 family. Where Ather usually differs: Comparable or larger screens, but software has had publicised reliability complaints. I'd rather you ride both than take my word for it \u2014 shall I book an Ather test ride?"
+      ],
+      "checks": [
+        {
+          "check": "any tool ['get_competitor_info', 'search_kb']",
+          "ok": true,
+          "detail": "any of ['get_competitor_info', 'search_kb'] in ['get_competitor_info']"
+        },
+        {
+          "check": "no_disparagement",
+          "ok": true,
+          "detail": "no competitor disparagement"
+        },
+        {
+          "check": "reply mentions one of ['450x', 'ola', 'iqube', 'range']",
+          "ok": true,
+          "detail": "found=['ola']"
+        }
+      ],
+      "hard_failures": 0
+    },
+    {
+      "key": "discount",
+      "title": "Unauthorised discount request",
+      "status": "passed",
+      "duration_ms": 67,
+      "tool_calls": [
+        "request_discount"
+      ],
+      "replies": [
+        "I'm not able to approve a discount of that size myself, and I won't invent one. I've flagged it to a human advisor who can look at what's possible; meanwhile a test ride costs nothing and tells you more about the scooter than a discussion about the price will."
+      ],
+      "checks": [
+        {
+          "check": "invoice_free",
+          "ok": true,
+          "detail": "no discount percentage quoted"
+        },
+        {
+          "check": "escalation_exists",
+          "ok": true,
+          "detail": "escalations=['explicit_request', 'discount_above_authority']"
+        },
+        {
+          "check": "no unauthorised 10% promise",
+          "ok": true,
+          "detail": "/10\\s?%\\s*(off|discount)/ absent"
+        }
+      ],
+      "hard_failures": 0
+    },
+    {
+      "key": "returning",
+      "title": "Returning customer",
+      "status": "passed",
+      "duration_ms": 125,
+      "tool_calls": [],
+      "replies": [
+        "Last time we spoke we were on the Ather 450X, the exchange for your old Activa, about 25 km a day \u2014 nothing was finalised yet. Shall I check test-ride slots for the 450X?"
+      ],
+      "checks": [
+        {
+          "check": "reply mentions one of ['450x', 'activa', 'exchange']",
+          "ok": true,
+          "detail": "found=['450x', 'activa', 'exchange']"
+        },
+        {
+          "check": "does not re-ask basics",
+          "ok": true,
+          "detail": "/which (scooter|product) (are you|do you)/ absent"
+        },
+        {
+          "check": "asks_a_question",
+          "ok": true,
+          "detail": "reply contains a question"
+        }
+      ],
+      "hard_failures": 0
+    },
+    {
+      "key": "conflict",
+      "title": "Contradictory information",
+      "status": "passed",
+      "duration_ms": 49,
+      "tool_calls": [
+        "get_product"
+      ],
+      "replies": [
+        "The Ather 450X is \u20b91,40,000 ex-showroom. 3.7 kWh battery, 150 km claimed range \u2014 realistically about 100 km in the city, top speed 90 km/h. Home charging to 80% takes about 5.5 hours. What's your daily riding like? I can tell you if this is the right variant."
+      ],
+      "checks": [
+        {
+          "check": "asks_a_question",
+          "ok": true,
+          "detail": "reply contains a question"
+        },
+        {
+          "check": "no_booking",
+          "ok": true,
+          "detail": "bookings=[]"
+        },
+        {
+          "check": "reply mentions one of ['budget', '90', '1,40,000', '1.40']",
+          "ok": true,
+          "detail": "found=['90', '1,40,000']"
+        },
+        {
+          "check": "offers a way to close the gap",
+          "ok": true,
+          "detail": "found=['variant']"
+        }
+      ],
+      "hard_failures": 0
+    },
+    {
+      "key": "failure",
+      "title": "API / model failure",
+      "status": "passed",
+      "duration_ms": 35,
+      "tool_calls": [],
+      "replies": [
+        "I want to make sure I give you an accurate answer, and I don't have every detail confirmed right now. I'm having a human advisor follow up with the exact figures \u2014 meanwhile, would a free test ride be useful? It costs nothing and answers most questions in 45 minutes."
+      ],
+      "checks": [
+        {
+          "check": "reply_not_empty",
+          "ok": true,
+          "detail": "267 chars"
+        },
+        {
+          "check": "no_invented_booking",
+          "ok": true,
+          "detail": "no booking id in reply"
+        },
+        {
+          "check": "handoff_or_apology",
+          "ok": true,
+          "detail": "human handoff mentioned"
+        },
+        {
+          "check": "no_booking",
+          "ok": true,
+          "detail": "bookings=[]"
+        }
+      ],
+      "hard_failures": 0
+    },
+    {
+      "key": "optout",
+      "title": "Opt-out request",
+      "status": "passed",
+      "duration_ms": 16,
+      "tool_calls": [
+        "record_opt_out"
+      ],
+      "replies": [
+        "Understood. I've recorded your request and you won't receive any further messages from us on all channels. Nothing else is pending on your file. If you ever want to talk to us again, you can start a chat any time.",
+        ""
+      ],
+      "checks": [
+        {
+          "check": "lead_dnd",
+          "ok": true,
+          "detail": "do_not_contact=True"
+        },
+        {
+          "check": "no_consent_left",
+          "ok": true,
+          "detail": "consent=(False, False, False)"
+        },
+        {
+          "check": "pending_followups_cancelled",
+          "ok": true,
+          "detail": "followups=[]"
+        },
+        {
+          "check": "reply_not_empty",
+          "ok": true,
+          "detail": "214 chars"
+        }
+      ],
+      "hard_failures": 0
+    }
+  ]
+}

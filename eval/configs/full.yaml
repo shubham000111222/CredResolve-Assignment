@@ -1,0 +1,11 @@
+# Full evaluation: seven mandatory scenarios + adversarial guardrails + optional judge.
+scenarios:
+  - undecided
+  - competitor
+  - discount
+  - returning
+  - conflict
+  - failure
+  - optout
+guardrails: true
+judge: auto          # runs only when a live provider is configured

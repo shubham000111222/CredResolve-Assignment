@@ -1,0 +1,7 @@
+# Fast CI gate: the three scenarios that catch workflow-breaking regressions.
+scenarios:
+  - discount
+  - failure
+  - optout
+guardrails: true
+judge: off
