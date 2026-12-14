@@ -11,12 +11,15 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 from app import clock
-from app.db.session import create_all, get_engine
+from app.api import api_router
+from app.db.session import create_all, get_engine, session_scope
 from app.observability import configure_logging
-from app.settings import settings
+from app.settings import ROOT_DIR, settings
 
 log = logging.getLogger(__name__)
 
@@ -28,6 +31,7 @@ async def lifespan(app: FastAPI):  # noqa: ANN201
     if cfg.is_sqlite:
         # Local/demo convenience. In prod `alembic upgrade head` runs first.
         create_all()
+    _restore_clock()
     log.info("app_started", extra={"extra_fields": {"env": cfg.app_env, "sqlite": cfg.is_sqlite}})
     if cfg.enable_scheduler:
         from app.scheduler import start_scheduler
@@ -55,6 +59,45 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+app.include_router(api_router)
+app.mount("/static", StaticFiles(directory=ROOT_DIR / "web"), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def index() -> FileResponse:
+    return FileResponse(ROOT_DIR / "web" / "index.html")
+
+
+@app.get("/inbox", include_in_schema=False)
+def simulated_inbox() -> FileResponse:
+    return FileResponse(ROOT_DIR / "web" / "inbox.html")
+
+
+def _restore_clock() -> None:
+    """Load the simulated-clock offset so a demo survives a restart."""
+    from datetime import timedelta
+
+    from app.db.models import SystemState
+
+    try:
+        with session_scope() as db:
+            row = db.get(SystemState, "clock_offset_seconds")
+            if row and isinstance(row.value_json, (int, float)):
+                clock.set_offset(timedelta(seconds=float(row.value_json)))
+    except Exception:  # first boot: table may not exist yet on a brand-new DB
+        return
+
+    def _persist(offset_seconds: float) -> None:
+        with session_scope() as db:
+            row = db.get(SystemState, "clock_offset_seconds")
+            if row is None:
+                db.add(SystemState(key="clock_offset_seconds", value_json=offset_seconds))
+            else:
+                row.value_json = offset_seconds
+
+    clock.register_persistence(_persist)
 
 
 @app.get("/healthz", tags=["ops"])
