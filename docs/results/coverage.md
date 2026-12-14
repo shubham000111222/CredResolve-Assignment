@@ -6,19 +6,15 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 | Metric | Value |
 |---|---:|
-| Overall line coverage | **88.0%** |
-| Statements | 4902 |
-| Covered | 4315 |
-| Missing | 587 |
+| Overall line coverage | **89.3%** |
+| Statements | 4885 |
+| Covered | 4363 |
+| Missing | 522 |
 
 ## Weakest modules first
 
 | Module | Lines | Covered | Missing | % |
 |---|---:|---:|---:|---:|
-| `app/channels/email.py` | 42 | 24 | 18 | 57.1 |
-| `app/api/outbox_api.py` | 15 | 9 | 6 | 60.0 |
-| `app/worker.py` | 57 | 35 | 22 | 61.4 |
-| `app/channels/outbox.py` | 53 | 33 | 20 | 62.3 |
 | `app/agent/mock_llm.py` | 290 | 196 | 94 | 67.6 |
 | `app/postprocess.py` | 16 | 11 | 5 | 68.8 |
 | `app/agent/tool_impl.py` | 56 | 39 | 17 | 69.6 |
@@ -67,6 +63,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/rag/chunker.py` | 64 | 62 | 2 | 96.9 |
 | `app/agent/reply_guard.py` | 109 | 106 | 3 | 97.2 |
 | `app/agent/prompts.py` | 40 | 39 | 1 | 97.5 |
+| `app/worker.py` | 57 | 56 | 1 | 98.2 |
 | `app/settings.py` | 73 | 72 | 1 | 98.6 |
 | `app/db/models.py` | 256 | 256 | 0 | 100.0 |
 | `app/agent/tool_actions.py` | 254 | 254 | 0 | 100.0 |
@@ -77,8 +74,11 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/scoring/features.py` | 53 | 53 | 0 | 100.0 |
 | `app/api/deps.py` | 47 | 47 | 0 | 100.0 |
 | `app/analysis/schema.py` | 44 | 44 | 0 | 100.0 |
+| `app/channels/email.py` | 42 | 42 | 0 | 100.0 |
+| `app/channels/outbox.py` | 36 | 36 | 0 | 100.0 |
 | `app/ingestion/webhook.py` | 29 | 29 | 0 | 100.0 |
 | `app/escalations.py` | 23 | 23 | 0 | 100.0 |
+| `app/api/outbox_api.py` | 15 | 15 | 0 | 100.0 |
 | `app/api/serializers.py` | 15 | 15 | 0 | 100.0 |
 | `app/channels/base.py` | 13 | 13 | 0 | 100.0 |
 | `app/reporting/verify.py` | 12 | 12 | 0 | 100.0 |
