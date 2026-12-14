@@ -6,17 +6,16 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 | Metric | Value |
 |---|---:|
-| Overall line coverage | **81.1%** |
-| Statements | 4822 |
-| Covered | 3911 |
-| Missing | 911 |
+| Overall line coverage | **81.6%** |
+| Statements | 4835 |
+| Covered | 3947 |
+| Missing | 888 |
 
 ## Weakest modules first
 
 | Module | Lines | Covered | Missing | % |
 |---|---:|---:|---:|---:|
 | `app/scoring/train.py` | 82 | 0 | 82 | 0.0 |
-| `app/scheduler.py` | 40 | 16 | 24 | 40.0 |
 | `app/channels/whatsapp_twilio.py` | 26 | 11 | 15 | 42.3 |
 | `app/followups/message_gen.py` | 68 | 36 | 32 | 52.9 |
 | `app/agent/tool_actions.py` | 254 | 138 | 116 | 54.3 |
@@ -46,16 +45,16 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/reporting/aggregates.py` | 87 | 75 | 12 | 86.2 |
 | `app/analysis/analyzer.py` | 83 | 72 | 11 | 86.7 |
 | `app/main.py` | 72 | 63 | 9 | 87.5 |
+| `app/scheduler.py` | 40 | 35 | 5 | 87.5 |
 | `app/channels/web_chat.py` | 8 | 7 | 1 | 87.5 |
 | `app/agent/llm.py` | 156 | 137 | 19 | 87.8 |
-| `app/reporting/render.py` | 51 | 45 | 6 | 88.2 |
 | `app/followups/planner.py` | 139 | 123 | 16 | 88.5 |
 | `app/agent/guardrails.py` | 202 | 179 | 23 | 88.6 |
 | `app/channels/allowlist.py` | 18 | 16 | 2 | 88.9 |
 | `app/observability.py` | 64 | 57 | 7 | 89.1 |
 | `app/ingestion/dedupe.py` | 19 | 17 | 2 | 89.5 |
 | `app/formatting.py` | 20 | 18 | 2 | 90.0 |
-| `app/reporting/insights.py` | 65 | 59 | 6 | 90.8 |
+| `app/reporting/render.py` | 51 | 46 | 5 | 90.2 |
 | `app/clock.py` | 57 | 52 | 5 | 91.2 |
 | `app/db/session.py` | 69 | 63 | 6 | 91.3 |
 | `app/agent/prompts.py` | 40 | 37 | 3 | 92.5 |
@@ -67,6 +66,7 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/agent/memory.py` | 145 | 136 | 9 | 93.8 |
 | `app/reliability/inject.py` | 37 | 35 | 2 | 94.6 |
 | `app/agent/tool_context.py` | 19 | 18 | 1 | 94.7 |
+| `app/reporting/insights.py` | 65 | 62 | 3 | 95.4 |
 | `app/scoring/rules_fallback.py` | 26 | 25 | 1 | 96.2 |
 | `app/rag/chunker.py` | 64 | 62 | 2 | 96.9 |
 | `app/agent/reply_guard.py` | 109 | 106 | 3 | 97.2 |
@@ -74,8 +74,8 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/db/models.py` | 256 | 256 | 0 | 100.0 |
 | `app/agent/schemas.py` | 67 | 67 | 0 | 100.0 |
 | `app/scoring/features.py` | 53 | 53 | 0 | 100.0 |
+| `app/api/deps.py` | 47 | 47 | 0 | 100.0 |
 | `app/analysis/schema.py` | 44 | 44 | 0 | 100.0 |
-| `app/api/deps.py` | 34 | 34 | 0 | 100.0 |
 | `app/ingestion/webhook.py` | 29 | 29 | 0 | 100.0 |
 | `app/escalations.py` | 23 | 23 | 0 | 100.0 |
 | `app/api/serializers.py` | 15 | 15 | 0 | 100.0 |
@@ -100,7 +100,6 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 Modules under 50% coverage, and why:
 
 - `app/scoring/train.py` — 82 unexecuted lines.
-- `app/scheduler.py` — 24 unexecuted lines.
 - `app/channels/whatsapp_twilio.py` — 15 unexecuted lines.
 
 - `app/scoring/train.py` is a training entry point: it rewrites the committed model and metrics, so it is exercised by running it (see `docs/results/scoring_metrics.json`) rather than from the unit suite.

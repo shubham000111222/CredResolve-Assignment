@@ -54,3 +54,32 @@ def test_health_endpoints_are_not_rate_limited():
     with TestClient(app) as client:
         for _ in range(40):
             assert client.get("/healthz").status_code == 200
+
+
+def test_stale_client_keys_are_swept():
+    """A public endpoint must not accumulate one entry per address forever."""
+    from app.api.deps import RateLimiter
+
+    limiter = RateLimiter(sweep_every=5)
+    for index in range(20):
+        assert limiter.allow(f"client-{index}", limit=10, window_seconds=60, now=1000.0)
+    assert limiter.size() == 20
+
+    # Long after those hits expired, a sweep is triggered by the counter.
+    for _ in range(5):
+        limiter.allow("fresh", limit=10, window_seconds=60, now=2000.0)
+
+    assert limiter.size() == 1
+    assert limiter.allow("fresh", limit=10, window_seconds=60, now=2000.0)
+
+
+def test_active_clients_survive_a_sweep():
+    from app.api.deps import RateLimiter
+
+    limiter = RateLimiter(sweep_every=3)
+    limiter.allow("active", limit=5, window_seconds=60, now=1000.0)
+    limiter.allow("idle", limit=5, window_seconds=60, now=1000.0)
+    limiter.allow("active", limit=5, window_seconds=60, now=1030.0)  # triggers sweep
+
+    assert limiter.size() == 2
+    assert limiter.allow("active", limit=5, window_seconds=60, now=1031.0)
