@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Local config / secrets
+.env
+.env.local
+
+# Runtime artefacts
+*.db
+*.sqlite3
+*.db-journal
+data/runtime/
+logs/
+.streamlit/
+*.log
+
+# Models are committed deliberately (small joblib for the demo); override here if regenerating
+!app/scoring/model.joblib
+
+# OS
+.DS_Store

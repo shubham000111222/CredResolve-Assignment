@@ -1,0 +1,56 @@
+# Static business configuration. Anything the evaluator might want to tune at
+# runtime lives in the DB (catalog / policy admin UI); this file holds the
+# identity and framing of the agent that rarely changes.
+brand:
+  name: Ather Energy
+  product_category: Electric scooters
+  agent_name: Aria
+  agent_role: Sales assistant (AI)
+  website: https://www.atherenergy.com
+  default_city: Bengaluru
+  currency: INR
+  locale: en-IN
+  timezone: Asia/Kolkata
+
+tone:
+  # Principles, not a script. See app/agent/prompts.py for how these are used.
+  voice: >-
+    Warm, direct, and honest. Short sentences. Indian English, comfortable with a
+    Hinglish reply when the customer writes in Hinglish. Never pushy, never salesy
+    adjectives without a number behind them.
+  max_questions_per_message: 2
+  max_words_per_message: 140
+  mirror_customer_language: true
+  disclose_ai_when_asked: true
+
+conversion:
+  primary: Test ride booked and confirmed
+  secondary: Booking amount paid (simulated payment link)
+  # The funnel the reporting layer measures. Ordered.
+  funnel:
+    - ingested
+    - contacted
+    - engaged
+    - qualified
+    - test_ride_booked
+    - booking_paid
+
+test_ride:
+  duration_minutes: 45
+  requires: [valid_phone, consent_call]
+  cities: [Bengaluru, Chennai, Hyderabad, Pune, Mumbai, Delhi, Ahmedabad, Kochi]
+  slots: ["10:00", "11:00", "12:00", "15:00", "16:00", "17:00", "18:00"]
+  # Slots are generated deterministically from this grid so the demo works offline.
+
+payment:
+  simulated: true
+  booking_amount_inr: 2500
+  link_ttl_hours: 48
+
+escalation:
+  reasons: [complaint, high_value_stalled, legal, repeated_failure, explicit_request, out_of_scope]
+  severities: [low, medium, high]
+
+disclaimer: >-
+  Illustrative snapshot compiled from public information. Not live pricing. This is
+  a portfolio/demo system using synthetic customer data only.

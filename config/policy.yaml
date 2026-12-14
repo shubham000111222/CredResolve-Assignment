@@ -1,0 +1,55 @@
+# Deterministic guardrails. The LLM may *ask*; this file decides what is allowed.
+# Every value is overridable at runtime through the admin policy editor, which
+# writes an overlay row into the DB (`policy_overrides`) — see app/admin/.
+discount:
+  # Agent's own authority. Above this it must escalate, never negotiate.
+  max_pct_agent: 3
+  # Absolute ceiling: even a human approval cannot exceed this without a new policy.
+  hard_ceiling_pct: 8
+  allowed_products: []          # empty = all products in catalog
+  requires_justification: true
+  forbidden_when: [no_consent, already_discounted]
+
+quiet_hours:
+  enabled: true
+  start: "20:00"                # inclusive
+  end: "09:00"                  # exclusive
+  timezone: Asia/Kolkata
+  applies_to: outbound          # inbound replies are never blocked
+
+followups:
+  max_attempts: 4
+  min_gap_hours: [4, 24, 72, 168]   # gap before attempt N+1
+  send_window: {start: "09:00", end: "20:00", timezone: Asia/Kolkata}
+  stop_on: [explicit_not_interested, opt_out, booking_confirmed, payment_paid, max_attempts, lead_closed]
+  escalate_on: [negative_sentiment, complaint, high_value_stalled]
+  high_value_inr: 150000
+  planner_actions: [follow_up, wait, stop, escalate]
+
+channels:
+  web_chat: {enabled: true, requires_consent: false}
+  email: {enabled: true, requires_consent: email}
+  whatsapp: {enabled: true, requires_consent: whatsapp}
+  call: {enabled: false, requires_consent: call}
+  # Hard rule from the assignment: nothing leaves the building unless allowlisted.
+  outbound_allowlist_required: true
+
+consent:
+  # Consent is only valid if we recorded where it came from and when.
+  require_source_and_timestamp: true
+  default_valid_days: 365
+
+attempts:
+  max_agent_steps: 6             # tool-calling loop budget
+  turn_timeout_seconds: 45
+  regenerate_on_hallucination: 1
+
+rate_limit:
+  chat_requests_per_minute: 30
+  webhook_requests_per_minute: 60
+
+reporting:
+  daily_at: "20:00"
+  timezone: Asia/Kolkata
+  min_sample_for_confidence: 30
+  slack_webhook_env: SLACK_WEBHOOK_URL

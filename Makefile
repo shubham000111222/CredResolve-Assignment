@@ -1,0 +1,65 @@
+.PHONY: help install up down logs seed index test lint fmt cov eval eval-smoke benchmark report economics demo screenshots migrate clean
+
+PY := .venv/bin/python
+PIP := .venv/bin/pip
+UVICORN := .venv/bin/uvicorn
+
+help:
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
+
+## --- setup ---------------------------------------------------------------
+install: ## Create venv + install deps
+	python3 -m venv .venv && $(PIP) install -q -U pip && $(PIP) install -q -e ".[dev]"
+	cp -n .env.example .env || true
+
+migrate: ## Apply Alembic migrations
+	.venv/bin/alembic upgrade head
+
+up: ## Run API (and Streamlit dashboard in a second shell with `make dashboard`)
+	.venv/bin/alembic upgrade head && $(UVICORN) app.main:app --host 0.0.0.0 --port 8000 --reload
+
+dashboard: ## Run the Streamlit dashboard
+	.venv/bin/streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
+
+seed: ## Seed leads, catalog overrides, bookings, conversations
+	$(PY) -m scripts.seed --reset
+
+index: ## (Re)index the knowledge base
+	$(PY) -m scripts.reindex_kb
+
+report: ## Generate the daily report now (same code path as the scheduler)
+	$(PY) -m scripts.generate_sample_report
+
+test: ## Unit + integration tests
+	$(PY) -m pytest
+
+cov: ## Tests with coverage on the critical modules
+	$(PY) -m pytest --cov=app/agent --cov=app/followups --cov=app/reporting --cov-report=term-missing
+
+lint: ## Ruff + black check
+	.venv/bin/ruff check . && .venv/bin/black --check .
+
+fmt: ## Auto-format
+	.venv/bin/ruff check --fix . && .venv/bin/black .
+
+## --- evaluation / results ------------------------------------------------
+eval: ## Full evaluation (golden QA + personas + judge)
+	$(PY) -m eval.run_eval --config eval/configs/full.yaml
+
+eval-smoke: ## Fast CI gate subset (deterministic mock provider)
+	$(PY) -m eval.run_eval --config eval/configs/ci_smoke.yaml
+
+benchmark: ## Model + embedding benchmark -> docs/results/benchmark.md
+	$(PY) -m benchmarks.run_benchmark
+
+economics: ## Unit economics from real llm_calls -> docs/results/unit_economics.csv
+	$(PY) -m scripts.unit_economics
+
+demo: ## Create the 7 demo scenarios and print links
+	$(PY) -m scripts.demo_scenarios
+
+screenshots: ## Capture UI screenshots (requires playwright)
+	$(PY) -m scripts.capture_screenshots
+
+clean: ## Remove local runtime state
+	rm -rf data/runtime .pytest_cache .ruff_cache

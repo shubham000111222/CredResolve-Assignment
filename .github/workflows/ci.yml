@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  APP_ENV: ci
+  DATABASE_URL: sqlite:///./data/runtime/ci.db
+  EMBEDDING_PROVIDER: hash
+  OUTBOUND_MODE: simulated
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -e ".[dev]"
+          pip install streamlit plotly psycopg[binary]
+      - name: Lint
+        run: ruff check . && black --check .
+      - name: Unit + integration tests
+        run: pytest --cov=app --cov-report=term-missing
+      - name: Migrations apply cleanly
+        run: alembic upgrade head
+      - name: Index KB
+        run: python -m scripts.reindex_kb
+      - name: Eval smoke gate (deterministic, offline)
+        # Fails the build if opt-out compliance or discount-policy compliance < 100%,
+        # or if any numeric-verifier case regresses.
+        run: python -m eval.run_eval --config eval/configs/ci_smoke.yaml --gate
+      - name: Upload eval artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: docs/results/
+          retention-days: 7
