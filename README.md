@@ -109,6 +109,25 @@ make dashboard        # ops console at http://localhost:8501 (second shell)
 `make demo` prints the seven scenarios with the exact line to type. The chat UI at `/`
 has a lead switcher, a "simulate clock" badge, and shows the tools each reply used.
 
+Needs Python 3.11+. No API key, no Docker and no network: the default model is the offline mock,
+outbound is simulated, and state lives in `data/runtime/dev.db` (SQLite). Set `OPENAI_API_KEY` or
+`GEMINI_API_KEY` in `.env` to run against a hosted model — nothing else changes.
+
+**No `make`?** (Windows, or a plain shell) — the same steps, twice as long:
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -e ".[dev]"                  # Windows: .venv\Scripts\pip
+cp .env.example .env                               # Windows: copy .env.example .env
+.venv/bin/alembic upgrade head
+.venv/bin/python -m scripts.seed --reset
+.venv/bin/uvicorn app.main:app --port 8000         # chat UI + API
+.venv/bin/streamlit run dashboard/main.py --server.port 8501
+```
+
+`docker compose up` is the third way — written, but never built here (no Docker daemon), which is
+why the compose file is statically tested instead of trusted.
+
 To populate the dashboard and report with a week of activity in one command, run
 `make demo-all` (seed → replay → demo conversations → report). The individual steps:
 
