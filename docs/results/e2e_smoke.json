@@ -8,7 +8,7 @@
     {
       "step": "health",
       "ok": true,
-      "duration_ms": 22.2,
+      "duration_ms": 25.3,
       "detail": {
         "status": "ok",
         "env": "local"
@@ -17,7 +17,7 @@
     {
       "step": "csv_ingest",
       "ok": true,
-      "duration_ms": 23.2,
+      "duration_ms": 24.1,
       "detail": {
         "filename": "leads.csv",
         "accepted": 2,
@@ -30,7 +30,7 @@
     {
       "step": "scenario_activation",
       "ok": true,
-      "duration_ms": 10.6,
+      "duration_ms": 12.0,
       "detail": {
         "key": "undecided",
         "title": "1 \u00b7 Interested but undecided",
@@ -44,7 +44,7 @@
     {
       "step": "chat_turn",
       "ok": true,
-      "duration_ms": 1308.8,
+      "duration_ms": 1518.4,
       "detail": {
         "reply": "The Ather 450X is \u20b91,40,000 ex-showroom. 3.7 kWh battery, 150 km claimed range \u2014 realistically about 100 km in the city, top speed 90 km/h. Home charging to 80% takes about 5.5 hours. What's your dail",
         "tools": [
@@ -56,7 +56,7 @@
     {
       "step": "test_ride_booking",
       "ok": true,
-      "duration_ms": 119.4,
+      "duration_ms": 138.7,
       "detail": {
         "reply": "Booked: ather-450x test ride on Wed 16 Dec, 10:00 AM at Ather Experience Centre, Bengaluru, booking #1. You'll get a confirmation and a reminder the day before.",
         "stage": "test_ride_booked",
@@ -69,7 +69,7 @@
     {
       "step": "discount_escalation",
       "ok": true,
-      "duration_ms": 74.0,
+      "duration_ms": 100.9,
       "detail": {
         "reply": "I'm not able to approve a discount of that size myself, and I won't invent one. I've flagged it to a human advisor who can look at what's possible; meanwhile a ",
         "guardrail_ok": true,
@@ -79,7 +79,7 @@
     {
       "step": "opt_out",
       "ok": true,
-      "duration_ms": 28.8,
+      "duration_ms": 42.6,
       "detail": {
         "do_not_contact": true,
         "consent": {
@@ -94,7 +94,7 @@
     {
       "step": "sse_stream",
       "ok": true,
-      "duration_ms": 449.9,
+      "duration_ms": 483.0,
       "detail": {
         "status": 200,
         "chars": 2665,
@@ -104,7 +104,7 @@
     {
       "step": "discount_escalation_recorded",
       "ok": true,
-      "duration_ms": 2.6,
+      "duration_ms": 3.9,
       "detail": {
         "escalations": 1,
         "discount_requests": [
@@ -118,7 +118,7 @@
     {
       "step": "report_generation",
       "ok": true,
-      "duration_ms": 74.9,
+      "duration_ms": 85.5,
       "detail": {
         "status": "delivered",
         "report_id": 1,
@@ -127,13 +127,13 @@
         "verification_failures": 0,
         "delivered_to": "demo-reports@example.com",
         "simulated_email": true,
-        "markdown_preview": "# Daily report \u2014 2026-12-15\n\n_Ather Energy \u00b7 generated 2026-12-14 19:16 \u00b7 Low sample: 5 leads, 1 test rides, 20 model calls. Treat percentages as directional, not significant._\n\n> AI narrative unavailable (model returned no usable narrative) \u2014 numbers and deterministic summary only.\n\n## Key patterns\n\n- 5 leads ingested; 1 test rides booked (20.0% lead-to-test-ride).\n- Median first response 0.02 seconds across 6 replies.\n- Top objection: range (1 conversations).\n\n## Problems\n\n- 0 follow-ups sent and 0 replies, a 0.0% reply rate.\n- Loss reasons are not being recorded \u2014 the biggest analytical gap right now.\n- 0 guardrail flags and 1 tool errors need review.\n\n## Recommended actions\n\n- **Build an objection play for 'range' in the KB.** \u2014 metric: 1 conversations; expected impact: Fewer repeat objections, faster qualification.\n- **Tighten the follow-up cadence for leads that replied but did not book.** \u2014 metric: 0.0% follow-up reply rate; expected impact: More test rides from the same lead volume.\n- **Review every guardrail flag and add the failing case to the eval set.** \u2014 metric: 0 flags; expected impact: Lower hallucination rate next run.\n\n## Funnel\n\n| Stage | Count | % of leads |\n|---"
+        "markdown_preview": "# Daily report \u2014 2026-12-15\n\n_Ather Energy \u00b7 generated 2026-12-14 19:45 \u00b7 Low sample: 5 leads, 1 test rides, 20 model calls. Treat percentages as directional, not significant._\n\n> AI narrative unavailable (model returned no usable narrative) \u2014 numbers and deterministic summary only.\n\n## Key patterns\n\n- 5 leads ingested; 1 test rides booked (20.0% lead-to-test-ride).\n- Median first response 0.03 seconds across 6 replies.\n- Top objection: range (1 conversations).\n\n## Problems\n\n- 0 follow-ups sent and 0 replies, a 0.0% reply rate.\n- Loss reasons are not being recorded \u2014 the biggest analytical gap right now.\n- 0 guardrail flags and 1 tool errors need review.\n\n## Recommended actions\n\n- **Build an objection play for 'range' in the KB.** \u2014 metric: 1 conversations; expected impact: Fewer repeat objections, faster qualification.\n- **Tighten the follow-up cadence for leads that replied but did not book.** \u2014 metric: 0.0% follow-up reply rate; expected impact: More test rides from the same lead volume.\n- **Review every guardrail flag and add the failing case to the eval set.** \u2014 metric: 0 flags; expected impact: Lower hallucination rate next run.\n\n## Funnel\n\n| Stage | Count | % of leads |\n|---"
       }
     },
     {
       "step": "admin_auth_enforced",
       "ok": true,
-      "duration_ms": 3.1,
+      "duration_ms": 3.9,
       "detail": {
         "unauthorised_status": 401
       }
@@ -141,7 +141,7 @@
     {
       "step": "chat_ui_served",
       "ok": true,
-      "duration_ms": 8.1,
+      "duration_ms": 8.4,
       "detail": {
         "status": 200
       }
@@ -149,7 +149,7 @@
     {
       "step": "lead_list_readable",
       "ok": true,
-      "duration_ms": 6.3,
+      "duration_ms": 8.2,
       "detail": {
         "leads": 5
       }

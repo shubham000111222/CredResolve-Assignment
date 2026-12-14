@@ -1,4 +1,4 @@
-.PHONY: dashboard help install up down logs seed index test lint fmt cov coverage ci eval eval-smoke e2e benchmark report economics demo demo-all demo-data demo-talk api-docs migrate clean
+.PHONY: dashboard demo-transcript help install up down logs seed index test lint fmt cov coverage ci eval eval-smoke e2e benchmark report economics demo demo-all demo-data demo-talk api-docs migrate clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -60,6 +60,9 @@ benchmark: ## Retrieval / report / concurrency benchmark -> docs/results/benchma
 
 economics: ## Unit economics from real llm_calls -> docs/results/unit_economics.{json,md}
 	$(PY) -m scripts.unit_economics
+
+demo-transcript: ## Regenerate the readable transcript of all seven scenarios
+	$(PY) -m scripts.demo_transcript
 
 demo: ## Create the 7 demo scenarios and print links
 	$(PY) -m scripts.demo_scenarios

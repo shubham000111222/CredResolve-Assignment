@@ -202,6 +202,13 @@ async function sendMessage(text) {
           renderTrace(payload);
           if (payload.lead) { state.lead = payload.lead; renderChips(); renderLeads(); }
           if (payload.opt_out) addBubble("Opt-out recorded: DND set, pending follow-ups cancelled, no further outbound.", "system");
+          if (!payload.reply && payload.blocked) {
+            bubble.remove();
+            addBubble(
+              "No message sent: this customer asked us not to contact them, so outbound is " +
+              "blocked (do-not-contact). Their message is still logged for a human.",
+              "system");
+          }
         }
       }
     }
