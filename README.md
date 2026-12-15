@@ -128,6 +128,50 @@ cp .env.example .env                               # Windows: copy .env.example 
 `docker compose up` is the third way — written, but never built here (no Docker daemon), which is
 why the compose file is statically tested instead of trusted.
 
+#### What you need
+
+| | Needed for | Notes |
+|---|---|---|
+| Python 3.11+ | everything | `python3 --version`; `python3.11 -m venv .venv` if your default is older |
+| `make` | the short commands | optional — the block above is the same thing |
+| Docker | `docker compose up` only | not exercised here (no daemon); the compose file is statically tested |
+| Node 20+ | `make screenshots` only | the app itself never needs Node |
+| An API key | a hosted model | without one you get the offline mock, which is the default and is fully functional |
+
+#### Where things appear once it is running
+
+| URL | What |
+|---|---|
+| http://localhost:8000/ | chat UI — lead switcher, suggestions, and the turn trace |
+| http://localhost:8000/docs | Swagger UI. Its assets load from a CDN, so offline read [`docs/api.md`](docs/api.md) or `/openapi.json` instead |
+| http://localhost:8000/inbox | the simulated outbox: every message that "was sent" |
+| http://localhost:8000/healthz · `/readyz` | liveness · readiness (DB reachable) |
+| http://localhost:8501/ | the ten-page operations dashboard (second shell) |
+
+Admin endpoints need `X-Admin-Token` — `demo-admin-token` from `.env.example` unless you change it.
+Everything configurable lives in `.env` (keys, provider, outbound mode, ports) and `config/*.json`
+(policy, catalog, scoring weights); both are covered in [section 14](#14-configuration-and-hot-edits),
+and the catalog and policy can be hot-edited at runtime without a restart.
+
+#### Checks worth running after setup
+
+```bash
+make test        # 352 tests, ~45 s
+make lint        # ruff + black, the same gate CI runs
+make ci          # everything CI does: lint, tests, migrations, KB index, e2e, eval gate
+```
+
+#### If something goes wrong
+
+| Symptom | Cause and fix |
+|---|---|
+| `make: command not found` | use the raw commands above; `brew install make` on macOS, or run them in Git Bash on Windows |
+| `Address already in use` on :8000 | something else owns the port — `uvicorn app.main:app --port 8001`; the dashboard reads the database directly, so it needs no change |
+| Dashboard empty or blank | it reads the same SQLite file; run `make seed` first, and `make demo-data` for a week of history |
+| Odd schema errors after a pull | the local database predates a migration: `make clean` (deletes `data/runtime/`), then `make migrate && make seed` |
+| Chat replies look canned | that is the offline mock — check the badge in the sidebar; set a key in `.env` for a real model |
+| Want Postgres instead of SQLite | `DATABASE_URL=postgresql+psycopg://…` in `.env`, `make migrate`, then `make pg-verify` to prove the path against a real server |
+
 To populate the dashboard and report with a week of activity in one command, run
 `make demo-all` (seed → replay → demo conversations → report). The individual steps:
 
