@@ -82,12 +82,18 @@ RESALE_RE = re.compile(r"\b(resale|resell|second hand|exchange value)\b", re.I)
 EXCHANGE_RE = re.compile(r"\b(exchange|old scooter|purani)\b", re.I)
 TESTRIDE_RE = re.compile(r"\b(test ?ride|test-ride|trial|try it|book.*ride|slot)\b", re.I)
 BOOKING_RE = re.compile(r"\b(book|confirm|yes|haan|ha|ok|okay|sure|done|reserve)\b", re.I)
+# Asking for a ride, as opposed to merely agreeing with something: "book it", "reserve a slot".
+# BOOKING_RE cannot be used for this — it contains "confirm" and "yes", so "confirm the 0% loan,
+# no paperwork" read as a booking request and the agent tried to book a test ride.
+_BOOK_INTENT_RE = re.compile(r"\b(book|books|booking|reserve|slot|test ride)\b", re.I)
 # Only a short, clearly affirmative message counts as accepting an offered slot.
 _AFFIRM_RE = re.compile(
     r"^\s*(yes|yeah|yep|ok|okay|sure|haan|ha|confirm|book it|done|that works|works)\b|"
     r"\b(10|11|12|3|4|5|6)\s*(am|pm)\b.*\b(works|ok|fine|good)\b|"
     r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|"
-    r"morning|afternoon|evening)\b.*\b(works|ok|fine|good|book|let'?s do)\b",
+    r"morning|afternoon|evening)\b.*\b(works|ok|fine|good|book|let'?s do)\b|"
+    r"\b(first|second|1st|2nd) (one|slot)\b|"
+    r"\b(that|this|it) works\b|\bsounds good\b|\bgo ahead\b|\bplease book\b",
     re.I,
 )
 DISCOUNT_RE = re.compile(
@@ -114,12 +120,69 @@ TIME_RE = re.compile(
 )
 
 
-def _product_from(text: str) -> str | None:
-    lowered = text.lower()
-    for alias, pid in PRODUCT_ALIASES:
-        if alias in lowered:
-            return pid
+_DAY_NAMES = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+
+def _lead_block(messages: list[Any]) -> str:
+    """The lead line of the system prompt, which carries the customer's city."""
+    for message in messages[:1]:
+        content = str(
+            message.get("content") if isinstance(message, dict) else getattr(message, "content", "")
+        )
+        for line in content.splitlines():
+            if line.startswith("Name:") and "City:" in line:
+                return line
+    return ""
+
+
+def _city_from(text: str) -> str | None:
+    """A city we actually run test rides in, if the message names one."""
+    lowered = (text or "").lower()
+    for city in business()["test_ride"]["cities"]:
+        if str(city).lower() in lowered:
+            return str(city)
     return None
+
+
+def _requested_day(text: str) -> str | None:
+    """The weekday a message asks for, if it names one ("this Saturday", "Sunday morning")."""
+    lowered = (text or "").lower()
+    for day in _DAY_NAMES:
+        if day in lowered:
+            return day
+    return None
+
+
+def _slot_day(iso: str | None) -> str | None:
+    if not iso:
+        return None
+    try:
+        from datetime import datetime
+
+        return datetime.fromisoformat(str(iso).replace("Z", "+00:00")).strftime("%A").lower()
+    except ValueError:
+        return None
+
+
+def _product_from(text: str) -> str | None:
+    """The product a message is *about*, not merely the first one it happens to name.
+
+    "I'm comparing the 450X and the Rizta — what does the 450X cost?" is a question about the
+    450X. Ranking by how often a product is mentioned, then by where it first appears, keeps
+    the answer on the thing being asked about instead of the first alias in the table.
+    """
+    lowered = text.lower()
+    best: tuple[int, int, int, str] | None = None
+    for alias, pid in PRODUCT_ALIASES:
+        position = lowered.find(alias)
+        if position == -1:
+            continue
+        # Rank: most mentions, then earliest, then the *longest* alias — "Rizta Z" must beat the
+        # plain "Rizta" that is a prefix of it, or the answer describes the wrong variant.
+        rank = (-lowered.count(alias), position, -len(alias), pid)
+        if best is None or rank < best:
+            best = rank
+    return best[3] if best else None
 
 
 def _inr(value: Any) -> str:
@@ -226,7 +289,15 @@ class MockPolicy:
                 return self._plain_reply(user_text), []
             return "", [ToolCallRequest(id=f"mock-{available}-{name}", name=name, arguments=args)]
 
-        default_city = business()["brand"]["default_city"]
+        # The customer's city beats the default, and so does the city on their lead: "a test ride
+        # this Saturday in Kochi" asked about Kochi, and answering with Bengaluru slots is a wrong
+        # answer, not a helpful default. The lead's city is the second-best guess when the message
+        # itself is just "the first one works".
+        default_city = (
+            _city_from(user_text)
+            or _city_from(_lead_block(messages))
+            or business()["brand"]["default_city"]
+        )
 
         if RECALL_RE.search(user_text):
             return self._recall_reply(messages), []
@@ -279,9 +350,13 @@ class MockPolicy:
                 "first? The booking amount only applies once a booking exists.",
                 [],
             )
-        # Accepting an offered time ("yes, 10 am works") means: fetch slots, then book.
+        # Accepting an offered time ("yes, 10 am works", "the first one works, book it please")
+        # means: fetch slots, then the next step books the chosen one. The slots have to be
+        # re-fetched because the offer was text in the reply, not a replayed tool result.
         if _AFFIRM_RE.search(user_text) and (
-            TIME_RE.search(user_text) or len(user_text.split()) <= 4
+            TIME_RE.search(user_text)
+            or _BOOK_INTENT_RE.search(user_text)
+            or len(user_text.split()) <= 4
         ):
             return call(
                 "check_test_ride_slots", {"city": default_city, "date_range": "next_3_days"}
@@ -568,7 +643,21 @@ class MockPolicy:
                     )
             elif tool == "check_test_ride_slots":
                 slots = data.get("slots") or []
-                if slots:
+                asked = _requested_day(self._last_user_text(messages))
+                matching = [s for s in slots if _slot_day(s.get("start")) == asked] if asked else []
+                if asked and not matching and slots:
+                    # The customer named a day and nothing on that day is free. Saying "I have
+                    # these free" and moving on quietly implies the day was honoured.
+                    options = ", ".join(
+                        f"{self._pretty(s['start'])} at {s['location']}" for s in slots[:2]
+                    )
+                    parts.append(
+                        f"I don't have this {asked} free, sorry — the nearest slots are "
+                        f"{options}. Shall I take one of those, or ask the experience centre to "
+                        "call you when a weekend slot opens? The ride takes about 45 minutes and "
+                        "you'll need a valid two-wheeler licence."
+                    )
+                elif slots:
                     options = ", ".join(
                         f"{self._pretty(s['start'])} at {s['location']}" for s in slots[:2]
                     )
@@ -583,7 +672,7 @@ class MockPolicy:
                     )
             elif tool == "book_test_ride":
                 parts.append(
-                    f"Booked: {data.get('product_id')} test ride on "
+                    f"Booked: {data.get('product_name') or data.get('product_id')} test ride on "
                     f"{self._pretty(data.get('slot_start'))} "
                     f"at {data.get('location')}, booking #{data.get('booking_id')}. You'll get a "
                     "confirmation and a reminder the day before. Carry your licence."

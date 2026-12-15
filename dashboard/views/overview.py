@@ -72,12 +72,11 @@ def render() -> None:
         )
         st.subheader("Objections")
         if a["objections"]:
-            labels = [row["category"] for row in a["objections"]]
-            counts = [row["count"] for row in a["objections"]]
-            st.bar_chart(
-                {"conversations": counts}, x_label="", y_label="", horizontal=True, height=220
-            )
-            st.caption("Categories: " + ", ".join(labels))
+            import pandas as pd
+
+            frame = pd.DataFrame(a["objections"]).rename(columns={"count": "conversations"})
+            # Plot the category names, not a RangeIndex — the bars were labelled 0, 1, 2 before.
+            st.bar_chart(frame, x="category", y="conversations", horizontal=True, height=220)
         else:
             st.info("No objections recorded yet.")
 

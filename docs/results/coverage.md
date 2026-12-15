@@ -6,29 +6,29 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 
 | Metric | Value |
 |---|---:|
-| Overall line coverage | **89.2%** |
-| Statements | 4984 |
-| Covered | 4448 |
-| Missing | 536 |
+| Overall line coverage | **89.6%** |
+| Statements | 5024 |
+| Covered | 4499 |
+| Missing | 525 |
 
 ## Weakest modules first
 
 | Module | Lines | Covered | Missing | % |
 |---|---:|---:|---:|---:|
-| `app/agent/mock_llm.py` | 343 | 235 | 108 | 68.5 |
 | `app/postprocess.py` | 16 | 11 | 5 | 68.8 |
 | `app/ingestion/normalize.py` | 96 | 70 | 26 | 72.9 |
 | `app/scoring/predict.py` | 52 | 38 | 14 | 73.1 |
 | `app/agent/tool_impl.py` | 65 | 48 | 17 | 73.8 |
+| `app/agent/mock_llm.py` | 382 | 284 | 98 | 74.3 |
 | `app/followups/worker.py` | 107 | 82 | 25 | 76.6 |
 | `app/api/leads.py` | 40 | 31 | 9 | 77.5 |
 | `app/ingestion/csv_loader.py` | 59 | 47 | 12 | 79.7 |
 | `app/policy_store.py` | 83 | 67 | 16 | 80.7 |
 | `app/agent/tools.py` | 80 | 65 | 15 | 81.2 |
 | `app/agent/orchestrator.py` | 204 | 168 | 36 | 82.4 |
-| `app/analysis/heuristics.py` | 100 | 83 | 17 | 83.0 |
 | `app/analysis/taxonomies.py` | 18 | 15 | 3 | 83.3 |
 | `app/rag/embeddings.py` | 67 | 56 | 11 | 83.6 |
+| `app/analysis/heuristics.py` | 100 | 84 | 16 | 84.0 |
 | `app/admin/routes.py` | 129 | 109 | 20 | 84.5 |
 | `app/db/migrations/env.py` | 27 | 23 | 4 | 85.2 |
 | `app/channels/whatsapp_twilio.py` | 28 | 24 | 4 | 85.7 |
@@ -50,8 +50,8 @@ Coverage shows which code the tests reach. It says nothing about whether the tes
 | `app/reporting/insights.py` | 65 | 59 | 6 | 90.8 |
 | `app/api/chat.py` | 77 | 70 | 7 | 90.9 |
 | `app/db/session.py` | 87 | 80 | 7 | 92.0 |
-| `app/agent/router.py` | 40 | 37 | 3 | 92.5 |
 | `app/followups/policy_engine.py` | 96 | 89 | 7 | 92.7 |
+| `app/agent/router.py` | 41 | 38 | 3 | 92.7 |
 | `app/admin/scenarios.py` | 31 | 29 | 2 | 93.5 |
 | `app/channels/router.py` | 47 | 44 | 3 | 93.6 |
 | `app/rag/retriever.py` | 111 | 104 | 7 | 93.7 |

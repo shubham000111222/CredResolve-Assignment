@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from app.db.models import Lead
-from app.settings import models_config
+from app.settings import get_settings, models_config
 
 COMPLEX_OBJECTION_HINTS = (
     "competitor",
@@ -35,8 +35,15 @@ class RoutingDecision:
     signals: dict[str, Any] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
+        # Which model was *preferred*, and which one actually served the turn, are different
+        # facts. Without provider credentials the offline double answers, and a trace that only
+        # showed "gpt-4o-mini" would be describing a call that never happened.
+        offline = not get_settings().has_real_llm
         return {
             "model": self.model_spec,
+            "served_by": (
+                {"provider": "mock", "model": "mock (offline)"} if offline else self.model_spec
+            ),
             "reason": self.reason,
             "escalated": self.escalated,
             "signals": self.signals,

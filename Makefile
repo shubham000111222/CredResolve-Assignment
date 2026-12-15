@@ -1,4 +1,6 @@
-.PHONY: dashboard demo-transcript help install up down logs seed index test lint fmt cov coverage ci eval eval-smoke e2e benchmark report economics demo demo-all demo-data demo-talk api-docs migrate clean
+NODE_MODULES ?= node_modules
+
+.PHONY: screenshots dashboard demo-transcript help install up down logs seed index test lint fmt cov coverage ci eval eval-smoke e2e benchmark report economics demo demo-all demo-data demo-talk api-docs migrate clean
 
 PY := .venv/bin/python
 PIP := .venv/bin/pip
@@ -65,6 +67,12 @@ models: ## Compare chat models + embedders -> docs/results/model_comparison.md
 labels: ## Sample 20 real turns for human/judge calibration (labels left blank by design)
 	$(PY) -m scripts.sample_human_labels
 
+screenshots: ## Re-take the README screenshots (needs puppeteer-core + @sparticuz/chromium)
+	$(PY) -m scripts.screenshots --node-modules $(NODE_MODULES)
+
+pg-verify: ## Apply the DDL + migrations + HTTP suite to a real PostgreSQL (needs pgserver)
+	$(PY) -m scripts.pg_verify
+
 schemas: ## Render the Postgres DDL and the calibration plot (no server, no plotting dep)
 	$(PY) -m scripts.postgres_ddl
 	$(PY) -m scripts.calibration_plot
@@ -104,6 +112,8 @@ ci: ## Replicate .github/workflows/ci.yml locally (throwaway database)
 	DATABASE_URL=sqlite:///./data/runtime/ci_local.db $(PY) -m scripts.reindex_kb
 	$(PY) -m scripts.e2e_smoke
 	$(PY) -m eval.run_eval --config eval/configs/ci_smoke.yaml --gate
+	$(PY) -m eval.golden_qa --gate-grounding
+	$(PY) -m eval.simulator
 
 demo-talk: ## Play demo conversations into the DB so the console has real state
 	$(PY) -m scripts.demo_conversations

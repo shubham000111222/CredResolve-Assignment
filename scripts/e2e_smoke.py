@@ -37,9 +37,27 @@ def _step(name: str, fn) -> dict:
         }
 
 
-def main() -> int:
-    tmp = Path(tempfile.mkdtemp(prefix="aria-e2e-")) / "e2e.db"
-    os.environ["DATABASE_URL"] = f"sqlite:///{tmp}"
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="End-to-end HTTP smoke test")
+    parser.add_argument(
+        "--database-url",
+        default=None,
+        help="run against this database (default: a throwaway SQLite file)",
+    )
+    parser.add_argument(
+        "--out",
+        default=None,
+        help="artefact path (default: docs/results/e2e_smoke.json)",
+    )
+    args = parser.parse_args(argv)
+
+    if args.database_url:
+        os.environ["DATABASE_URL"] = args.database_url
+    else:
+        tmp = Path(tempfile.mkdtemp(prefix="aria-e2e-")) / "e2e.db"
+        os.environ["DATABASE_URL"] = f"sqlite:///{tmp}"
     os.environ["ADMIN_TOKEN"] = "e2e-token"
     os.environ["OUTBOUND_MODE"] = "simulated"
 
@@ -217,13 +235,15 @@ def main() -> int:
         "steps": steps,
     }
     RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / "e2e_smoke.json").write_text(json.dumps(payload, indent=2))
+    out = Path(args.out) if args.out else RESULTS / "e2e_smoke.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=2))
 
     for step in steps:
         print(f"{'PASS' if step['ok'] else 'FAIL'}  {step['step']:<22} {step['duration_ms']} ms")
         if not step["ok"]:
             print(f"      {step['error']}")
-    print(f"{passed}/{len(steps)} steps passed · wrote docs/results/e2e_smoke.json")
+    print(f"{passed}/{len(steps)} steps passed · wrote {out}")
     return 0 if passed == len(steps) else 1
 
 

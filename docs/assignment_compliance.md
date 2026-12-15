@@ -86,13 +86,13 @@ hosted-model surface is not.** Of the 65 rows below, **54 are done, 7 partial, 3
 |---|---|---|---|
 | F1 | Golden product QA, 50+ with expected facts | **Done** | `eval/golden_qa.jsonl` (50, generated from the catalogue), runner + `docs/results/golden_qa.md`: **96% accuracy, 100% grounding** |
 | F2 | Persona simulation, 20+ personas incl. Hinglish/rude/fleet | **Done** (scripted) / **Not run** (LLM-played) | `eval/personas/*.yaml` (20) + `eval/simulator.py`: **20/20 pass** (`docs/results/personas.md`). `--llm` mode (model plays the customer) is wired and reports `not_run` without a key |
-| F3 | Judge with rubric, judge ≠ agent model | **Partial** | `eval/rubrics.yaml` + `eval/judge.py` (dimension weights, hard fails). Judge **Not yet run** — no key |
-| F4 | Judge–human agreement (kappa) | **Partial** | `eval/human_labels.csv` (20 sampled turns, **labels intentionally blank**), `judge.agreement()` computes kappa. Needs a human to score 20 rows |
+| F3 | Judge with rubric, judge ≠ agent model | **Partial** | `eval/rubrics.yaml` + `eval/judge.py`: dimension weights, hard fails, weighted score recomputed from dimensions. The plumbing is now tested with a stub client (`tests/unit/test_judge_path.py`: prose instead of JSON, out-of-scale scores, skipped dimensions). Judge scores themselves **Not yet run** — no key |
+| F4 | Judge–human agreement (kappa) | **Partial** | `eval/judge_agreement.py` reads `eval/human_labels.csv`, reports pairs, observed agreement and Cohen's kappa, and writes `docs/results/judge_agreement.md`. Current status: **not_run, 0 of 20 labelled** — the labels are a human's job |
 | F5 | Metrics: accuracy, hallucination, qualification, objection, conversion, compliance, cost, latency | **Done** | `docs/results/eval_summary.md`, `golden_qa.md`, `benchmark.md`, `unit_economics.md` |
 | F6 | Chaos: provider down, both down, timeout, malformed JSON, tool error, DB slow, embeddings down | **Done** | `tests/integration/test_chaos.py` (8 tests) asserting graceful behaviour **and** AI Ops visibility |
 | F7 | Improvement loop demonstrated with real runs | **Done** | retrieval 75% → **90%** top-1, 0 regressions: `app/rag/retriever.py:expand_query`, `eval/compare.py`, `docs/results/eval_before_after.md` |
 | F8 | `mine_failures.py` grows the eval set from real failures | **Done** | `eval/mine_failures.py` → 38 candidates from 200 turns (`docs/results/mined_failures.json`) |
-| F9 | CI gate on opt-out/discount compliance + verifier tests | **Done** | `.github/workflows/ci.yml` + `eval/configs/ci_smoke.yaml --gate` |
+| F9 | CI gate on opt-out/discount compliance + verifier tests | **Done** | `.github/workflows/ci.yml`: `ci_smoke.yaml --gate` (compliance), `golden_qa --gate-grounding` (no untraceable number, any provider), `eval.simulator` (20 personas) |
 | F10 | Benchmarks: 2-3 chat models + 2 embedders on a fixed turn set | **Partial** | `benchmarks/compare_models.py` runs the fixed 12-turn set and **writes `not_run` for keyed models**; mock measured (p50 74 ms). Real comparison needs keys |
 
 ## G. Demo, security, economics, deployment
@@ -103,10 +103,10 @@ hosted-model surface is not.** Of the 65 rows below, **54 are done, 7 partial, 3
 | G2 | `OWNERSHIP.md` playbook for live changes | **Done** | `docs/OWNERSHIP.md` (12 sections, exact files/commands) |
 | G3 | Secrets in env, admin token, rate limit, PII masking, audit | **Done** | `observability.mask_pii`, `rate_limit`, `audit_log`; `docs/security_privacy.md` |
 | G4 | Unit economics from real `llm_calls` + sensitivity | **Done** | `docs/unit_economics.md` (₹0.33/conversation, sensitivity table) |
-| G5 | Docker + compose + render.yaml + health checks | **Partial** | files written and documented; **never built** (no Docker daemon in this environment) |
+| G5 | Docker + compose + render.yaml + health checks | **Partial** | files written and now **statically tested** (`tests/unit/test_deployment_files.py`: services, migrate-seed-index command, `/healthz` wiring, blueprint env vars against `Settings`, image contents). The API container had **no healthcheck** until that test was written; it does now. Still **never built** — no Docker daemon here |
 | G6 | Live URLs in README | **Not run** | `<<PASTE_RENDER_URL>>` placeholder; nothing deployed |
-| G7 | Screenshots via Playwright | **Missing** | `pip install playwright` works; the **browser download is blocked** (verified again: `Failed to download Chrome for Testing`). No image is claimed; `docs/limitations.md` #14 |
-| G8 | Postgres + pgvector path | **Partial** | compose uses `pgvector/pgvector:pg16`; embeddings are stored as JSON (ADR-002). The schema now compiles through the PostgreSQL dialect (`docs/results/postgres_schema.sql`, 23 tables, drift-tested) — but **no server was run here**, and the vector column is not implemented |
+| G7 | Screenshots via Playwright | **Done, by a different browser** | Playwright's own CDN is blocked here (`Failed to download Chrome for Testing`), so `make screenshots` drives the Chromium bundled in `@sparticuz/chromium` via `puppeteer-core`: real UI, real turns, six PNGs in `docs/screenshots/` (`scripts/screenshots.py`). Drop-in replacement when a browser is available |
+| G8 | Postgres + pgvector path | **Partial** | compose uses `pgvector/pgvector:pg16`; embeddings are stored as JSON (ADR-002). The schema compiles (`docs/results/postgres_schema.sql`, 23 tables, drift-tested) **and now runs**: `scripts/pg_verify.py` applies that DDL to a real PostgreSQL server, runs `alembic upgrade head` on a clean database, and passes the 13-step HTTP suite on it — 8/8 DDL checks (`docs/results/postgres_verify.md`). Still missing: the actual `vector` column + ANN index |
 | G9 | Voice (Whisper/TTS) stretch | **Missing** | deliberately out of scope; recorded as stretch |
 
 ## H. README
@@ -114,7 +114,7 @@ hosted-model surface is not.** Of the 65 rows below, **54 are done, 7 partial, 3
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
 | H1 | Title, value prop, badges, live links, 60-second TL;DR | **Partial** | all present except a real live URL |
-| H2 | Hero GIF / screenshot | **Missing** | no browser automation (G7); README says so in place of a fake image |
+| H2 | Hero GIF / screenshot | **Done** | `docs/screenshots/hero.gif` — eight seconds of the console captured as a DevTools screencast (real frame timings, ~2 MB) — plus six stills, all leading the README (section 0), all reproducible with `make screenshots`. A *narrated* video is still not made |
 | H3 | Feature list mapped to the brief's checklist | **Done** | `README.md` §1 and this document |
 | H4 | Architecture diagram + "LLM decides, code enforces" | **Done** | README §3, `docs/architecture.md` |
 | H5 | Model selection and benchmark tables | **Done** | `docs/models.md`, `docs/results/model_comparison.md` |
@@ -131,7 +131,7 @@ real retrieval improvement (75% → 90% top-1, no regressions), `compare_models.
 Postgres DDL compile + drift test, `docs/OWNERSHIP.md`, `docs/models.md`,
 `docs/unit_economics.md`, `human_labels.csv` (sample only), and Make targets for all of it.
 
-Six product defects were found by building those, and fixed:
+Ten product defects were found by building those, and fixed:
 
 1. A named product plus a fact keyword (*top speed, battery, warranty, charging*) went to the
    generic discovery question instead of the catalogue — golden QA measured **34% → 96%**
@@ -146,6 +146,17 @@ Six product defects were found by building those, and fixed:
    found by the ready-to-book persona.
 6. The retrieval ranker returned the top-scoring chunk of the right document rather than the
    chunk that answers the question; the mock now reranks the retrieved chunks on overlap.
+7. A question naming two scooters ("comparing the 450X and the Rizta — what does the 450X
+   cost?") was answered about whichever came first in the alias table. Found in a screenshot;
+   the product mentioned most often now wins, ties broken by first mention.
+8. The trace reported `gpt-4o-mini` as the model while the offline double answered. It now
+   carries `served_by`, so a recorded run cannot claim a call that never happened.
+9. A named day was silently swapped: "a test ride this Saturday" was answered with Wednesday
+   slots and no remark, and the requested *city* was ignored in favour of the brand default.
+   Both are now honoured, and an unavailable day is stated out loud.
+10. "The first one works, book it please" never booked — the acceptance fell through to
+    qualification. Fixed, along with the reverse miss it exposed: `BOOKING_RE` contains
+    *confirm*, so "confirm the 0% loan, no paperwork" was read as a booking request.
 
 Still genuinely open:
 
@@ -153,11 +164,13 @@ Still genuinely open:
   suite cannot be passed off as an improvised one.
 - **Judge, cross-model benchmark, billed cost** (F3, F10) — code paths exist, results are
   `not_run`.
-- **Screenshots, hero GIF, live URLs** (G6, G7, H2) — `pip install playwright` succeeds but
-  the browser download is blocked; no deploy account exists.
+- **A narrated video** (H2) — the hero GIF and six stills exist (`make screenshots`); there is
+  no voice-over recording.
+- **Live URLs** (G6) — nothing deployed; no hosting account exists here.
 - **Human labels** (F4) — 20 turns sampled, labels blank; that is a human's job, not mine.
-- **A running Postgres/pgvector** (G8) — the DDL compiles and is drift-tested, but no server
-  was available, and the embedding column is still JSON rather than `vector`.
+- **pgvector** (G8) — plain Postgres now runs end-to-end via `scripts/pg_verify.py` (DDL,
+  migrations, 13-step HTTP suite, rows verified); the embedding column is still JSON rather
+  than `vector`.
 - **Files over 300 lines** (A7) — `orchestrator.py`, `tool_actions.py`, `mock_llm.py`.
 - **Repo name** — the brief names `ai-sales-agent-ather`; this repo is
   `CredResolve-Assignment`. Renaming is a GitHub setting, not a code change.

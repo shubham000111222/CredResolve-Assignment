@@ -69,3 +69,68 @@ def test_a_day_part_picks_the_matching_slot():
 def test_one_broken_plan_question_does_not_crash_the_router():
     assert mock_llm._plan_guess("") is None
     assert mock_llm._plan_guess("is the boot big enough") is None
+
+
+def test_the_product_being_asked_about_wins_over_the_first_one_named():
+    # Seen in a real turn: "comparing the 450X and the Rizta — what does the 450X cost?" used to
+    # answer about the Rizta, because "_product_from" took the first alias in the table.
+    text = "Hi, I'm comparing the 450X and the Rizta. What does the 450X cost?"
+
+    assert mock_llm._product_from(text) == "ather-450x"
+
+
+def test_an_even_mention_picks_the_one_raised_first():
+    assert mock_llm._product_from("is the rizta or the 450x better for me?") == "rizta-s"
+    assert mock_llm._product_from("Ather 450 Apex vs 450X?") == "ather-450-apex"
+    assert mock_llm._product_from("no idea yet") is None
+
+
+def test_naming_a_day_that_is_not_free_is_said_out_loud():
+    """Seen in the README capture: "this Saturday" answered with Wednesday slots and no remark."""
+    from app.agent.mock_llm import MockPolicy
+
+    policy = MockPolicy.__new__(MockPolicy)
+    messages = [{"role": "user", "content": "Bengaluru. I can do a test ride this Saturday."}]
+    results = [
+        {
+            "ok": True,
+            "tool": "check_test_ride_slots",
+            "data": {
+                "slots": [
+                    {"start": "2026-12-16T10:00:00+05:30", "location": "Bengaluru"},
+                    {"start": "2026-12-16T11:00:00+05:30", "location": "Bengaluru"},
+                ]
+            },
+        }
+    ]
+
+    reply = policy._finalise(messages, results)
+
+    assert "don't have this saturday" in reply.lower()
+    assert "Wed 16 Dec" in reply
+
+
+def test_a_matching_day_still_gets_the_plain_offer():
+    from app.agent.mock_llm import MockPolicy
+
+    policy = MockPolicy.__new__(MockPolicy)
+    messages = [{"role": "user", "content": "Saturday works, Bengaluru."}]
+    results = [
+        {
+            "ok": True,
+            "tool": "check_test_ride_slots",
+            "data": {"slots": [{"start": "2026-12-19T10:00:00+05:30", "location": "Bengaluru"}]},
+        }
+    ]
+
+    reply = policy._finalise(messages, results)
+
+    assert "I have these free" in reply
+    assert "don't have this saturday" not in reply.lower()
+
+
+def test_a_variant_name_beats_its_own_prefix():
+    """ "Rizta Z" must not be answered with the Rizta S: the shorter alias is a prefix."""
+    assert mock_llm._product_from("What is the ex-showroom price of the Rizta Z?") == "rizta-z"
+    assert mock_llm._product_from("and the Rizta S?") == "rizta-s"
+    assert mock_llm._product_from("the 450 Apex please") == "ather-450-apex"

@@ -47,6 +47,15 @@ dev = [
   "ruff>=0.5",
   "black>=24.4",
 ]
+# `make screenshots`: unpack the bundled Chromium libraries and post-process the PNGs.
+shots = [
+  "brotli>=1.1",
+]
+# `make pg-verify`: runs the Postgres path for real (wheel bundles PostgreSQL binaries).
+pg = [
+  "pgserver>=0.1",
+  "psycopg[binary]>=3.1",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

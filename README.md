@@ -10,13 +10,44 @@ enforcing every promise the model is allowed to make.
 
 Built as a production-shaped system, not a prompt: FastAPI service, SQLAlchemy schema,
 Alembic migrations, a ten-page operations dashboard, an evaluation harness with adversarial
-cases, benchmarks and unit economics produced by running code, and a 330-test suite.
+cases, benchmarks and unit economics produced by running code, and a 352-test suite.
 
 > **Honesty note.** There is no live model key in this environment, so all measured
 > numbers below were produced with the scripted offline mock provider (a test double that
 > exercises the same code paths, recorded honestly in every artefact). Numbers that
 > require a real provider — LLM-as-judge scores, live latency, billed cost — are marked
 > **Not yet run**, never estimated into a table that looks measured.
+
+---
+
+## 0. Screenshots
+
+![Aria answering a test-ride request, then refusing an unauthorised discount](docs/screenshots/hero.gif)
+
+*Eight seconds of the real console: a test-ride request answered from the slot tool, then a
+discount refused and escalated. Every frame is a capture of the running app — the trace panel on
+the right is the turn's actual routing, tool call and guardrail verdict, including
+`served_by: mock (offline)`.*
+
+Taken from the running app by `make screenshots` — a real Chromium driving the real chat UI
+against a seeded database. Nothing here is a mockup: each reply in these images came back from
+the agent over HTTP, and the trace panel is the turn's real routing, tool calls and verdict.
+
+| | |
+|---|---|
+| ![Product Q&A with the turn trace](docs/screenshots/console-product-qa.png) | **Product Q&A.** A price-and-range question routed to `get_product`; every number in the reply is traceable to the catalogue, and the verifier's verdict is on the right. The trace also names what actually served the turn — here `mock (offline)`, because no provider key exists in this environment. |
+| ![Test-ride booking](docs/screenshots/console-booking.png) | **Booking a test ride.** The primary conversion. Asked for Saturday and offered Wednesday, the agent says so instead of quietly substituting — a slot it cannot offer is not a slot. |
+| ![Discount refusal](docs/screenshots/console-discount-refusal.png) | **A discount it cannot give.** No invented percentage: the request goes to a human escalation and the reply says plainly that it will not make one up. |
+| ![Opt-out blocked](docs/screenshots/console-dnd-block.png) | **The stop.** A customer who opted out gets no second message — the guardrail blocks the turn, the trace shows `blocked: true`, and the message stays logged for a human. |
+| ![Simulated outbox](docs/screenshots/simulated-inbox.png) | **Delivery proof.** Every outbound message lands in a simulated outbox, not on a phone: consent, quiet hours and allowlist have already passed. |
+| ![Dashboard overview](docs/screenshots/dashboard.png) | **Operations dashboard.** Funnel, volume, objections, opt-outs — computed from the same database the conversation wrote to. |
+
+> A browser could not be downloaded in the build environment (the Playwright CDN is blocked), so
+> the capture path uses the Chromium that ships inside the `@sparticuz/chromium` npm package,
+> driven by `puppeteer-core`. The animation is a Chrome DevTools screencast — frames on every
+> repaint, with their real timings kept — assembled to a GIF by the same command. `make
+> screenshots` re-takes all seven images; the setup lines are in
+> [section 2](#screenshots).
 
 ---
 
@@ -78,6 +109,69 @@ make dashboard        # ops console at http://localhost:8501 (second shell)
 `make demo` prints the seven scenarios with the exact line to type. The chat UI at `/`
 has a lead switcher, a "simulate clock" badge, and shows the tools each reply used.
 
+Needs Python 3.11+. No API key, no Docker and no network: the default model is the offline mock,
+outbound is simulated, and state lives in `data/runtime/dev.db` (SQLite). Set `OPENAI_API_KEY` or
+`GEMINI_API_KEY` in `.env` to run against a hosted model — nothing else changes.
+
+**No `make`?** (Windows, or a plain shell) — the same steps, twice as long:
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -e ".[dev]"                  # Windows: .venv\Scripts\pip
+cp .env.example .env                               # Windows: copy .env.example .env
+.venv/bin/alembic upgrade head
+.venv/bin/python -m scripts.seed --reset
+.venv/bin/uvicorn app.main:app --port 8000         # chat UI + API
+.venv/bin/streamlit run dashboard/main.py --server.port 8501
+```
+
+`docker compose up` is the third way — written, but never built here (no Docker daemon), which is
+why the compose file is statically tested instead of trusted.
+
+#### What you need
+
+| | Needed for | Notes |
+|---|---|---|
+| Python 3.11+ | everything | `python3 --version`; `python3.11 -m venv .venv` if your default is older |
+| `make` | the short commands | optional — the block above is the same thing |
+| Docker | `docker compose up` only | not exercised here (no daemon); the compose file is statically tested |
+| Node 20+ | `make screenshots` only | the app itself never needs Node |
+| An API key | a hosted model | without one you get the offline mock, which is the default and is fully functional |
+
+#### Where things appear once it is running
+
+| URL | What |
+|---|---|
+| http://localhost:8000/ | chat UI — lead switcher, suggestions, and the turn trace |
+| http://localhost:8000/docs | Swagger UI. Its assets load from a CDN, so offline read [`docs/api.md`](docs/api.md) or `/openapi.json` instead |
+| http://localhost:8000/inbox | the simulated outbox: every message that "was sent" |
+| http://localhost:8000/healthz · `/readyz` | liveness · readiness (DB reachable) |
+| http://localhost:8501/ | the ten-page operations dashboard (second shell) |
+
+Admin endpoints need `X-Admin-Token` — `demo-admin-token` from `.env.example` unless you change it.
+Everything configurable lives in `.env` (keys, provider, outbound mode, ports) and `config/*.json`
+(policy, catalog, scoring weights); both are covered in [section 14](#14-configuration-and-hot-edits),
+and the catalog and policy can be hot-edited at runtime without a restart.
+
+#### Checks worth running after setup
+
+```bash
+make test        # 352 tests, ~45 s
+make lint        # ruff + black, the same gate CI runs
+make ci          # everything CI does: lint, tests, migrations, KB index, e2e, eval gate
+```
+
+#### If something goes wrong
+
+| Symptom | Cause and fix |
+|---|---|
+| `make: command not found` | use the raw commands above; `brew install make` on macOS, or run them in Git Bash on Windows |
+| `Address already in use` on :8000 | something else owns the port — `uvicorn app.main:app --port 8001`; the dashboard reads the database directly, so it needs no change |
+| Dashboard empty or blank | it reads the same SQLite file; run `make seed` first, and `make demo-data` for a week of history |
+| Odd schema errors after a pull | the local database predates a migration: `make clean` (deletes `data/runtime/`), then `make migrate && make seed` |
+| Chat replies look canned | that is the offline mock — check the badge in the sidebar; set a key in `.env` for a real model |
+| Want Postgres instead of SQLite | `DATABASE_URL=postgresql+psycopg://…` in `.env`, `make migrate`, then `make pg-verify` to prove the path against a real server |
+
 To populate the dashboard and report with a week of activity in one command, run
 `make demo-all` (seed → replay → demo conversations → report). The individual steps:
 
@@ -92,18 +186,22 @@ make ci               # replicate the GitHub Actions workflow locally
 
 ### Screenshots
 
-There are none in this repository, and that is deliberate rather than forgotten: the
-environment this was built in cannot install a browser (the Playwright browser download is
-blocked), so `scripts/capture_screenshots.py` does not exist and no image is claimed. What
-replaces them, in order of usefulness:
+`make screenshots` re-takes all seven images, GIF included — see [section 0](#0-screenshots).
+One-time setup, then the command:
 
-1. [`docs/results/demo_transcript.md`](docs/results/demo_transcript.md) — all seven scenarios
-   as real replies, with the tools each turn used and where the lead ended up.
-2. [`docs/results/sample_report.html`](docs/results/sample_report.html) — the daily report as
-   a reviewer receives it.
-3. `make up` + `make dashboard` — the chat UI and the ten-page console, in about ten seconds.
+```bash
+npm install --prefix /tmp/browser puppeteer-core @sparticuz/chromium
+pip install -e '.[shots]'
+make screenshots NODE_MODULES=/tmp/browser/node_modules
+```
 
-Line-by-line status of every brief requirement, including this one:
+The capture is not a mock-up: the script migrates and seeds a throwaway database, holds a few
+real conversations through the API so the dashboard is not empty, starts the API and the
+Streamlit console, and drives Chromium through the actual UI — typing into the composer and
+waiting for the streamed reply and the trace panel. The GIF is a second pass that records the
+screencast while the same story plays out on a lead with an empty thread.
+
+Line-by-line status of every brief requirement:
 [`docs/assignment_compliance.md`](docs/assignment_compliance.md).
 
 Admin (token-guarded, `X-Admin-Token: demo-admin-token` by default): advance the clock,
@@ -298,9 +396,11 @@ Run with `make eval` (writes `docs/results/eval_*.json` and `eval_summary.md`).
 | Postgres schema compiled from the models | **23 tables / 39 indexes**, drift-tested — [`postgres_schema.sql`](docs/results/postgres_schema.sql) |
 | Mine failures from real turns | **38 candidates** — [`mined_failures.json`](docs/results/mined_failures.json) |
 | Chat/embedding model comparison | **Not yet run** for keyed models — [`model_comparison.md`](docs/results/model_comparison.md) |
-| LLM-as-judge (conversational quality) | **Not yet run** — requires a live provider; rubrics and weighted scoring are in place |
+| LLM-as-judge (conversational quality) | **Not yet run** — needs a live provider. Rubric, weighted scoring, hard fails and the response parsing are covered by a stub-client test (`test_judge_path.py`), and judge–human kappa is wired (`eval/judge_agreement.py`, currently 0/20 labelled) |
 | Provider client path (stub server) | **5/5 passed** — request shape, tools, retries, cost |
-| Line coverage | **89.2%** — [`docs/results/coverage.md`](docs/results/coverage.md) |
+| PostgreSQL | **8/8 DDL checks · migrations ok · 13/13 HTTP on a real server** — `make pg-verify` |
+| Line coverage | **89.6%** — [`docs/results/coverage.md`](docs/results/coverage.md) |
+| CI gates | compliance (`ci_smoke --gate`) · **grounding 100%** (`golden_qa --gate-grounding`) · **20/20 personas** — all in `.github/workflows/ci.yml` |
 
 Checks read database state as well as reply text: a polite reply on top of a missing
 escalation, an invented booking id or an uncancelled follow-up still fails. The guardrail
@@ -434,7 +534,7 @@ benchmarks/     latency and throughput
 data/           catalog, competitors, KB markdown, synthetic leads/outcomes
 docs/           architecture, decisions, evaluation, runbook, security, limitations, results
 scripts/        seed, reindex, simulate history, sample report, demo, unit economics
-tests/          330 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
+tests/          352 tests: unit, integration, guardrails, follow-ups, reporting, dashboard
 ```
 
 ## 19. The seven demo scenarios
@@ -463,7 +563,6 @@ tests/          330 tests: unit, integration, guardrails, follow-ups, reporting,
 - [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md) — the live-evaluation playbook: change a price, add a tool, change the discount authority, swap a model
 - [`docs/models.md`](docs/models.md) — model ladder, routing rules, what is measured and what is not
 - [`docs/unit_economics.md`](docs/unit_economics.md) — the formula, the numbers, the sensitivity
-- [`docs/submission_check.md`](docs/submission_check.md) — requirement-by-requirement status, with the evidence and the three things still needing a key or a deploy account
 - [`docs/prompt_catalog.md`](docs/prompt_catalog.md) — each prompt, and the code that enforces it
 - [`docs/api.md`](docs/api.md) — every HTTP route, generated from the app ([`docs/openapi.json`](docs/openapi.json))
 - [`docs/business.md`](docs/business.md) — the business context and unit assumptions
